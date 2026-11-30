@@ -125,8 +125,8 @@ void main() {
     // still unanswered: that is the reported topic-only window.
     expect(
       viewModel.messageForId(11)!.replyToSenderAccentColorId,
-      -1,
-      reason: 'getMe has not answered yet',
+      0,
+      reason: 'before getMe, the id-derived default colour is already set',
     );
 
     meGate.complete({

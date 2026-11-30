@@ -2154,6 +2154,7 @@ class _ChatViewState extends State<ChatView> {
     int? targetMediaMessageId,
     GlobalKey? targetMediaKey,
     bool showSenderName = true,
+    bool showAvatar = true,
   }) {
     if (groupedMedia.isEmpty) {
       _vm.ensureMessageCapabilities(message);
@@ -2177,6 +2178,7 @@ class _ChatViewState extends State<ChatView> {
         targetMediaMessageId: targetMediaMessageId,
         targetMediaKey: targetMediaKey,
         showSenderName: showSenderName,
+        showAvatar: showAvatar,
       ),
     );
   }
@@ -2192,6 +2194,7 @@ class _ChatViewState extends State<ChatView> {
     required int? targetMediaMessageId,
     required GlobalKey? targetMediaKey,
     bool showSenderName = true,
+    bool showAvatar = true,
   }) {
     final mobileSelectionKey =
         !_vm.hasProtectedContent && _mobileTextSelectionMessageId == message.id
@@ -2209,6 +2212,7 @@ class _ChatViewState extends State<ChatView> {
       peerPhoto: _vm.peerPhoto,
       isGroup: _vm.isGroup,
       showSenderName: showSenderName,
+      showAvatar: showAvatar,
       meName: _vm.meName,
       mePhoto: _vm.mePhoto,
       meId: _vm.meId,
@@ -4683,6 +4687,15 @@ class _ChatViewState extends State<ChatView> {
         separatorGap: _ChatViewState._separatorGap,
       );
 
+  /// One avatar per run, like the name: a run's first row carries it and the
+  /// rest align without repeating the face.
+  bool _showsAvatar(_TranscriptEntry entry, List<ChatMessage> messages) =>
+      showsAvatarForMessage(
+        messages: messages,
+        index: entry.startIndex,
+        separatorGap: _ChatViewState._separatorGap,
+      );
+
   Widget _buildTranscriptEntry(
     _TranscriptEntry entry,
     List<ChatMessage> messages,
@@ -4698,6 +4711,7 @@ class _ChatViewState extends State<ChatView> {
     // entry's LAST message, so the flag is stored under the same id.
     _entryHasDateSeparator[entry.last.id] = needsDateSeparator;
     final showsSenderName = _showsSenderName(entry, messages);
+    final showsAvatar = _showsAvatar(entry, messages);
     final isTarget = entry.messages.any((m) => m.id == _scrollTargetId);
     final isPinned = entry.messages.any((m) => m.id == _vm.pinnedMessage?.id);
     final targetMessageId = isTarget
@@ -4740,6 +4754,7 @@ class _ChatViewState extends State<ChatView> {
           targetMessageId: targetMessageId,
           targetKey: targetKey,
           showSenderName: showsSenderName,
+          showAvatar: showsAvatar,
         ),
       );
     } else if (entry.isDocumentGroup) {
@@ -4750,12 +4765,18 @@ class _ChatViewState extends State<ChatView> {
           targetMessageId: targetMessageId,
           targetKey: targetKey,
           showSenderName: showsSenderName,
+          showAvatar: showsAvatar,
         ),
       );
     } else {
       messageBody = _selectionEntry(
         entry,
-        _messageBubble(message, messageIndex, showSenderName: showsSenderName),
+        _messageBubble(
+          message,
+          messageIndex,
+          showSenderName: showsSenderName,
+          showAvatar: showsAvatar,
+        ),
       );
     }
     final positionedMessageBody = usesExactMediaTarget || targetKey == null
@@ -5002,6 +5023,7 @@ class _ChatViewState extends State<ChatView> {
     int? targetMessageId,
     GlobalKey? targetKey,
     bool showSenderName = true,
+    bool showAvatar = true,
   }) {
     for (final member in entry.messages) {
       _vm.ensureMessageCapabilities(member);
@@ -5023,6 +5045,7 @@ class _ChatViewState extends State<ChatView> {
           targetMediaMessageId: targetMessageId,
           targetMediaKey: targetKey,
           showSenderName: showSenderName,
+          showAvatar: showAvatar,
         );
       },
     );
@@ -5033,6 +5056,7 @@ class _ChatViewState extends State<ChatView> {
     int? targetMessageId,
     GlobalKey? targetKey,
     bool showSenderName = true,
+    bool showAvatar = true,
   }) {
     return _ActiveChatListenableBuilder(
       listenable: Listenable.merge([
@@ -5052,6 +5076,7 @@ class _ChatViewState extends State<ChatView> {
     required int? targetMessageId,
     required GlobalKey? targetKey,
     bool showSenderName = true,
+    bool showAvatar = true,
   }) {
     ChatMessage? captionMessage;
     for (final message in group) {
@@ -5077,6 +5102,7 @@ class _ChatViewState extends State<ChatView> {
         peerPhoto: _vm.peerPhoto,
         isGroup: _vm.isGroup,
         showSenderName: showSenderName,
+        showAvatar: showAvatar,
         meName: _vm.meName,
         mePhoto: _vm.mePhoto,
         meId: _vm.meId,

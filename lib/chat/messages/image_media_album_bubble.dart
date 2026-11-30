@@ -76,6 +76,7 @@ class ImageMediaAlbumBubble extends StatelessWidget {
     required this.peerTitle,
     required this.isGroup,
     this.showSenderName = true,
+    this.showAvatar = true,
     this.peerPhoto,
     this.meName = AppStringKeys.chatMeLabel,
     this.mePhoto,
@@ -126,6 +127,10 @@ class ImageMediaAlbumBubble extends StatelessWidget {
   /// False when this album continues a run from the same sender; the run's
   /// first bubble already carries the name.
   final bool showSenderName;
+
+  /// False while the sender's run is open; only its first album keeps the
+  /// avatar.
+  final bool showAvatar;
   final String meName;
   final TdFileRef? mePhoto;
   final int? meId;
@@ -269,7 +274,10 @@ class ImageMediaAlbumBubble extends StatelessWidget {
             showSenderName && !outgoing && isGroup && first.senderName != null;
         final theme = context.watch<ThemeController>();
         final showsTime = theme.alwaysShowMessageTime || hovering;
-        final timedMedia = hasSenderRow || !showsTime
+        // The clock hangs under the card in both directions. It used to share
+        // the sender's line, which made an album's incoming meta read
+        // differently from a bubble's outgoing meta.
+        final timedMedia = !showsTime
             ? media
             : _withAlbumTime(
                 media,
@@ -281,7 +289,7 @@ class ImageMediaAlbumBubble extends StatelessWidget {
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (hasSenderRow) _senderHeader(context, showTime: showsTime),
+                  if (hasSenderRow) _senderHeader(context),
                   timedMedia,
                 ],
               );
@@ -301,10 +309,12 @@ class ImageMediaAlbumBubble extends StatelessWidget {
                         child: body,
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    avatar(),
+                    if (showAvatar) ...[const SizedBox(width: 8), avatar()],
                   ]
-                : [avatar(), const SizedBox(width: 8), Flexible(child: body)],
+                : [
+                    if (showAvatar) ...[avatar(), const SizedBox(width: 8)],
+                    Flexible(child: body),
+                  ],
           ),
         );
       },
@@ -332,7 +342,7 @@ class ImageMediaAlbumBubble extends StatelessWidget {
     );
   }
 
-  Widget _senderHeader(BuildContext context, {required bool showTime}) {
+  Widget _senderHeader(BuildContext context) {
     final first = _first;
     final colors = context.colors;
     final theme = context.watch<ThemeController>();
@@ -389,17 +399,6 @@ class ImageMediaAlbumBubble extends StatelessWidget {
               roleAfterName: isDesktopTargetPlatform(),
             ),
           ),
-          if (showTime) ...[
-            const SizedBox(width: 5),
-            SizedBox(
-              width: 96,
-              height: 14,
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: _albumMetaRow(context, first),
-              ),
-            ),
-          ],
         ],
       ),
     );

@@ -4,8 +4,9 @@
 //  The send time reads OUTSIDE the surface, the pre-1.14 way: a floating label
 //  58dp in from the row's trailing edge and 5dp past its bottom, armed by the
 //  theme setting, a tap or hover; a leading slot on the chip band when the
-//  bubble has one; beside the sender name in a group. This suite pins all
-//  three, plus the clock-only label.
+//  bubble has one. It never rides the sender-name line, in either direction.
+//  This suite pins those placements, the clock-only label, and the channel
+//  post's button/reaction order.
 //
 
 import 'dart:async';
@@ -15,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mithka/chat/messages/image_media_album_bubble.dart';
 import 'package:mithka/chat/messages/message_bubble.dart';
+import 'package:mithka/chat/messages/message_reaction_chips.dart';
 import 'package:mithka/tdlib/td_client.dart';
 import 'package:mithka/tdlib/td_models.dart';
 import 'package:mithka/theme/theme_controller.dart';
@@ -156,9 +158,7 @@ void main() {
     );
   });
 
-  testWidgets('a group album carries the time after the sender name', (
-    tester,
-  ) async {
+  testWidgets('a group album hangs the time under the card', (tester) async {
     SharedPreferences.setMockInitialValues({'alwaysShowMessageTime': true});
     final preferences = await SharedPreferences.getInstance();
     final theme = ThemeController(preferences);
@@ -207,9 +207,11 @@ void main() {
     final card = tester.getRect(
       find.byKey(const ValueKey('messageImageAlbumCard-31')),
     );
-    // The pre-1.14 slot sits on the name's line, above the card.
-    expect(header.contains(time.center), isTrue);
-    expect(time.top, lessThan(card.top));
+    // The time no longer shares the sender's line; it hangs under the card
+    // like an outgoing bubble's clock.
+    expect(header.contains(time.center), isFalse);
+    expect(time.top, greaterThanOrEqualTo(card.bottom - 1));
+    expect(header.bottom, lessThanOrEqualTo(card.top + 1));
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 2));
@@ -389,4 +391,38 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 2));
   });
+
+  testWidgets(
+    'a channel post keeps its buttons on the bubble, reactions below',
+    (tester) async {
+      final post = message()
+        ..reactions = const [
+          MessageReaction(emoji: '👍', count: 1, chosen: false),
+        ]
+        ..buttonRows = const [
+          [
+            MessageButton(
+              text: 'Open',
+              type: 'inlineKeyboardButtonTypeCallback',
+              data: 'open',
+            ),
+          ],
+        ];
+      await pumpBubble(tester, post, outgoing: false);
+
+      final bubble = tester.getRect(
+        find.byKey(const ValueKey('messageTextBubble-9')),
+      );
+      final button = tester.getRect(
+        find.byKey(const ValueKey('message-button-Open')),
+      );
+      final reactions = tester.getRect(find.byType(MessageReactionChips));
+      expect(button.top, greaterThanOrEqualTo(bubble.bottom - 1));
+      expect(
+        button.bottom,
+        lessThanOrEqualTo(reactions.top + 1),
+        reason: 'the keyboard hugs the bubble, reactions move underneath it',
+      );
+    },
+  );
 }

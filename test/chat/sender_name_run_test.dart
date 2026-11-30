@@ -118,4 +118,118 @@ void main() {
       isFalse,
     );
   });
+
+  test('only the first message of a sender run keeps the avatar', () {
+    final messages = [
+      ChatMessage(
+        id: 1,
+        isOutgoing: false,
+        text: 'one',
+        date: 10,
+        senderId: 7,
+        senderName: 'Ada',
+      ),
+      ChatMessage(
+        id: 2,
+        isOutgoing: false,
+        text: 'two',
+        date: 11,
+        senderId: 7,
+        senderName: 'Ada',
+      ),
+      ChatMessage(
+        id: 3,
+        isOutgoing: false,
+        text: 'three',
+        date: 12,
+        senderId: 7,
+        senderName: 'Ada',
+      ),
+    ];
+    expect(
+      showsAvatarForMessage(messages: messages, index: 0, separatorGap: 300),
+      isTrue,
+    );
+    expect(
+      showsAvatarForMessage(messages: messages, index: 1, separatorGap: 300),
+      isFalse,
+    );
+    expect(
+      showsAvatarForMessage(messages: messages, index: 2, separatorGap: 300),
+      isFalse,
+    );
+  });
+
+  test('a gap, service message or sender change starts a new avatar run', () {
+    final messages = [
+      ChatMessage(
+        id: 1,
+        isOutgoing: false,
+        text: 'one',
+        date: 10,
+        senderId: 7,
+        senderName: 'Ada',
+      ),
+      ChatMessage(
+        id: 2,
+        isOutgoing: false,
+        text: 'later',
+        date: 400,
+        senderId: 7,
+        senderName: 'Ada',
+      ),
+      ChatMessage(
+        id: 3,
+        isOutgoing: false,
+        text: 'service',
+        date: 401,
+        isService: true,
+      ),
+      ChatMessage(
+        id: 4,
+        isOutgoing: false,
+        text: 'other',
+        date: 402,
+        senderId: 8,
+        senderName: 'Bob',
+      ),
+    ];
+    expect(
+      showsAvatarForMessage(messages: messages, index: 1, separatorGap: 300),
+      isTrue,
+    );
+    expect(
+      showsAvatarForMessage(messages: messages, index: 2, separatorGap: 300),
+      isTrue,
+    );
+    expect(
+      showsAvatarForMessage(messages: messages, index: 3, separatorGap: 300),
+      isTrue,
+    );
+  });
+
+  test('private chats collapse repeated peer avatars too', () {
+    final messages = [
+      ChatMessage(
+        id: 1,
+        isOutgoing: false,
+        text: 'one',
+        date: 10,
+        senderId: 7,
+        senderName: 'Ada',
+      ),
+      ChatMessage(
+        id: 2,
+        isOutgoing: false,
+        text: 'two',
+        date: 11,
+        senderId: 7,
+        senderName: 'Ada',
+      ),
+    ];
+    expect(
+      showsAvatarForMessage(messages: messages, index: 1, separatorGap: 300),
+      isFalse,
+    );
+  });
 }

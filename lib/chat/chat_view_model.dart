@@ -1421,11 +1421,12 @@ class ChatViewModel extends ChangeNotifier {
   /// the account's colour is known. Re-stamp every own bubble and every quote
   /// that points at one when identity lands.
   void _patchMeIdentity() {
-    if (meAccentColorId < 0 && meBackgroundEmojiId == 0) return;
+    if (meId == null) return;
     _ensureMessageIndexes();
+    final myColorId = meAccentColorId >= 0 ? meAccentColorId : meId! % 7;
     for (final message in _allMessagesById.values) {
       if (message.isOutgoing && !message.senderIsChat) {
-        message.senderAccentColorId = meAccentColorId;
+        message.senderAccentColorId = myColorId;
         message.senderBackgroundEmojiId = meBackgroundEmojiId;
         message.senderIsPremium = meIsPremium;
       }
@@ -1434,7 +1435,7 @@ class ChatViewModel extends ChangeNotifier {
           (meId != null && message.replyToSenderId == meId);
       if (ownQuote) {
         message.replyToIsOwnMessage = true;
-        message.replyToSenderAccentColorId = meAccentColorId;
+        message.replyToSenderAccentColorId = myColorId;
         message.replyToSenderBackgroundEmojiId = meBackgroundEmojiId;
         message.replyToSenderIsPremium = meIsPremium;
         if (meName.isNotEmpty) message.replyToSender = meName;
@@ -4048,10 +4049,20 @@ class ChatViewModel extends ChangeNotifier {
     // (empty) identity instead of borrowing ours.
     final ownQuoted = quoted.isOutgoing && !quoted.senderIsChat;
     m.replyToIsOwnMessage = ownQuoted;
-    m.replyToSenderId = quoted.senderId ?? 0;
-    m.replyToSenderAccentColorId = ownQuoted
-        ? meAccentColorId
-        : quoted.senderAccentColorId;
+    final quotedSenderId = quoted.senderId ?? 0;
+    m.replyToSenderId = quotedSenderId;
+    // exteraless's UserObject.getColorId falls back to `user.id % 7` when the
+    // peer has no custom accent. Without that fallback a quote of an account
+    // with no accent (the common case, including our own) lost its name
+    // colour entirely and painted the plain theme reply line.
+    final quotedColorId = ownQuoted
+        ? (meAccentColorId >= 0
+              ? meAccentColorId
+              : (quotedSenderId > 0 ? quotedSenderId % 7 : 0))
+        : (quoted.senderAccentColorId >= 0
+              ? quoted.senderAccentColorId
+              : (quotedSenderId > 0 ? quotedSenderId % 7 : 0));
+    m.replyToSenderAccentColorId = quotedColorId;
     m.replyToSenderBackgroundEmojiId = ownQuoted
         ? meBackgroundEmojiId
         : quoted.senderBackgroundEmojiId;

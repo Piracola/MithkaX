@@ -365,4 +365,32 @@ void main() {
       findsNothing,
     );
   });
+
+  testWidgets(
+    'a quote with no custom accent keeps the id-derived name colour',
+    (tester) async {
+      final message =
+          ChatMessage(
+              id: 9,
+              isOutgoing: false,
+              text: 'reply',
+              date: 10,
+              contentType: 'messageText',
+              replyToMessageId: 1,
+              replyToDate: 8,
+              replyToSenderId: 9,
+            )
+            ..replyToSender = 'Ada'
+            ..replyToPreview = 'the quoted line';
+      await pumpReply(tester, message: message);
+      final expected = messageNameColorForSender(
+        theme: null,
+        accentColorId: 9 % 7,
+        showNameColors: true,
+        nameColorsDisabledFallback: Colors.black,
+      );
+      expect(quoteRule(tester), expected);
+      expect(authorText(tester, 'Ada').text.style?.color, expected);
+    },
+  );
 }

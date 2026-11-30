@@ -170,6 +170,7 @@ class MessageBubble extends StatelessWidget {
     this.peerPhoto,
     required this.isGroup,
     this.showSenderName = true,
+    this.showAvatar = true,
     this.meName = AppStringKeys.chatMeLabel,
     this.mePhoto,
     this.meId,
@@ -248,6 +249,10 @@ class MessageBubble extends StatelessWidget {
   /// False for the second and later messages of a run from one sender: the
   /// name is already on the run's first bubble, so repeating it only adds noise.
   final bool showSenderName;
+
+  /// False while a sender's run is still open: the run's first bubble carries
+  /// the avatar, the rest align without repeating it.
+  final bool showAvatar;
   final String meName;
   final TdFileRef? mePhoto;
   final int? meId;
@@ -1116,7 +1121,12 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
   Color _replyAccentColor(bool outgoing) {
     final fallback = _messageReplyLineColor(outgoing);
     if (!_theme.replyQuoteSenderStyle) return fallback;
-    final accentColorId = message.replyToSenderAccentColorId;
+    // exteraless uses UserObject.getColorId: a peer without a custom accent
+    // still gets its id-derived theme colour (id % 7), not the plain reply
+    // line. That default is what keeps a reply-to-me marker coloured.
+    final accentColorId = message.replyToSenderAccentColorId >= 0
+        ? message.replyToSenderAccentColorId
+        : (message.replyToSenderId > 0 ? message.replyToSenderId % 7 : -1);
     if (accentColorId < 0) return fallback;
     final cloudTheme = _theme.cloudThemeFor(_brightness);
     return messageNameColorForSender(
@@ -1381,21 +1391,17 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     // header instead, and an outgoing bubble with a chip band leads it with the
     // time — both suppress the floating label.
     final showDetailTime = detailForced || _showTappedTimestamp;
-    final timeInSenderHeader =
-        widget.bubble.isGroup &&
-        widget.bubble.showSenderName &&
-        !outgoing &&
-        message.senderName != null;
     _bandTimestampShown = false;
-    _pendingBandTimestamp = outgoing && showDetailTime
+    _pendingBandTimestamp = showDetailTime
         ? IgnorePointer(child: _messageDetailTimestamp())
         : null;
     final platform = Theme.of(context).platform;
     final desktopInteraction = isDesktopTargetPlatform(platform);
     final desktopTouchInteraction = _supportsDesktopTouchGestures(platform);
     // The time itself is never drawn inside the surface: it floats under the
-    // row, leads the chip band of an outgoing bubble, or sits beside the sender
-    // name in a group — the pre-1.14 arrangement.
+    // row or leads the chip band, in BOTH directions. A group sender header
+    // used to hold the clock beside the name; that made incoming meta read
+    // differently from outgoing meta.
     final contentBody = _contentBody(outgoing);
     // The update blink wraps only the bubble's body: reaction chips, buttons
     // and the avatar keep their ink while a bot-edited body flashes.
@@ -1445,17 +1451,29 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
         ),
       ),
     );
+    // Buttons belong to the bubble: they sit directly under it, before the
+    // reactions and the band. Putting the reaction strip in between made a
+    // channel post's keyboard look detached from the post it answers.
+    final bubbleAndButtons = message.buttonRows.isEmpty
+        ? body
+        : Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: outgoing
+                ? CrossAxisAlignment.end
+                : CrossAxisAlignment.start,
+            children: [body, const SizedBox(height: 6), _buttonRows(outgoing)],
+          );
     final contentWidget = ConstrainedBox(
       constraints: BoxConstraints(maxWidth: _bubbleMaxWidth()),
       child: message.reactions.isEmpty
-          ? body
+          ? bubbleAndButtons
           : Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: outgoing
                   ? CrossAxisAlignment.end
                   : CrossAxisAlignment.start,
               children: [
-                body,
+                bubbleAndButtons,
                 const SizedBox(height: 4),
                 MessageReactionChips(
                   message: message,
@@ -1472,19 +1490,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
               ],
             ),
     );
-    final content = message.buttonRows.isNotEmpty
-        ? Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: outgoing
-                ? CrossAxisAlignment.end
-                : CrossAxisAlignment.start,
-            children: [
-              contentWidget,
-              const SizedBox(height: 6),
-              _buttonRows(outgoing),
-            ],
-          )
-        : contentWidget;
+    final content = contentWidget;
     final messageRow = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
       child: Row(
@@ -1509,43 +1515,48 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                       // bubble on the right.
                       : Align(alignment: Alignment.centerRight, child: content),
                 ),
-                const SizedBox(width: 8),
-                _avatarTapTarget(
-                  PhotoAvatar(
-                    // Resolved here rather than up front: an incoming message
-                    // never needs it, and the fallback runs a localisation
-                    // lookup.
-                    title: message.senderIsChat
-                        ? (message.senderName ?? widget.bubble.meName)
-                        : widget.bubble.meName.l10n(context),
-                    photo: message.senderIsChat
-                        ? message.senderPhoto
-                        : widget.bubble.mePhoto,
-                    size: 38 * ContentSizeScope.of(context).appScale,
+                if (widget.bubble.showAvatar) ...[
+                  const SizedBox(width: 8),
+                  _avatarTapTarget(
+                    PhotoAvatar(
+                      // Resolved here rather than up front: an incoming message
+                      // never needs it, and the fallback runs a localisation
+                      // lookup.
+                      title: message.senderIsChat
+                          ? (message.senderName ?? widget.bubble.meName)
+                          : widget.bubble.meName.l10n(context),
+                      photo: message.senderIsChat
+                          ? message.senderPhoto
+                          : widget.bubble.mePhoto,
+                      size: 38 * ContentSizeScope.of(context).appScale,
+                    ),
+                    withLongPress: false,
                   ),
-                  withLongPress: false,
-                ),
+                ],
               ]
             : [
-                _avatarTapTarget(
-                  PhotoAvatar(
-                    title: widget.bubble.isGroup
-                        ? (message.senderName ?? widget.bubble.peerTitle)
-                        : widget.bubble.peerTitle,
-                    photo: widget.bubble.isGroup
-                        ? message.senderPhoto
-                        : widget.bubble.peerPhoto,
-                    size: 38 * ContentSizeScope.of(context).appScale,
-                    isDeleted: widget.bubble.isGroup && message.senderIsDeleted,
-                    onlinePresence: widget.bubble.showAvatarOnlineStatus
-                        ? widget.bubble.isGroup
-                              ? message.senderPresence
-                              : widget.bubble.peerPresence
-                        : AvatarPresence.none,
+                if (widget.bubble.showAvatar) ...[
+                  _avatarTapTarget(
+                    PhotoAvatar(
+                      title: widget.bubble.isGroup
+                          ? (message.senderName ?? widget.bubble.peerTitle)
+                          : widget.bubble.peerTitle,
+                      photo: widget.bubble.isGroup
+                          ? message.senderPhoto
+                          : widget.bubble.peerPhoto,
+                      size: 38 * ContentSizeScope.of(context).appScale,
+                      isDeleted:
+                          widget.bubble.isGroup && message.senderIsDeleted,
+                      onlinePresence: widget.bubble.showAvatarOnlineStatus
+                          ? widget.bubble.isGroup
+                                ? message.senderPresence
+                                : widget.bubble.peerPresence
+                          : AvatarPresence.none,
+                    ),
+                    withLongPress: true,
                   ),
-                  withLongPress: true,
-                ),
-                const SizedBox(width: 8),
+                  const SizedBox(width: 8),
+                ],
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1553,7 +1564,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                       if (widget.bubble.isGroup &&
                           widget.bubble.showSenderName &&
                           message.senderName != null)
-                        _senderHeader(showDetailTime: showDetailTime),
+                        _senderHeader(),
                       // The badge Row is a no-op wrapper without a badge, and
                       // the Column already left-aligns the bubble.
                       if (widget.bubble.showRepeat)
@@ -1588,7 +1599,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
         clipBehavior: Clip.none,
         children: [
           messageRow,
-          if (!timeInSenderHeader && !_bandTimestampShown)
+          if (!_bandTimestampShown)
             Positioned(
               left: outgoing ? null : 58,
               right: outgoing ? 58 : null,
@@ -1623,7 +1634,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
   /// for the name-colour resolution and the role switch on every message.
   /// The sender line of an incoming group message. The send time is not part
   /// of it: it rides the band under the message.
-  Widget _senderHeader({required bool showDetailTime}) {
+  Widget _senderHeader() {
     final theme = _theme;
     final showMemberTags = theme.showMemberTags;
     final showSenderRole = switch (message.senderRole) {
@@ -1679,28 +1690,6 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                     )
                   : null,
             ),
-          ),
-          const SizedBox(width: 5),
-          // The pre-1.14 slot beside the name: a fixed 96dp box that holds the
-          // clock when the timestamp is armed and only on hover otherwise, so
-          // the name never shifts as messages scroll past.
-          SizedBox(
-            width: 96,
-            height: 14,
-            child: showDetailTime
-                ? Align(
-                    alignment: Alignment.centerLeft,
-                    child: _messageDetailTimestamp(),
-                  )
-                : ValueListenableBuilder<bool>(
-                    valueListenable: _hoveringTimestamp,
-                    builder: (context, hovering, _) => hovering
-                        ? Align(
-                            alignment: Alignment.centerLeft,
-                            child: _messageDetailTimestamp(),
-                          )
-                        : const SizedBox.shrink(),
-                  ),
           ),
         ],
       ),
@@ -2310,7 +2299,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     if (!hasChips) return child;
     // The armed timestamp leads the band, the pre-1.14 order: `09:59:00` and
     // then the counters. The overlay stands down while it does.
-    final bandTimestamp = outgoing ? _pendingBandTimestamp : null;
+    final bandTimestamp = _pendingBandTimestamp;
     _bandTimestampShown = bandTimestamp != null;
     // The edited mark rides the band's chip language like its siblings.
     final editedChip = showEditedChip

@@ -831,10 +831,20 @@ extension ChatViewModelUpdates on ChatViewModel {
     // (empty) identity instead of borrowing ours.
     final ownQuoted = quoted.isOutgoing && !quoted.senderIsChat;
     m.replyToIsOwnMessage = ownQuoted;
-    m.replyToSenderId = quoted.senderId ?? 0;
-    m.replyToSenderAccentColorId = ownQuoted
-        ? meAccentColorId
-        : quoted.senderAccentColorId;
+    final quotedSenderId = quoted.senderId ?? 0;
+    m.replyToSenderId = quotedSenderId;
+    // exteraless's UserObject.getColorId falls back to `user.id % 7` when the
+    // peer has no custom accent. Without that fallback a quote of an account
+    // with no accent (the common case, including our own) lost its name
+    // colour entirely and painted the plain theme reply line.
+    final quotedColorId = ownQuoted
+        ? (meAccentColorId >= 0
+              ? meAccentColorId
+              : (quotedSenderId > 0 ? quotedSenderId % 7 : 0))
+        : (quoted.senderAccentColorId >= 0
+              ? quoted.senderAccentColorId
+              : (quotedSenderId > 0 ? quotedSenderId % 7 : 0));
+    m.replyToSenderAccentColorId = quotedColorId;
     m.replyToSenderBackgroundEmojiId = ownQuoted
         ? meBackgroundEmojiId
         : quoted.senderBackgroundEmojiId;
