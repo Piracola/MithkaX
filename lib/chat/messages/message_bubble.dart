@@ -5000,8 +5000,19 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
   /// line, with the author's reply-header emoji scattered behind them. Tapping
   /// still opens the original message.
   Widget _stickerReplyMarker(bool outgoing) {
-    final line = _replyAccentColor(outgoing);
-    final faded = _messageReplyTextColor(outgoing);
+    // A sticker has no bubble to carry the reply, so the marker draws its own
+    // opaque plate and uses the reference client's sticker-specific ink
+    // instead of the quoted author's accent: accent text over an arbitrary
+    // sticker picture disappears. Light surfaces use the link blue/grey,
+    // dark surfaces white, exactly like exteraless's
+    // `chat_stickerReply{Line,NameText,MessageText}`.
+    final plate = servicePlateBackground(context.colors);
+    final line = _brightness == Brightness.dark
+        ? Colors.white
+        : context.colors.linkBlue;
+    final faded = _brightness == Brightness.dark
+        ? Colors.white.withValues(alpha: 0.82)
+        : context.colors.textSecondary;
     final sender = message.replyToSender ?? '';
     final targetId = message.replyToMessageId;
     final openOriginal = targetId == null || widget.bubble.onOpenReply == null
@@ -5017,10 +5028,8 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
         key: const ValueKey('messageReplyQuote'),
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: line.withValues(
-            alpha: _brightness == Brightness.dark ? 0.12 : 0.10,
-          ),
-          borderRadius: BorderRadius.circular(4),
+          color: plate,
+          borderRadius: BorderRadius.circular(6),
           border: Border(left: BorderSide(color: line, width: 3)),
         ),
         child: Stack(
@@ -5667,17 +5676,17 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                     ),
                   if (hasReplyQuote)
                     Padding(
-                      // The marker spans the picture exactly: a reply to a
-                      // photo reads as part of the photo, not as a short
-                      // content-sized card floating above it.
+                      // A full-width marker reads as a second bubble glued to
+                      // the album edge. Keep it substantial (the lane minus a
+                      // small inset) but leave the card's edge visible.
                       padding: EdgeInsets.fromLTRB(
-                        0,
+                        8,
                         hasAttributionHeader ? 0 : 6,
-                        0,
+                        8,
                         6,
                       ),
                       child: SizedBox(
-                        width: mediaWidth,
+                        width: math.max(0, mediaWidth - 16),
                         child: _replyQuote(outgoing),
                       ),
                     ),

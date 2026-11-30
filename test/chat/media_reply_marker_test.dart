@@ -140,12 +140,18 @@ void main() {
       findsOneWidget,
     );
 
-    // The marker spans the picture exactly and sits above it inside the card.
+    // The marker is substantial but not flush with the album's edges.
     final media = find.byKey(const ValueKey('messageMediaClip-61'));
     expect(media, findsOneWidget);
     final quoteRect = tester.getRect(quote);
     final mediaRect = tester.getRect(media);
-    expect(quoteRect.width, moreOrLessEquals(mediaRect.width));
+    expect(
+      quoteRect.width,
+      moreOrLessEquals(mediaRect.width - 16),
+      reason: 'the marker keeps an 8dp inset on both sides',
+    );
+    expect(quoteRect.left, moreOrLessEquals(mediaRect.left + 8));
+    expect(quoteRect.right, moreOrLessEquals(mediaRect.right - 8));
     expect(quoteRect.top, lessThan(mediaRect.top));
     expect(quoteRect.bottom, lessThanOrEqualTo(mediaRect.top));
 

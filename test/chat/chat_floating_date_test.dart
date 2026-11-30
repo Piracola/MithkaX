@@ -161,11 +161,11 @@ void main() {
       reason: 'the plate appears while scrolling',
     );
     final shown = tester.widget<AnimatedOpacity>(
-      find.ancestor(of: floating, matching: find.byType(AnimatedOpacity)),
+      find.byKey(const ValueKey('chat-floating-date-animation')),
     );
     expect(shown.opacity, 1);
     final dateText = tester.widget<Text>(
-      find.descendant(of: floating, matching: find.byType(Text)),
+      find.descendant(of: floating, matching: find.byType(Text)).first,
     );
     expect(dateText.data, isNotEmpty);
 
@@ -174,7 +174,9 @@ void main() {
     expect(
       tester
           .widget<AnimatedOpacity>(
-            find.ancestor(of: floating, matching: find.byType(AnimatedOpacity)),
+            find
+                .ancestor(of: floating, matching: find.byType(AnimatedOpacity))
+                .first,
           )
           .opacity,
       1,
@@ -186,7 +188,9 @@ void main() {
     expect(
       tester
           .widget<AnimatedOpacity>(
-            find.ancestor(of: floating, matching: find.byType(AnimatedOpacity)),
+            find
+                .ancestor(of: floating, matching: find.byType(AnimatedOpacity))
+                .first,
           )
           .opacity,
       0,

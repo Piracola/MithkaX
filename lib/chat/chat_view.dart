@@ -144,6 +144,7 @@ import 'media/media_prefetch.dart';
 import 'media/music_player_controller.dart';
 import 'media/video_playback_queue.dart';
 import 'media/video_player_view.dart';
+import 'message_navigation_glow.dart';
 import 'messages/blocked_message_runs.dart';
 import 'messages/chat_community_service_card.dart';
 import 'messages/forward_markdown.dart';
@@ -838,6 +839,8 @@ class _ChatViewState extends State<ChatView> {
   /// the scroll stops. The date follows the topmost visible message.
   int? _floatingDateUnix;
   bool _floatingDateVisible = false;
+  int? _floatingTopicId;
+  bool _floatingTopicVisible = false;
   bool _floatingDateScrolling = false;
   bool _floatingDateUpdateScheduled = false;
   Timer? _floatingDateHideTimer;
@@ -983,6 +986,10 @@ class _ChatViewState extends State<ChatView> {
   int? _linkedMessageHighlightId;
 
   bool _linkedMessageHighlightActive = false;
+
+  /// Restarts the light sweep when the same message is jumped to again while
+  /// its first highlight is still on screen.
+  int _linkedMessageHighlightEpoch = 0;
 
   double _keyboardInset = 0;
 
@@ -1944,6 +1951,95 @@ class _ChatViewState extends State<ChatView> {
 
   /// would have its badge plate painted over that timestamp.
 
+  /// Entrance/exit of a floating date/topic plate: it rises a few points,
+  /// scales up from 94% and fades, then reverses on the way out. The reference
+  /// client only fades, but the plate also moves with the separator it takes
+  /// over, so a stationary fade read as a pop.
+  Widget _floatingPillTransition({
+    required bool visible,
+    required Widget child,
+    Key? animationKey,
+  }) {
+    final reduced = AppMotion.isReduced(context);
+    return AnimatedSlide(
+      offset: visible ? Offset.zero : const Offset(0, -0.25),
+      duration: reduced ? Duration.zero : const Duration(milliseconds: 180),
+      curve: AppMotion.standard,
+      child: AnimatedOpacity(
+        key: animationKey,
+        opacity: visible ? 1 : 0,
+        duration: reduced ? Duration.zero : const Duration(milliseconds: 150),
+        curve: AppMotion.standard,
+        child: AnimatedScale(
+          scale: visible ? 1 : 0.94,
+          duration: reduced ? Duration.zero : const Duration(milliseconds: 180),
+          curve: AppMotion.standard,
+          child: child,
+        ),
+      ),
+    );
+  }
+
+  /// The topic plate for an all-topics transcript. It mirrors the inline
+  /// section header, adds the reference client's forward chevron and opens the
+  /// topic when tapped. Its key is separate from the inline header so a test
+  /// can tell the floating copy from the one in the transcript.
+  Widget _floatingTopicPill(int topicId) {
+    final c = context.colors;
+    final display = _topicSectionDisplay(topicId);
+    final plate = servicePlateBackground(c);
+    final foreground = servicePlateForeground(plate);
+    return GestureDetector(
+      key: const ValueKey('chat-floating-topic'),
+      behavior: HitTestBehavior.opaque,
+      onTap: () => _openTopicTranscript(topicId),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        decoration: BoxDecoration(
+          color: plate,
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (display.isGeneral && _vm.peerTitle.isNotEmpty)
+              PhotoAvatar(
+                title: _vm.peerTitle,
+                photo: _vm.peerPhoto,
+                size: 16,
+                square: true,
+                allowAnimation: false,
+              )
+            else
+              TopicIconSurface(
+                size: 16,
+                iconCustomEmojiId: display.iconCustomEmojiId,
+                tint: display.iconColor == 0
+                    ? foreground
+                    : Color(0xFF000000 | (display.iconColor & 0xFFFFFF)),
+              ),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                display.name,
+                key: const ValueKey('chat-floating-topic-label'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyle.caption(foreground),
+              ),
+            ),
+            const SizedBox(width: 2),
+            AppIcon(
+              HeroAppIcons.chevronRight,
+              size: 12,
+              color: foreground.withValues(alpha: 0.7),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _topicSectionHeader(int topicId) {
     final c = context.colors;
     final display = _topicSectionDisplay(topicId);
@@ -2803,26 +2899,62 @@ class _ChatViewState extends State<ChatView> {
                 : const SizedBox.shrink(),
           ),
         ),
-        // Reference client's floating date: the date of the topmost visible
-        // message hangs at the top of the transcript while it scrolls and
-        // fades out 500 ms after the scroll stops. It never takes a tap.
+        // Reference client's floating date and topic: the date (and, in an
+        // all-topics forum view, the topmost message's topic) hangs at the top
+        // of the transcript while it scrolls, animates in and out, and fades
+        // 500 ms after the scroll stops. The topic plate is tappable and
+        // opens that topic's own transcript.
         if (transcriptReady)
           Positioned(
             top: showPinnedTodo ? 64 : 0,
             left: 0,
             right: 0,
             child: IgnorePointer(
-              ignoring: !_floatingDateVisible,
-              child: AnimatedOpacity(
-                opacity: _floatingDateVisible ? 1 : 0,
-                duration: const Duration(milliseconds: 150),
-                curve: AppMotion.standard,
-                child: _floatingDateUnix == null
-                    ? const SizedBox.shrink()
-                    : TimeSeparator(
-                        key: const ValueKey('chat-floating-date'),
-                        unix: _floatingDateUnix!,
+              ignoring: !(_floatingDateVisible || _floatingTopicVisible),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _floatingPillTransition(
+                    animationKey: const ValueKey(
+                      'chat-floating-date-animation',
+                    ),
+                    visible: _floatingDateVisible,
+                    child: _floatingDateUnix == null
+                        ? const SizedBox.shrink()
+                        : AnimatedSwitcher(
+                            key: const ValueKey('chat-floating-date'),
+                            duration: const Duration(milliseconds: 150),
+                            switchInCurve: AppMotion.standard,
+                            switchOutCurve: AppMotion.standard,
+                            transitionBuilder: (child, animation) =>
+                                FadeTransition(
+                                  opacity: animation,
+                                  child: SlideTransition(
+                                    position: Tween<Offset>(
+                                      begin: const Offset(0, 0.25),
+                                      end: Offset.zero,
+                                    ).animate(animation),
+                                    child: child,
+                                  ),
+                                ),
+                            child: TimeSeparator(
+                              key: ValueKey(_floatingDateUnix!),
+                              unix: _floatingDateUnix!,
+                            ),
+                          ),
+                  ),
+                  if (_floatingTopicId != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: _floatingPillTransition(
+                        animationKey: const ValueKey(
+                          'chat-floating-topic-animation',
+                        ),
+                        visible: _floatingTopicVisible,
+                        child: _floatingTopicPill(_floatingTopicId!),
                       ),
+                    ),
+                ],
               ),
             ),
           ),
@@ -4687,19 +4819,47 @@ class _ChatViewState extends State<ChatView> {
         _linkedMessageHighlightId != null &&
         entry.messages.any((m) => m.id == _linkedMessageHighlightId);
     if (!searchHighlighted && !linkedHighlighted) return content;
-    final alpha = linkedHighlighted && _linkedMessageHighlightActive
-        ? 0.18
+    final targetAlpha = linkedHighlighted && _linkedMessageHighlightActive
+        ? 0.06
         : searchHighlighted
-        ? 0.12
+        ? 0.10
         : 0.0;
-    return AnimatedContainer(
+    final wash = AnimatedContainer(
       key: ValueKey('messageNavigationHighlight-${entry.last.id}'),
       duration: AppMotion.isReduced(context)
           ? Duration.zero
           : _linkedMessageHighlightFade,
       curve: AppMotion.standard,
-      color: AppTheme.brand.withValues(alpha: alpha),
+      color: AppTheme.brand.withValues(alpha: targetAlpha),
       child: content,
+    );
+    if (!linkedHighlighted) return wash;
+    // The flat wash is only the resting tint; the landing mark is a brand
+    // light that sweeps right-to-left once, then fades with the row.
+    return Stack(
+      fit: StackFit.passthrough,
+      children: [
+        wash,
+        Positioned.fill(
+          child: AnimatedOpacity(
+            opacity: _linkedMessageHighlightActive ? 1 : 0,
+            duration: AppMotion.isReduced(context)
+                ? Duration.zero
+                : _linkedMessageHighlightFade,
+            curve: AppMotion.standard,
+            child: MessageNavigationGlow(
+              key: ValueKey(
+                'messageNavigationGlow-${entry.last.id}-'
+                '$_linkedMessageHighlightEpoch',
+              ),
+              color: AppTheme.brand,
+              duration: AppMotion.isReduced(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 800),
+            ),
+          ),
+        ),
+      ],
     );
   }
 

@@ -830,6 +830,7 @@ extension ChatViewModelUpdates on ChatViewModel {
     // messages never reach the sender cache. A chat-sent post keeps its own
     // (empty) identity instead of borrowing ours.
     final ownQuoted = quoted.isOutgoing && !quoted.senderIsChat;
+    m.replyToIsOwnMessage = ownQuoted;
     m.replyToSenderAccentColorId = ownQuoted
         ? meAccentColorId
         : quoted.senderAccentColorId;
@@ -2213,6 +2214,7 @@ extension ChatViewModelUpdates on ChatViewModel {
       // A kept copy of OUR own message carries our peer colour and
       // reply-header emoji: our id is never in the sender cache.
       final own = entry.senderId == accountUserId;
+      m.replyToIsOwnMessage = own;
       m.replyToSender = own ? meName : (info?.name ?? '');
       m.replyToSenderAccentColorId = own
           ? meAccentColorId
