@@ -856,6 +856,7 @@ class ChatMessage {
     this.replyToSenderBackgroundEmojiId = 0,
     this.replyToSenderEmojiStatusId = 0,
     this.replyToSenderIsPremium = false,
+    this.replyToIsOwnMessage = false,
     this.serviceUserIds = const [],
     this.appearancePreview,
     this.communityPreview,
@@ -1028,6 +1029,10 @@ class ChatMessage {
   int replyToSenderBackgroundEmojiId;
   int replyToSenderEmojiStatusId;
   bool replyToSenderIsPremium;
+
+  /// The quoted message is one of ours. Kept so a late getMe can patch the
+  /// marker's accent/emoji without guessing from the sender name.
+  bool replyToIsOwnMessage;
 
   // Service messages such as member joins may carry affected user ids, resolved
   // by the chat view model once TDLib can provide display names.

@@ -456,6 +456,7 @@ extension _ChatViewChrome on _ChatViewState {
     _updateState(() {
       _linkedMessageHighlightId = messageId;
       _linkedMessageHighlightActive = true;
+      _linkedMessageHighlightEpoch++;
     });
     _linkedMessageHighlightFadeTimer = Timer(
       _ChatViewState._linkedMessageHighlightHold,

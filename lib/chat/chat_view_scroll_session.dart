@@ -150,8 +150,11 @@ extension _ChatViewScrollSession on _ChatViewState {
     _floatingDateHideTimer?.cancel();
     _floatingDateHideTimer = Timer(const Duration(milliseconds: 500), () {
       if (!mounted || _floatingDateScrolling) return;
-      if (!_floatingDateVisible) return;
-      _updateState(() => _floatingDateVisible = false);
+      if (!_floatingDateVisible && !_floatingTopicVisible) return;
+      _updateState(() {
+        _floatingDateVisible = false;
+        _floatingTopicVisible = false;
+      });
     });
   }
 
@@ -204,10 +207,26 @@ extension _ChatViewScrollSession on _ChatViewState {
         messageTop < 40;
     final unix = message.date;
     final visible = !separatorOnScreen;
-    if (_floatingDateUnix == unix && _floatingDateVisible == visible) return;
+    // In an all-topics forum transcript the topmost message also names its
+    // topic. Hide the plate while that topic's own inline section header is
+    // still at the top; otherwise it would duplicate the header on screen.
+    final topicId = _showsForumTopicSections ? _topicSectionId(message) : null;
+    var topicVisible = topicId != null;
+    if (topicId != null && messageTop > -2 && messageTop < 40) {
+      final index = _vm.messages.indexWhere((m) => m.id == topMessageId);
+      if (index >= 0 && _needsTopicSeparator(index)) topicVisible = false;
+    }
+    if (_floatingDateUnix == unix &&
+        _floatingDateVisible == visible &&
+        _floatingTopicId == topicId &&
+        _floatingTopicVisible == topicVisible) {
+      return;
+    }
     _updateState(() {
       _floatingDateUnix = unix;
       _floatingDateVisible = visible;
+      _floatingTopicId = topicId;
+      _floatingTopicVisible = topicVisible;
     });
   }
 

@@ -1413,6 +1413,25 @@ class ChatViewModel extends ChangeNotifier {
     }
   }
 
+  /// A topic switch restores a transcript from its session snapshot and
+  /// resolves reply anchors before getMe answers. Our own messages then hold
+  /// -1 / 0, and a reply quoting one falls back to the theme line even after
+  /// the account's colour is known. Re-stamp every own bubble and every quote
+  /// that points at one when identity lands.
+  void _patchMeIdentity() {
+    if (meAccentColorId < 0 && meBackgroundEmojiId == 0) return;
+    for (final message in _allMessagesById.values) {
+      if (message.isOutgoing && !message.senderIsChat) {
+        message.senderAccentColorId = meAccentColorId;
+        message.senderBackgroundEmojiId = meBackgroundEmojiId;
+      }
+      if (message.replyToIsOwnMessage) {
+        message.replyToSenderAccentColorId = meAccentColorId;
+        message.replyToSenderBackgroundEmojiId = meBackgroundEmojiId;
+      }
+    }
+  }
+
   Future<void> _loadMe() async {
     try {
       final me = await _client.query({'@type': 'getMe'});
@@ -1433,6 +1452,7 @@ class ChatViewModel extends ChangeNotifier {
       mePhoto = TDParse.smallPhoto(me.obj('profile_photo'));
       meAccentColorId = me.integer('accent_color_id') ?? -1;
       meBackgroundEmojiId = me.int64('background_custom_emoji_id') ?? 0;
+      _patchMeIdentity();
       notifyListeners();
     } catch (_) {}
   }
@@ -3870,6 +3890,7 @@ class ChatViewModel extends ChangeNotifier {
       // A kept copy of OUR own message carries our peer colour and
       // reply-header emoji: our id is never in the sender cache.
       final own = entry.senderId == accountUserId;
+      m.replyToIsOwnMessage = own;
       m.replyToSender = own ? meName : (info?.name ?? '');
       m.replyToSenderAccentColorId = own
           ? meAccentColorId
@@ -4015,6 +4036,7 @@ class ChatViewModel extends ChangeNotifier {
     // messages never reach the sender cache. A chat-sent post keeps its own
     // (empty) identity instead of borrowing ours.
     final ownQuoted = quoted.isOutgoing && !quoted.senderIsChat;
+    m.replyToIsOwnMessage = ownQuoted;
     m.replyToSenderAccentColorId = ownQuoted
         ? meAccentColorId
         : quoted.senderAccentColorId;
