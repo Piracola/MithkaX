@@ -56,6 +56,7 @@ void main() {
     ChatMessage message, {
     bool outgoing = true,
     bool forceShowTimestamp = true,
+    bool isGroup = false,
   }) async {
     final preferences = await SharedPreferences.getInstance();
     final theme = ThemeController(preferences);
@@ -69,7 +70,7 @@ void main() {
               child: MessageBubble(
                 message: message,
                 peerTitle: 'Channel',
-                isGroup: false,
+                isGroup: isGroup,
                 meId: 1,
                 forceShowTimestamp: forceShowTimestamp,
                 showChannelPostStats: true,
@@ -425,4 +426,26 @@ void main() {
       );
     },
   );
+
+  testWidgets('an incoming group name line never carries the clock', (
+    tester,
+  ) async {
+    await pumpBubble(
+      tester,
+      message(id: 19, outgoing: false),
+      outgoing: false,
+      isGroup: true,
+    );
+    final header = tester.getRect(
+      find.byKey(const ValueKey('messageSenderHeader-19')),
+    );
+    final time = tester.getRect(
+      find.byKey(const ValueKey('messageTappedTimestamp')),
+    );
+    final bubble = tester.getRect(
+      find.byKey(const ValueKey('messageTextBubble-19')),
+    );
+    expect(header.contains(time.center), isFalse);
+    expect(time.top, greaterThan(bubble.bottom - 6));
+  });
 }
