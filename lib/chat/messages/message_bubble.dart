@@ -40,6 +40,7 @@ import '../../settings/ai_translation/translation_controller.dart';
 import '../../settings/privacy_security/sensitive_content_controller.dart';
 import '../../tdlib/json_helpers.dart';
 import '../../tdlib/td_client.dart';
+import '../../tdlib/td_image_loader.dart';
 import '../../tdlib/td_models.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/content_size.dart';
@@ -6647,6 +6648,96 @@ class _ReplyEmojiGlyph {
   final bool quoteOnly;
 }
 
+/// One reply-header glyph that stays invisible until its sticker asset is on
+/// disk. Custom emoji resolve in two stages — sticker metadata, then the file
+/// download — and the old direct [CustomEmojiView] painted a square placeholder
+/// between them over the reply's tinted panel.
+class _ReplyEmojiAssetGlyph extends StatefulWidget {
+  const _ReplyEmojiAssetGlyph({
+    required this.id,
+    required this.size,
+    required this.color,
+  });
+
+  final int id;
+  final double size;
+  final Color color;
+
+  @override
+  State<_ReplyEmojiAssetGlyph> createState() => _ReplyEmojiAssetGlyphState();
+}
+
+class _ReplyEmojiAssetGlyphState extends State<_ReplyEmojiAssetGlyph> {
+  StreamSubscription<int>? _sub;
+  bool _fileReady = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _resolve();
+  }
+
+  @override
+  void didUpdateWidget(covariant _ReplyEmojiAssetGlyph oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.id != widget.id) {
+      _sub?.cancel();
+      _sub = null;
+      _fileReady = false;
+      _resolve();
+    }
+  }
+
+  void _resolve() {
+    final center = CustomEmojiCenter.shared;
+    final sticker = center.get(widget.id);
+    if (sticker == null) {
+      center.request(widget.id);
+      _sub ??= center.onResolved.listen((id) {
+        if (id == widget.id && mounted) _resolve();
+      });
+      return;
+    }
+    _sub?.cancel();
+    _sub = null;
+    final ref = sticker.thumb ?? sticker.file;
+    if (ref == null) return;
+    unawaited(_load(ref));
+  }
+
+  Future<void> _load(TdFileRef ref) async {
+    await TdFileCenter.shared.pathFor(ref);
+    if (!mounted) return;
+    setState(() => _fileReady = true);
+  }
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // Keep the CustomEmojiView mounted (it owns the metadata request and the
+    // fade-in once the asset is decoded) but paint nothing until the file is
+    // on disk. A transparent color filter hides the square TDImage placeholder
+    // without removing the widget from layout or adding an Opacity layer the
+    // scatter's own dimming already owns.
+    final glyph = CustomEmojiView(
+      id: widget.id,
+      size: widget.size,
+      color: widget.color,
+      animate: false,
+    );
+    if (_fileReady) return glyph;
+    return ColorFiltered(
+      colorFilter: const ColorFilter.mode(Colors.transparent, BlendMode.dstIn),
+      child: glyph,
+    );
+  }
+}
+
 /// exteraless's reply-header emoji: the quoted author's peer-colour background
 /// emoji (`user.background_custom_emoji_id`), scattered as nine faint glyphs
 /// toward the marker's trailing edge exactly like
@@ -6707,11 +6798,10 @@ class _ReplyEmojiWatermark extends StatelessWidget {
                       height: size,
                       child: Opacity(
                         opacity: 0.30 * glyph.alpha,
-                        child: CustomEmojiView(
+                        child: _ReplyEmojiAssetGlyph(
                           id: id,
                           size: size,
                           color: color,
-                          animate: false,
                         ),
                       ),
                     );
