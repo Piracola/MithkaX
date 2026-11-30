@@ -310,9 +310,19 @@ class ImageMediaAlbumBubble extends StatelessWidget {
                       ),
                     ),
                     if (showAvatar) ...[const SizedBox(width: 8), avatar()],
+                    if (!showAvatar)
+                      // Keep the avatar lane so a run without a face still
+                      // lines up with the album above/below it.
+                      SizedBox(
+                        width: 38 * ContentSizeScope.of(context).appScale + 8,
+                      ),
                   ]
                 : [
                     if (showAvatar) ...[avatar(), const SizedBox(width: 8)],
+                    if (!showAvatar)
+                      SizedBox(
+                        width: 38 * ContentSizeScope.of(context).appScale + 8,
+                      ),
                     Flexible(child: body),
                   ],
           ),
@@ -363,6 +373,7 @@ class ImageMediaAlbumBubble extends StatelessWidget {
       ),
       nameColorsDisabledFallback:
           cloudTheme?.senderNameColor ?? colors.linkBlue,
+      brightness: Theme.of(context).brightness,
     );
     final bubbleBackground = theme.effectiveMessageBubbleBackgroundSpecFor(
       outgoing: false,
@@ -420,6 +431,7 @@ class ImageMediaAlbumBubble extends StatelessWidget {
         isPremium: _first.replyToSenderIsPremium,
       ),
       nameColorsDisabledFallback: cloud?.senderNameColor ?? fallback,
+      brightness: Theme.of(context).brightness,
     );
   }
 

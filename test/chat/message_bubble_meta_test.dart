@@ -57,6 +57,8 @@ void main() {
     bool outgoing = true,
     bool forceShowTimestamp = true,
     bool isGroup = false,
+    bool showSenderName = true,
+    bool showAvatar = true,
   }) async {
     final preferences = await SharedPreferences.getInstance();
     final theme = ThemeController(preferences);
@@ -74,6 +76,8 @@ void main() {
                 meId: 1,
                 forceShowTimestamp: forceShowTimestamp,
                 showChannelPostStats: true,
+                showSenderName: showSenderName,
+                showAvatar: showAvatar,
               ),
             ),
           ),
@@ -447,5 +451,58 @@ void main() {
     );
     expect(header.contains(time.center), isFalse);
     expect(time.top, greaterThan(bubble.bottom - 6));
+  });
+
+  testWidgets('a run without an avatar keeps the incoming bubble lane', (
+    tester,
+  ) async {
+    await pumpBubble(
+      tester,
+      message(id: 31, outgoing: false),
+      outgoing: false,
+      isGroup: true,
+    );
+    final withAvatar = tester.getRect(
+      find.byKey(const ValueKey('messageTextBubble-31')),
+    );
+    await pumpBubble(
+      tester,
+      message(id: 32, outgoing: false),
+      outgoing: false,
+      isGroup: true,
+      showSenderName: false,
+      showAvatar: false,
+    );
+    final withoutAvatar = tester.getRect(
+      find.byKey(const ValueKey('messageTextBubble-32')),
+    );
+    expect(
+      withoutAvatar.left,
+      closeTo(withAvatar.left, 0.5),
+      reason: 'the hidden avatar must not let the bubble slide to the edge',
+    );
+  });
+
+  testWidgets('a run without an avatar keeps the outgoing bubble lane', (
+    tester,
+  ) async {
+    await pumpBubble(tester, message(id: 33));
+    final withAvatar = tester.getRect(
+      find.byKey(const ValueKey('messageTextBubble-33')),
+    );
+    await pumpBubble(
+      tester,
+      message(id: 34),
+      showSenderName: false,
+      showAvatar: false,
+    );
+    final withoutAvatar = tester.getRect(
+      find.byKey(const ValueKey('messageTextBubble-34')),
+    );
+    expect(
+      withoutAvatar.right,
+      closeTo(withAvatar.right, 0.5),
+      reason: 'the hidden trailing avatar must not move the bubble edge',
+    );
   });
 }

@@ -1118,24 +1118,27 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
   /// decides the colour — the emoji status plays no part; a quote with no
   /// resolved accent keeps the theme line, and the switch off leaves the
   /// plain theme marker exactly as before.
-  Color _replyAccentColor(bool outgoing) {
+  /// A collectible accent can carry two colours; the first is the bar/ink,
+  /// the pair is the split name. Built-in accents return one.
+  List<Color> _replyAccentColors(bool outgoing) {
     final fallback = _messageReplyLineColor(outgoing);
-    if (!_theme.replyQuoteSenderStyle) return fallback;
+    if (!_theme.replyQuoteSenderStyle) return [fallback];
     // exteraless uses UserObject.getColorId: a peer without a custom accent
     // still gets its id-derived theme colour (id % 7), not the plain reply
     // line. That default is what keeps a reply-to-me marker coloured.
     final accentColorId = message.replyToSenderAccentColorId >= 0
         ? message.replyToSenderAccentColorId
         : (message.replyToSenderId > 0 ? message.replyToSenderId % 7 : -1);
-    if (accentColorId < 0) return fallback;
+    if (accentColorId < 0) return [fallback];
     final cloudTheme = _theme.cloudThemeFor(_brightness);
-    return messageNameColorForSender(
+    return messageNameColorsForSender(
       theme: cloudTheme,
       accentColorId: accentColorId,
       showNameColors: _theme.chatNameColorAudience.shows(
         isPremium: message.replyToSenderIsPremium,
       ),
       nameColorsDisabledFallback: cloudTheme?.senderNameColor ?? fallback,
+      brightness: _brightness,
     );
   }
 
@@ -1532,7 +1535,13 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                     ),
                     withLongPress: false,
                   ),
-                ],
+                ] else
+                  // The trailing avatar lane is reserved too, so a hidden face
+                  // never lets an outgoing bubble drift past the run's right
+                  // edge.
+                  SizedBox(
+                    width: 38 * ContentSizeScope.of(context).appScale + 8,
+                  ),
               ]
             : [
                 if (widget.bubble.showAvatar) ...[
@@ -1556,7 +1565,13 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                     withLongPress: true,
                   ),
                   const SizedBox(width: 8),
-                ],
+                ] else
+                  // Keep the leading gutter: a run without an avatar must not
+                  // slide its bubble to the screen edge. Only the face is
+                  // omitted; the lane every other message uses stays.
+                  SizedBox(
+                    width: 38 * ContentSizeScope.of(context).appScale + 8,
+                  ),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1654,6 +1669,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
       ),
       nameColorsDisabledFallback:
           cloudTheme?.senderNameColor ?? _colors.linkBlue,
+      brightness: _brightness,
     );
     final showStatus =
         theme.chatStatusEmojiMode.visible && message.senderEmojiStatusId != 0;
@@ -5133,7 +5149,8 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
   /// [_replyAccentColor]); the settings switch turns the author styling off and
   /// leaves one plain theme-coloured marker.
   Widget _replyQuote(bool outgoing) {
-    final line = _replyAccentColor(outgoing);
+    final accentColors = _replyAccentColors(outgoing);
+    final line = accentColors.first;
     final faded = _messageReplyTextColor(outgoing);
     final sender = message.replyToSender ?? '';
     final targetId = message.replyToMessageId;
@@ -5209,17 +5226,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           if (sender.isNotEmpty)
-                            Text.rich(
-                              TextSpan(
-                                text: sender,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(fontSize: 14, color: line),
-                            ),
+                            _replySenderName(sender, accentColors, line),
                           if ((message.replyPreviewText ?? '').isNotEmpty) ...[
                             const SizedBox(height: 1),
                             _replyPreviewText(
@@ -5249,6 +5256,31 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     caseSensitive: false,
     unicode: true,
   );
+
+  /// The quoted author's name. A collectible accent with a second colour
+  /// paints the split name like the reference client; a single-colour accent
+  /// stays a plain text run.
+  Widget _replySenderName(String sender, List<Color> colors, Color line) {
+    final text = Text.rich(
+      TextSpan(
+        text: sender,
+        style: const TextStyle(fontWeight: FontWeight.w700),
+      ),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        fontSize: 14,
+        color: colors.length > 1 ? Colors.white : line,
+      ),
+    );
+    if (colors.length < 2) return text;
+    return ShaderMask(
+      blendMode: BlendMode.srcIn,
+      shaderCallback: (bounds) =>
+          LinearGradient(colors: colors).createShader(bounds),
+      child: text,
+    );
+  }
 
   /// The quoted reply's preview, spaced like the body it answers and set one
   /// step below it (14pt at the default body size), the reference client's
