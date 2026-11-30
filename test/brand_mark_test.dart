@@ -148,26 +148,37 @@ void main() {
     expect(ink.width / ink.height, closeTo(23 / 24, 0.001));
   });
 
-  testWidgets('the square mark carries the splash ring above the glyph', (
-    tester,
-  ) async {
+  testWidgets('the square mark strokes the glyph edge', (tester) async {
     final (bytes, width) = await _capture(tester, BrandMark(size: 192));
     final imageHeight = bytes.length ~/ (width * 4);
-    final cx = width ~/ 2;
-    final markTop = (imageHeight - 192) ~/ 2;
-    var ringPixel = false;
-    for (var y = markTop + 2; y < markTop + 24; y++) {
-      final i = (y * width + cx) * 4;
+    final markLeft = (width - 192) ~/ 2;
+    final row = imageHeight ~/ 2;
+    // Ink is 138 tall and 23/24 as wide, centred in the 192 box.
+    final inkLeft = markLeft + ((192 - 192 * 0.72 * 23 / 24) / 2).round();
+    bool blue(int x) {
+      final i = (row * width + x) * 4;
       final r = bytes[i], g = bytes[i + 1], b = bytes[i + 2], a = bytes[i + 3];
-      if (a > 200 && b > r + 20 && b > g + 5) {
-        ringPixel = true;
-        break;
-      }
+      return a > 200 && b > r + 20 && b > g + 5;
     }
+
+    // A separate circle used to float in this gap; a tight stroke leaves it
+    // empty.
     expect(
-      ringPixel,
-      isTrue,
-      reason: 'the hairline rim sits between the box edge and the ink',
+      [
+        for (var x = markLeft; x < inkLeft - 3; x++)
+          if (blue(x)) x,
+      ],
+      isEmpty,
+      reason: 'no rim floats away from the glyph',
+    );
+    // The stroke itself sits on the ink's left edge.
+    expect(
+      [
+        for (var x = inkLeft - 3; x < inkLeft + 8; x++)
+          if (blue(x)) x,
+      ],
+      isNotEmpty,
+      reason: 'the hairline rim traces the glyph edge',
     );
   });
 
