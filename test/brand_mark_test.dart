@@ -63,6 +63,34 @@ List<double> _mean(List<List<int>> pixels) {
   return [for (final total in totals) total / pixels.length];
 }
 
+/// Captures [mark] on white and returns the raw RGBA bytes plus width.
+Future<(List<int>, int)> _capture(WidgetTester tester, Widget mark) async {
+  await tester.pumpWidget(
+    MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: ColoredBox(
+        color: const Color(0xFFFFFFFF),
+        child: RepaintBoundary(
+          key: _brandKey,
+          child: Center(child: mark),
+        ),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+  final boundary = tester.renderObject<RenderRepaintBoundary>(
+    find.byKey(_brandKey),
+  );
+  late final (List<int>, int) result;
+  await tester.runAsync(() async {
+    final image = await boundary.toImage();
+    final data = await image.toByteData();
+    result = (data!.buffer.asUint8List(), image.width);
+    image.dispose();
+  });
+  return result;
+}
+
 void main() {
   tearDown(() => AppTheme.applyBrand(const Color(AppTheme.defaultBrand)));
 
@@ -115,14 +143,44 @@ void main() {
     await tester.pumpWidget(Center(child: BrandMark(size: 100)));
     expect(tester.getSize(find.byType(BrandMark)), const Size(100, 100));
 
-    final ink = tester.getSize(
-      find.descendant(
-        of: find.byType(BrandMark),
-        matching: find.byType(CustomPaint),
-      ),
-    );
+    final ink = tester.getSize(find.byKey(const ValueKey('brandMarkInk')));
     expect(ink.height, closeTo(72, 0.01));
     expect(ink.width / ink.height, closeTo(23 / 24, 0.001));
+  });
+
+  testWidgets('the square mark carries the splash ring above the glyph', (
+    tester,
+  ) async {
+    final (bytes, width) = await _capture(tester, BrandMark(size: 192));
+    final imageHeight = bytes.length ~/ (width * 4);
+    final cx = width ~/ 2;
+    final markTop = (imageHeight - 192) ~/ 2;
+    var ringPixel = false;
+    for (var y = markTop + 2; y < markTop + 24; y++) {
+      final i = (y * width + cx) * 4;
+      final r = bytes[i], g = bytes[i + 1], b = bytes[i + 2], a = bytes[i + 3];
+      if (a > 200 && b > r + 20 && b > g + 5) {
+        ringPixel = true;
+        break;
+      }
+    }
+    expect(
+      ringPixel,
+      isTrue,
+      reason: 'the hairline rim sits between the box edge and the ink',
+    );
+  });
+
+  testWidgets('the ink mark defaults to no rim', (tester) async {
+    final (bytes, width) = await _capture(tester, BrandMark.ink(ink: 84));
+    final cx = width ~/ 2;
+    var ringPixel = false;
+    for (var y = 2; y < 12; y++) {
+      final i = (y * width + cx) * 4;
+      final r = bytes[i], g = bytes[i + 1], b = bytes[i + 2], a = bytes[i + 3];
+      if (a > 200 && b > r + 20 && b > g + 5) ringPixel = true;
+    }
+    expect(ringPixel, isFalse, reason: 'ring: false leaves the slot empty');
   });
 
   testWidgets('the ink constructor hugs the glyph', (tester) async {

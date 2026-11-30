@@ -995,7 +995,7 @@ class SplashView extends StatelessWidget {
                       ),
                     ),
                   ),
-                  BrandMark(size: AppMetric.splashMarkSize),
+                  BrandMark(size: AppMetric.splashMarkSize, ring: false),
                 ],
               ),
             ),
