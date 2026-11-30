@@ -2946,12 +2946,15 @@ class _ChatViewState extends State<ChatView> {
                   if (_floatingTopicId != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 4),
-                      child: _floatingPillTransition(
-                        animationKey: const ValueKey(
-                          'chat-floating-topic-animation',
+                      child: IgnorePointer(
+                        ignoring: !_floatingTopicVisible,
+                        child: _floatingPillTransition(
+                          animationKey: const ValueKey(
+                            'chat-floating-topic-animation',
+                          ),
+                          visible: _floatingTopicVisible,
+                          child: _floatingTopicPill(_floatingTopicId!),
                         ),
-                        visible: _floatingTopicVisible,
-                        child: _floatingTopicPill(_floatingTopicId!),
                       ),
                     ),
                 ],
@@ -4822,7 +4825,7 @@ class _ChatViewState extends State<ChatView> {
     final targetAlpha = linkedHighlighted && _linkedMessageHighlightActive
         ? 0.06
         : searchHighlighted
-        ? 0.10
+        ? 0.12
         : 0.0;
     final wash = AnimatedContainer(
       key: ValueKey('messageNavigationHighlight-${entry.last.id}'),
