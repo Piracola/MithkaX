@@ -1422,6 +1422,7 @@ class ChatViewModel extends ChangeNotifier {
   /// that points at one when identity lands.
   void _patchMeIdentity() {
     if (meAccentColorId < 0 && meBackgroundEmojiId == 0) return;
+    _ensureMessageIndexes();
     for (final message in _allMessagesById.values) {
       if (message.isOutgoing && !message.senderIsChat) {
         message.senderAccentColorId = meAccentColorId;
