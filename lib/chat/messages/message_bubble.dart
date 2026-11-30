@@ -5676,17 +5676,17 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                     ),
                   if (hasReplyQuote)
                     Padding(
-                      // The marker spans the picture exactly: a reply to a
-                      // photo reads as part of the photo, not as a short
-                      // content-sized card floating above it.
+                      // A full-width marker reads as a second bubble glued to
+                      // the album edge. Keep it substantial (the lane minus a
+                      // small inset) but leave the card's edge visible.
                       padding: EdgeInsets.fromLTRB(
-                        0,
+                        8,
                         hasAttributionHeader ? 0 : 6,
-                        0,
+                        8,
                         6,
                       ),
                       child: SizedBox(
-                        width: mediaWidth,
+                        width: math.max(0, mediaWidth - 16),
                         child: _replyQuote(outgoing),
                       ),
                     ),
