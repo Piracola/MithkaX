@@ -187,10 +187,11 @@ void main() {
       findsOneWidget,
     );
     final media = find.byKey(const ValueKey('messageMediaClip-61'));
-    expect(
-      tester.getRect(quote).width,
-      moreOrLessEquals(tester.getRect(media).width),
-    );
+    final quoteRect = tester.getRect(quote);
+    final mediaRect = tester.getRect(media);
+    expect(quoteRect.width, moreOrLessEquals(mediaRect.width - 16));
+    expect(quoteRect.left, moreOrLessEquals(mediaRect.left + 8));
+    expect(quoteRect.right, moreOrLessEquals(mediaRect.right - 8));
 
     expect(tester.takeException(), isNull);
   });
