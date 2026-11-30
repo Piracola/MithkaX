@@ -27,6 +27,7 @@ import 'message_direction.dart';
 import 'message_reaction_chips.dart';
 import 'message_reply_count_badge.dart';
 import 'mobile_message_text_selection.dart';
+import 'reply_quote_bar.dart';
 import 'telegram_rich_text.dart';
 
 typedef MediaAlbumImageBuilder =
@@ -99,6 +100,7 @@ class ImageMediaAlbumBubble extends StatelessWidget {
     this.onOpenImage,
     this.onPlayVideo,
     this.onEditCaption,
+    this.onOpenReply,
     this.onOpenComments,
     this.onLongPress,
     this.onToggleReaction,
@@ -150,6 +152,7 @@ class ImageMediaAlbumBubble extends StatelessWidget {
   final ValueChanged<ChatMessage>? onOpenImage;
   final ValueChanged<ChatMessage>? onPlayVideo;
   final ValueChanged<ChatMessage>? onEditCaption;
+  final ValueChanged<int>? onOpenReply;
   final ValueChanged<ChatMessage>? onOpenComments;
   final void Function(
     ChatMessage message,
@@ -402,6 +405,25 @@ class ImageMediaAlbumBubble extends StatelessWidget {
     );
   }
 
+  Color _albumReplyLine(
+    BuildContext context, {
+    required bool outgoing,
+    required Color fallback,
+  }) {
+    final accent = _first.replyToSenderAccentColorId;
+    if (accent < 0) return fallback;
+    final theme = context.watch<ThemeController>();
+    final cloud = theme.cloudThemeFor(Theme.of(context).brightness);
+    return messageNameColorForSender(
+      theme: cloud,
+      accentColorId: accent,
+      showNameColors: theme.chatNameColorAudience.shows(
+        isPremium: _first.replyToSenderIsPremium,
+      ),
+      nameColorsDisabledFallback: cloud?.senderNameColor ?? fallback,
+    );
+  }
+
   Widget _gallery(
     BuildContext context, {
     required bool outgoing,
@@ -515,6 +537,24 @@ class ImageMediaAlbumBubble extends StatelessWidget {
                 2,
               ),
               child: _viaBotHeader(context, _first),
+            ),
+          if (_first.replyPreviewText != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(padding, padding, padding, 0),
+              child: ReplyQuoteBar(
+                key: ValueKey('messageAlbumReplyQuote-${_first.id}'),
+                message: _first,
+                line: _albumReplyLine(
+                  context,
+                  outgoing: outgoing,
+                  fallback: outgoing ? outgoingText : incomingText,
+                ),
+                faded: baseTextColor.withValues(alpha: 0.72),
+                width: layout.width,
+                onTap: _first.replyToMessageId == null || onOpenReply == null
+                    ? null
+                    : () => onOpenReply!(_first.replyToMessageId!),
+              ),
             ),
           Padding(
             padding: const EdgeInsets.all(padding),

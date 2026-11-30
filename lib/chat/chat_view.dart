@@ -5108,6 +5108,7 @@ class _ChatViewState extends State<ChatView> {
         onOpenImage: _openImage,
         onPlayVideo: _playVideo,
         onEditCaption: (message) => unawaited(_editMessageText(message)),
+        onOpenReply: _openReplyMessage,
         onOpenComments: _openMessageComments,
         onLongPress: _showActionMenuForMessage,
         onToggleReaction: (message, reaction) =>

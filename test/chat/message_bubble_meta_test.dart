@@ -328,4 +328,65 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 2));
   });
+
+  testWidgets('an album reply quote spans the grid, not the card edge', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues(const {});
+    final preferences = await SharedPreferences.getInstance();
+    final theme = ThemeController(preferences);
+    addTearDown(theme.dispose);
+    ChatMessage tile(int id, String text, {bool reply = false}) =>
+        ChatMessage(
+            id: id,
+            isOutgoing: false,
+            text: text,
+            date: 1700000000,
+            contentType: 'messageDocument',
+            senderId: 2,
+            senderName: 'Alice',
+            document: MessageDocument(
+              fileName: '$id.pdf',
+              size: 10,
+              ext: 'pdf',
+              file: TdFileRef(id: id),
+            ),
+          )
+          ..replyToMessageId = reply ? 12 : null
+          ..replyToSender = reply ? 'Bob' : null
+          ..replyToPreview = reply ? 'the quoted message' : null;
+    await tester.pumpWidget(
+      ChangeNotifierProvider<ThemeController>.value(
+        value: theme,
+        child: MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: ImageMediaAlbumBubble(
+                messages: [tile(41, 'Caption', reply: true), tile(42, '')],
+                peerTitle: 'Channel',
+                isGroup: true,
+                meId: 1,
+                onOpenImage: (message) {},
+                onOpenReply: (id) {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+
+    final card = tester.getRect(
+      find.byKey(const ValueKey('messageImageAlbumCard-41')),
+    );
+    final quote = tester.getRect(
+      find.byKey(const ValueKey('messageAlbumReplyQuote-41')),
+    );
+    expect(quote.width, closeTo(card.width - 8, 1.5));
+    expect(quote.left, closeTo(card.left + 4, 1.5));
+    expect(quote.top, greaterThan(card.top));
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 2));
+  });
 }
