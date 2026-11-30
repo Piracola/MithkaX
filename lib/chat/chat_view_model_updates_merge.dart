@@ -831,6 +831,7 @@ extension ChatViewModelUpdates on ChatViewModel {
     // (empty) identity instead of borrowing ours.
     final ownQuoted = quoted.isOutgoing && !quoted.senderIsChat;
     m.replyToIsOwnMessage = ownQuoted;
+    m.replyToSenderId = quoted.senderId ?? 0;
     m.replyToSenderAccentColorId = ownQuoted
         ? meAccentColorId
         : quoted.senderAccentColorId;
@@ -838,7 +839,7 @@ extension ChatViewModelUpdates on ChatViewModel {
         ? meBackgroundEmojiId
         : quoted.senderBackgroundEmojiId;
     m.replyToSenderEmojiStatusId = quoted.senderEmojiStatusId;
-    m.replyToSenderIsPremium = quoted.senderIsPremium;
+    m.replyToSenderIsPremium = ownQuoted ? meIsPremium : quoted.senderIsPremium;
     if (quoted.isOutgoing) {
       m.replyToSender = meName;
       return;
@@ -2210,6 +2211,7 @@ extension ChatViewModelUpdates on ChatViewModel {
     m.replyToPreview = body;
     m.replyToDate = entry.date;
     if (entry.senderId != 0) {
+      m.replyToSenderId = entry.senderId;
       final info = _senderCache[entry.senderId];
       // A kept copy of OUR own message carries our peer colour and
       // reply-header emoji: our id is never in the sender cache.

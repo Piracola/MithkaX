@@ -74,6 +74,7 @@ class ImageMediaAlbumBubble extends StatelessWidget {
     required this.messages,
     required this.peerTitle,
     required this.isGroup,
+    this.showSenderName = true,
     this.peerPhoto,
     this.meName = AppStringKeys.chatMeLabel,
     this.mePhoto,
@@ -119,6 +120,10 @@ class ImageMediaAlbumBubble extends StatelessWidget {
   final String peerTitle;
   final TdFileRef? peerPhoto;
   final bool isGroup;
+
+  /// False when this album continues a run from the same sender; the run's
+  /// first bubble already carries the name.
+  final bool showSenderName;
   final String meName;
   final TdFileRef? mePhoto;
   final int? meId;
@@ -257,7 +262,8 @@ class ImageMediaAlbumBubble extends StatelessWidget {
         // line when there is one, and otherwise hangs under the card at its
         // own edge. It is armed by the always-show setting or by hover —
         // exactly what arms a bubble's floating label.
-        final hasSenderRow = !outgoing && isGroup && first.senderName != null;
+        final hasSenderRow =
+            showSenderName && !outgoing && isGroup && first.senderName != null;
         final theme = context.watch<ThemeController>();
         final showsTime = theme.alwaysShowMessageTime || hovering;
         final timedMedia = hasSenderRow || !showsTime

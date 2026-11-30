@@ -29,6 +29,7 @@ import '../../history/message_history_store.dart';
 import '../../history/message_history_view.dart';
 import '../../moments/story_management_view.dart';
 import '../../notifications/notification_settings_payload.dart';
+import '../../profile/profile_detail_view.dart';
 import '../../profile/qr_code_view.dart';
 import '../../settings/chat_folder_service.dart';
 import '../../settings/privacy_security/hidden_sender_store.dart';
@@ -401,6 +402,14 @@ class _ChatInfoViewState extends State<ChatInfoView> {
   void dispose() {
     _vm.dispose();
     super.dispose();
+  }
+
+  void _openMemberProfile(ChatMember member) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => ProfileDetailView(userId: member.id, name: member.name),
+      ),
+    );
   }
 
   void _openMembers() {
@@ -781,7 +790,7 @@ class _ChatInfoViewState extends State<ChatInfoView> {
                 children: [
                   for (final m in shown)
                     GestureDetector(
-                      onTap: _openMembers,
+                      onTap: () => _openMemberProfile(m),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [

@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 ///
 /// A reply jump used to paint a flat brand wash over the destination. The
 /// reference client's landing mark is a short light effect, so this draws a
-/// soft beam that travels from the right edge towards the left exactly once,
+/// soft beam that travels from the left edge towards the right exactly once,
 /// over a faint tint that rises and falls with it. The beam is additive, so
 /// the message underneath keeps its own colours while the light passes over.
 class MessageNavigationGlow extends StatefulWidget {
@@ -59,13 +59,13 @@ class _MessageNavigationGlowState extends State<MessageNavigationGlow>
 class MessageNavigationGlowPainter extends CustomPainter {
   MessageNavigationGlowPainter({required this.progress, required this.color});
 
-  /// 0 = beam off the right edge, 1 = beam off the left edge.
+  /// 0 = beam off the left edge, 1 = beam off the right edge.
   final double progress;
   final Color color;
 
   /// The beam's centre for a [width]-wide row. Testable so a regression can
-  /// prove the light really travels right-to-left instead of just fading.
-  double beamCenterX(double width) => width * (1.15 - 2.3 * progress);
+  /// prove the light really travels left-to-right instead of just fading.
+  double beamCenterX(double width) => width * (-0.15 + 2.3 * progress);
 
   @override
   void paint(Canvas canvas, Size size) {

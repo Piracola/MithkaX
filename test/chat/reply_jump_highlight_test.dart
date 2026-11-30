@@ -295,7 +295,7 @@ void main() {
     );
 
     // The landing mark is a theme-coloured light, not just a static tint: it
-    // starts off the right edge and travels left while the row is held.
+    // starts off the left edge and travels right while the row is held.
     final glow = find.byType(MessageNavigationGlow);
     expect(glow, findsOneWidget);
     MessageNavigationGlowPainter glowPainter() {
@@ -311,8 +311,8 @@ void main() {
     expect(glowPainter().progress, greaterThan(firstProgress));
     expect(
       glowPainter().beamCenterX(390),
-      lessThan(firstX),
-      reason: 'the light travels from the right edge to the left',
+      greaterThan(firstX),
+      reason: 'the light travels from the left edge to the right',
     );
 
     // Still washed past the old 650 ms desktop hold. The row is gone from the

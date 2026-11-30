@@ -47,6 +47,27 @@ void main() {
               };
             case 'getChatHistory':
               return {'@type': 'messages', 'messages': <Object>[]};
+            case 'getMessages':
+              return {
+                '@type': 'messages',
+                'messages': [
+                  {
+                    '@type': 'message',
+                    'id': 30,
+                    'chat_id': _chatId,
+                    'date': 99,
+                    'is_outgoing': false,
+                    'sender_id': {'@type': 'messageSenderUser', 'user_id': 1},
+                    'content': {
+                      '@type': 'messageText',
+                      'text': {
+                        '@type': 'formattedText',
+                        'text': 'my old message',
+                      },
+                    },
+                  },
+                ],
+              };
             case 'getForumTopics':
               return {'@type': 'forumTopics', 'topics': <Object>[]};
             default:
@@ -129,4 +150,110 @@ void main() {
       reason: 'and my reply-header emoji',
     );
   });
+
+  test(
+    'a bot-topic reply quoting me takes my accent once getMe lands',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      await SharedPreferences.getInstance();
+      meGate = Completer<Map<String, dynamic>>();
+
+      final mine = ChatMessage(
+        id: 20,
+        isOutgoing: true,
+        text: 'my message',
+        date: 100,
+        chatId: _chatId,
+        forumTopicId: _topicId,
+        senderName: 'Me',
+      );
+      final reply = ChatMessage(
+        id: 21,
+        isOutgoing: false,
+        text: 'replying to you',
+        date: 101,
+        chatId: _chatId,
+        forumTopicId: _topicId,
+        replyToMessageId: 20,
+        replyToChatId: _chatId,
+      );
+      final viewModel =
+          ChatViewModel(
+              chatId: _chatId,
+              forumTopicId: _topicId,
+              title: 'Topic bot',
+              markReadOnOpen: false,
+              sessionMessages: [reply, mine],
+              sessionAnchoredHistory: true,
+            )
+            ..isForumForTesting(false)
+            ..supportsBotTopicsForTesting(true);
+      addTearDown(viewModel.dispose);
+
+      viewModel.onAppear();
+      await Future<void>.delayed(const Duration(milliseconds: 40));
+      meGate.complete({
+        '@type': 'user',
+        'id': 1,
+        'first_name': 'Me',
+        'accent_color_id': 5,
+        'background_custom_emoji_id': 99,
+      });
+      await Future<void>.delayed(const Duration(milliseconds: 40));
+
+      final anchor = viewModel.messageForId(21)!;
+      expect(anchor.replyToIsOwnMessage, isTrue);
+      expect(anchor.replyToSenderAccentColorId, 5);
+      expect(anchor.replyToSenderBackgroundEmojiId, 99);
+    },
+  );
+
+  test(
+    'a bot-topic quote stripped of its outgoing flag still takes my accent',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      await SharedPreferences.getInstance();
+      meGate = Completer<Map<String, dynamic>>();
+
+      final reply = ChatMessage(
+        id: 31,
+        isOutgoing: false,
+        text: 'replying to my older message',
+        date: 101,
+        chatId: _chatId,
+        forumTopicId: _topicId,
+        replyToMessageId: 30,
+        replyToChatId: _chatId,
+      );
+      final viewModel =
+          ChatViewModel(
+              chatId: _chatId,
+              forumTopicId: _topicId,
+              title: 'Topic bot',
+              markReadOnOpen: false,
+              sessionMessages: [reply],
+              sessionAnchoredHistory: true,
+            )
+            ..isForumForTesting(false)
+            ..supportsBotTopicsForTesting(true);
+      addTearDown(viewModel.dispose);
+
+      viewModel.onAppear();
+      await Future<void>.delayed(const Duration(milliseconds: 40));
+      meGate.complete({
+        '@type': 'user',
+        'id': 1,
+        'first_name': 'Me',
+        'accent_color_id': 5,
+        'background_custom_emoji_id': 99,
+      });
+      await Future<void>.delayed(const Duration(milliseconds: 40));
+
+      final anchor = viewModel.messageForId(31)!;
+      expect(anchor.replyToSenderId, 1);
+      expect(anchor.replyToIsOwnMessage, isTrue);
+      expect(anchor.replyToSenderAccentColorId, 5);
+      expect(anchor.replyToSenderBackgroundEmojiId, 99);
+    },
+  );
 }

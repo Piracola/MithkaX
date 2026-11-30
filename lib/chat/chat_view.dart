@@ -167,6 +167,7 @@ import 'messages/message_swipe_reply.dart';
 import 'messages/message_text_quote.dart';
 import 'messages/poll_results_view.dart';
 import 'messages/quick_reaction_choice.dart';
+import 'messages/sender_name_run.dart';
 import 'messages/shared_contact_sheet.dart';
 import 'mini_apps/bot_api_access_warning.dart';
 import 'mini_apps/telegram_mini_app_view.dart';
@@ -2152,6 +2153,7 @@ class _ChatViewState extends State<ChatView> {
     List<ChatMessage> groupedMedia = const <ChatMessage>[],
     int? targetMediaMessageId,
     GlobalKey? targetMediaKey,
+    bool showSenderName = true,
   }) {
     if (groupedMedia.isEmpty) {
       _vm.ensureMessageCapabilities(message);
@@ -2174,6 +2176,7 @@ class _ChatViewState extends State<ChatView> {
         groupedMedia: groupedMedia,
         targetMediaMessageId: targetMediaMessageId,
         targetMediaKey: targetMediaKey,
+        showSenderName: showSenderName,
       ),
     );
   }
@@ -2188,6 +2191,7 @@ class _ChatViewState extends State<ChatView> {
     required List<ChatMessage> groupedMedia,
     required int? targetMediaMessageId,
     required GlobalKey? targetMediaKey,
+    bool showSenderName = true,
   }) {
     final mobileSelectionKey =
         !_vm.hasProtectedContent && _mobileTextSelectionMessageId == message.id
@@ -2204,6 +2208,7 @@ class _ChatViewState extends State<ChatView> {
       peerTitle: _vm.peerTitle,
       peerPhoto: _vm.peerPhoto,
       isGroup: _vm.isGroup,
+      showSenderName: showSenderName,
       meName: _vm.meName,
       mePhoto: _vm.mePhoto,
       meId: _vm.meId,
@@ -4667,6 +4672,17 @@ class _ChatViewState extends State<ChatView> {
     );
   }
 
+  /// Telegram's name rhythm: a run of consecutive messages from one sender
+  /// carries the name once, on its first bubble. The album's own header uses
+  /// the same answer as its owner's.
+  bool _showsSenderName(_TranscriptEntry entry, List<ChatMessage> messages) =>
+      showsSenderNameForMessage(
+        messages: messages,
+        index: entry.startIndex,
+        isGroup: _vm.isGroup,
+        separatorGap: _ChatViewState._separatorGap,
+      );
+
   Widget _buildTranscriptEntry(
     _TranscriptEntry entry,
     List<ChatMessage> messages,
@@ -4681,6 +4697,7 @@ class _ChatViewState extends State<ChatView> {
     // painting a second copy over it; the boundary below is keyed by the
     // entry's LAST message, so the flag is stored under the same id.
     _entryHasDateSeparator[entry.last.id] = needsDateSeparator;
+    final showsSenderName = _showsSenderName(entry, messages);
     final isTarget = entry.messages.any((m) => m.id == _scrollTargetId);
     final isPinned = entry.messages.any((m) => m.id == _vm.pinnedMessage?.id);
     final targetMessageId = isTarget
@@ -4722,6 +4739,7 @@ class _ChatViewState extends State<ChatView> {
           entry.messages,
           targetMessageId: targetMessageId,
           targetKey: targetKey,
+          showSenderName: showsSenderName,
         ),
       );
     } else if (entry.isDocumentGroup) {
@@ -4731,12 +4749,13 @@ class _ChatViewState extends State<ChatView> {
           entry,
           targetMessageId: targetMessageId,
           targetKey: targetKey,
+          showSenderName: showsSenderName,
         ),
       );
     } else {
       messageBody = _selectionEntry(
         entry,
-        _messageBubble(message, messageIndex),
+        _messageBubble(message, messageIndex, showSenderName: showsSenderName),
       );
     }
     final positionedMessageBody = usesExactMediaTarget || targetKey == null
@@ -4982,6 +5001,7 @@ class _ChatViewState extends State<ChatView> {
     _TranscriptEntry entry, {
     int? targetMessageId,
     GlobalKey? targetKey,
+    bool showSenderName = true,
   }) {
     for (final member in entry.messages) {
       _vm.ensureMessageCapabilities(member);
@@ -5002,6 +5022,7 @@ class _ChatViewState extends State<ChatView> {
           groupedMedia: entry.messages,
           targetMediaMessageId: targetMessageId,
           targetMediaKey: targetKey,
+          showSenderName: showSenderName,
         );
       },
     );
@@ -5011,6 +5032,7 @@ class _ChatViewState extends State<ChatView> {
     List<ChatMessage> group, {
     int? targetMessageId,
     GlobalKey? targetKey,
+    bool showSenderName = true,
   }) {
     return _ActiveChatListenableBuilder(
       listenable: Listenable.merge([
@@ -5020,6 +5042,7 @@ class _ChatViewState extends State<ChatView> {
         group,
         targetMessageId: targetMessageId,
         targetKey: targetKey,
+        showSenderName: showSenderName,
       ),
     );
   }
@@ -5028,6 +5051,7 @@ class _ChatViewState extends State<ChatView> {
     List<ChatMessage> group, {
     required int? targetMessageId,
     required GlobalKey? targetKey,
+    bool showSenderName = true,
   }) {
     ChatMessage? captionMessage;
     for (final message in group) {
@@ -5052,6 +5076,7 @@ class _ChatViewState extends State<ChatView> {
         peerTitle: _vm.peerTitle,
         peerPhoto: _vm.peerPhoto,
         isGroup: _vm.isGroup,
+        showSenderName: showSenderName,
         meName: _vm.meName,
         mePhoto: _vm.mePhoto,
         meId: _vm.meId,

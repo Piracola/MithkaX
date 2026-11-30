@@ -140,18 +140,18 @@ void main() {
       findsOneWidget,
     );
 
-    // The marker is substantial but not flush with the album's edges.
+    // The marker shares the bubble's 6dp content inset.
     final media = find.byKey(const ValueKey('messageMediaClip-61'));
     expect(media, findsOneWidget);
     final quoteRect = tester.getRect(quote);
     final mediaRect = tester.getRect(media);
     expect(
       quoteRect.width,
-      moreOrLessEquals(mediaRect.width - 16),
-      reason: 'the marker keeps an 8dp inset on both sides',
+      moreOrLessEquals(mediaRect.width - 12),
+      reason: 'the marker keeps the bubble content inset on both sides',
     );
-    expect(quoteRect.left, moreOrLessEquals(mediaRect.left + 8));
-    expect(quoteRect.right, moreOrLessEquals(mediaRect.right - 8));
+    expect(quoteRect.left, moreOrLessEquals(mediaRect.left + 6));
+    expect(quoteRect.right, moreOrLessEquals(mediaRect.right - 6));
     expect(quoteRect.top, lessThan(mediaRect.top));
     expect(quoteRect.bottom, lessThanOrEqualTo(mediaRect.top));
 
@@ -189,9 +189,17 @@ void main() {
     final media = find.byKey(const ValueKey('messageMediaClip-61'));
     final quoteRect = tester.getRect(quote);
     final mediaRect = tester.getRect(media);
-    expect(quoteRect.width, moreOrLessEquals(mediaRect.width - 16));
-    expect(quoteRect.left, moreOrLessEquals(mediaRect.left + 8));
-    expect(quoteRect.right, moreOrLessEquals(mediaRect.right - 8));
+    expect(quoteRect.width, moreOrLessEquals(mediaRect.width - 12));
+    expect(quoteRect.left, moreOrLessEquals(mediaRect.left + 6));
+    expect(quoteRect.right, moreOrLessEquals(mediaRect.right - 6));
+    final captionBubble = tester.getRect(
+      find.byKey(const ValueKey('messageTextBubble-61')),
+    );
+    expect(
+      captionBubble.width,
+      closeTo(mediaRect.width, 1.5),
+      reason: 'the caption shares the media bubble width',
+    );
 
     expect(tester.takeException(), isNull);
   });

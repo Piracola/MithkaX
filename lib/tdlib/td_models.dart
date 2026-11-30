@@ -856,6 +856,7 @@ class ChatMessage {
     this.replyToSenderBackgroundEmojiId = 0,
     this.replyToSenderEmojiStatusId = 0,
     this.replyToSenderIsPremium = false,
+    this.replyToSenderId = 0,
     this.replyToIsOwnMessage = false,
     this.serviceUserIds = const [],
     this.appearancePreview,
@@ -1029,6 +1030,11 @@ class ChatMessage {
   int replyToSenderBackgroundEmojiId;
   int replyToSenderEmojiStatusId;
   bool replyToSenderIsPremium;
+
+  /// The quoted message's sender id (0 when unknown). Own messages are never
+  /// in the sender cache, so this is what lets a late getMe recognise an own
+  /// quote that arrived through getMessages without its outgoing flag.
+  int replyToSenderId;
 
   /// The quoted message is one of ours. Kept so a late getMe can patch the
   /// marker's accent/emoji without guessing from the sender name.

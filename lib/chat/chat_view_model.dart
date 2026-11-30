@@ -320,6 +320,7 @@ class ChatViewModel extends ChangeNotifier {
   /// name colour and reply-header emoji. -1 / 0 mean getMe hasn't landed.
   int meAccentColorId = -1;
   int meBackgroundEmojiId = 0;
+  bool meIsPremium = false;
 
   String draft = '';
 
@@ -518,6 +519,7 @@ class ChatViewModel extends ChangeNotifier {
     if (message.isOutgoing && !message.senderIsChat) {
       message.senderAccentColorId = meAccentColorId;
       message.senderBackgroundEmojiId = meBackgroundEmojiId;
+      message.senderIsPremium = meIsPremium;
     }
     return message;
   }
@@ -1424,10 +1426,17 @@ class ChatViewModel extends ChangeNotifier {
       if (message.isOutgoing && !message.senderIsChat) {
         message.senderAccentColorId = meAccentColorId;
         message.senderBackgroundEmojiId = meBackgroundEmojiId;
+        message.senderIsPremium = meIsPremium;
       }
-      if (message.replyToIsOwnMessage) {
+      final ownQuote =
+          message.replyToIsOwnMessage ||
+          (meId != null && message.replyToSenderId == meId);
+      if (ownQuote) {
+        message.replyToIsOwnMessage = true;
         message.replyToSenderAccentColorId = meAccentColorId;
         message.replyToSenderBackgroundEmojiId = meBackgroundEmojiId;
+        message.replyToSenderIsPremium = meIsPremium;
+        if (meName.isNotEmpty) message.replyToSender = meName;
       }
     }
   }
@@ -1452,6 +1461,7 @@ class ChatViewModel extends ChangeNotifier {
       mePhoto = TDParse.smallPhoto(me.obj('profile_photo'));
       meAccentColorId = me.integer('accent_color_id') ?? -1;
       meBackgroundEmojiId = me.int64('background_custom_emoji_id') ?? 0;
+      meIsPremium = me.boolean('is_premium') ?? false;
       _patchMeIdentity();
       notifyListeners();
     } catch (_) {}
@@ -4037,6 +4047,7 @@ class ChatViewModel extends ChangeNotifier {
     // (empty) identity instead of borrowing ours.
     final ownQuoted = quoted.isOutgoing && !quoted.senderIsChat;
     m.replyToIsOwnMessage = ownQuoted;
+    m.replyToSenderId = quoted.senderId ?? 0;
     m.replyToSenderAccentColorId = ownQuoted
         ? meAccentColorId
         : quoted.senderAccentColorId;
@@ -4044,7 +4055,7 @@ class ChatViewModel extends ChangeNotifier {
         ? meBackgroundEmojiId
         : quoted.senderBackgroundEmojiId;
     m.replyToSenderEmojiStatusId = quoted.senderEmojiStatusId;
-    m.replyToSenderIsPremium = quoted.senderIsPremium;
+    m.replyToSenderIsPremium = ownQuoted ? meIsPremium : quoted.senderIsPremium;
     if (quoted.isOutgoing) {
       m.replyToSender = meName;
       return;
@@ -4070,6 +4081,18 @@ class ChatViewModel extends ChangeNotifier {
   /// Resolves a quoted message's author name (user or chat sender) and patches
   /// the reply in place. Reuses the sender cache populated for the transcript.
   Future<void> _resolveQuotedSender(ChatMessage m, int senderId) async {
+    final ownId = meId ?? _accountUserId;
+    if (ownId != null && senderId == ownId) {
+      m.replyToSenderId = senderId;
+      m.replyToIsOwnMessage = true;
+      m.replyToSender = meName;
+      m.replyToSenderAccentColorId = meAccentColorId;
+      m.replyToSenderBackgroundEmojiId = meBackgroundEmojiId;
+      m.replyToSenderIsPremium = meIsPremium;
+      _bumpMaterializedMessageRevisions([m.id]);
+      _scheduleCoalescedNotify();
+      return;
+    }
     final existing = _senderCache[senderId];
     if (existing != null && existing.name.isNotEmpty) {
       m.replyToSender = existing.name;

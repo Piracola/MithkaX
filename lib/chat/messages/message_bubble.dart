@@ -168,6 +168,7 @@ class MessageBubble extends StatelessWidget {
     required this.peerTitle,
     this.peerPhoto,
     required this.isGroup,
+    this.showSenderName = true,
     this.meName = AppStringKeys.chatMeLabel,
     this.mePhoto,
     this.meId,
@@ -242,6 +243,10 @@ class MessageBubble extends StatelessWidget {
   final String peerTitle;
   final TdFileRef? peerPhoto;
   final bool isGroup;
+
+  /// False for the second and later messages of a run from one sender: the
+  /// name is already on the run's first bubble, so repeating it only adds noise.
+  final bool showSenderName;
   final String meName;
   final TdFileRef? mePhoto;
   final int? meId;
@@ -1376,7 +1381,10 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     // time — both suppress the floating label.
     final showDetailTime = detailForced || _showTappedTimestamp;
     final timeInSenderHeader =
-        widget.bubble.isGroup && !outgoing && message.senderName != null;
+        widget.bubble.isGroup &&
+        widget.bubble.showSenderName &&
+        !outgoing &&
+        message.senderName != null;
     _bandTimestampShown = false;
     _pendingBandTimestamp = outgoing && showDetailTime
         ? IgnorePointer(child: _messageDetailTimestamp())
@@ -1541,7 +1549,9 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (widget.bubble.isGroup && message.senderName != null)
+                      if (widget.bubble.isGroup &&
+                          widget.bubble.showSenderName &&
+                          message.senderName != null)
                         _senderHeader(showDetailTime: showDetailTime),
                       // The badge Row is a no-op wrapper without a badge, and
                       // the Column already left-aligns the bubble.
@@ -2802,6 +2812,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     bool includeViaBotHeader = true,
     bool includeReplyQuote = true,
     ChatMessage? source,
+    double? width,
   }) {
     source ??= message;
     final replacesOriginal = _translationReplacesOriginalFor(source);
@@ -2992,7 +3003,9 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     return _bubbleBackground(
       key: ValueKey('messageTextBubble-${message.id}'),
       outgoing: outgoing,
-      constraints: BoxConstraints(maxWidth: _bubbleMaxWidth()),
+      constraints: width == null
+          ? BoxConstraints(maxWidth: _bubbleMaxWidth())
+          : BoxConstraints.tightFor(width: width),
       padding: bubblePadding,
       borderRadius: _messageBorderRadius(messageTextBubbleRadius),
       // A plain text message is one span block; the column around it would
@@ -5680,13 +5693,13 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                       // the album edge. Keep it substantial (the lane minus a
                       // small inset) but leave the card's edge visible.
                       padding: EdgeInsets.fromLTRB(
-                        8,
+                        6,
                         hasAttributionHeader ? 0 : 6,
-                        8,
+                        6,
                         6,
                       ),
                       child: SizedBox(
-                        width: math.max(0, mediaWidth - 16),
+                        width: math.max(0, mediaWidth - 12),
                         child: _replyQuote(outgoing),
                       ),
                     ),
@@ -5710,6 +5723,10 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
               includeForwardHeader: !hasAttributionHeader,
               includeViaBotHeader: !hasViaBotHeader,
               includeReplyQuote: false,
+              // A captioned media bubble and its caption share one width.
+              // Otherwise the caption hugs its text and reads as a narrower
+              // second bubble under a full-width photo.
+              width: hasReplyQuote ? mediaWidth : null,
             ),
           ],
         ],
