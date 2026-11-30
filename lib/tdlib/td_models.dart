@@ -834,6 +834,7 @@ class ChatMessage {
     this.contact,
     this.poll,
     this.checklist,
+    this.widget,
     this.story,
     this.gift,
     this.gramTransfer,
@@ -979,6 +980,7 @@ class ChatMessage {
   MessageContactCard? contact;
   MessagePoll? poll;
   MessageChecklist? checklist;
+  MessageWidget? widget;
   MessageStoryReference? story;
 
   /// Every gift content type (regular, upgraded, refunded, purchase offer,
@@ -1172,6 +1174,7 @@ class ChatMessage {
         contact != null ||
         poll != null ||
         checklist != null ||
+        widget != null ||
         story != null ||
         gift != null ||
         gramTransfer != null ||
@@ -1601,6 +1604,40 @@ class MessageChecklist {
   final bool canAddTasks;
   final bool othersCanMarkTasksAsDone;
   final bool canMarkTasksAsDone;
+}
+
+/// A bot's HTML widget message (TDLib `messageWidget`).
+class MessageWidget {
+  const MessageWidget({
+    required this.html,
+    this.width = 0,
+    this.height = 0,
+    this.publicData = '',
+    this.chatData = '',
+    this.widgetId = 0,
+    this.showCaptionAboveMedia = false,
+    this.isCopy = false,
+    this.canSendQueries = false,
+    this.canSendBackgroundQueries = false,
+  });
+
+  /// Size anchors in logical pixels; 0 means automatic for that axis.
+  final int width;
+  final int height;
+  final String html;
+  final String publicData;
+  final String chatData;
+
+  /// Identifier of a shared widget; 0 for a static widget.
+  final int widgetId;
+  final bool showCaptionAboveMedia;
+
+  /// True for a forwarded copy.
+  final bool isCopy;
+  final bool canSendQueries;
+  final bool canSendBackgroundQueries;
+
+  bool get isShared => widgetId != 0;
 }
 
 class MessageStoryReference {

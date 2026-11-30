@@ -62,6 +62,7 @@ import 'secret_chat_service.dart';
 import 'sponsored_messages_cache.dart';
 import 'stickers/gif_item.dart';
 import 'stickers/sticker_item.dart';
+import 'widgets/message_widget_policy.dart';
 
 part 'chat_view_model_actions.dart';
 part 'chat_header_state_cache.dart';
@@ -1434,6 +1435,25 @@ class ChatViewModel extends ChangeNotifier {
       meBackgroundEmojiId = me.int64('background_custom_emoji_id') ?? 0;
       notifyListeners();
     } catch (_) {}
+  }
+
+  Future<Map<String, Object?>?>? _widgetViewer;
+
+  /// A bot widget's TDLib request, always sent to the account that owns this
+  /// chat, even if the active account changes meanwhile.
+  Future<Map<String, dynamic>> widgetQuery(Map<String, dynamic> request) =>
+      _client.queryForSlot(request, _accountSlot);
+
+  /// The current user in the WebAppUser shape a widget sees as `viewer`.
+  Future<Map<String, Object?>?> widgetViewer() =>
+      _widgetViewer ??= _loadWidgetViewer().catchError((Object _) {
+        _widgetViewer = null;
+        return null;
+      });
+
+  Future<Map<String, Object?>?> _loadWidgetViewer() async {
+    final me = await widgetQuery({'@type': 'getMe'});
+    return messageWidgetViewer(me);
   }
 
   Future<void> _loadBotApiAccessInfo() async {

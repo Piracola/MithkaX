@@ -177,6 +177,8 @@ import 'stickers/sticker_set_detail_view.dart';
 import 'stickers/sticker_viewer.dart';
 import 'transcript_entry_boundary.dart';
 import 'transcript_pivot_partition.dart';
+import 'widgets/message_widget_policy.dart';
+import 'widgets/message_widget_view.dart';
 
 part 'chat_view_actions_moderation.dart';
 part 'chat_view_chrome_topics_search.dart';
@@ -2183,6 +2185,7 @@ class _ChatViewState extends State<ChatView> {
           unawaited(_toggleChecklistTask(message, task)),
       onAddChecklistTask: (message) => unawaited(_addChecklistTask(message)),
       onOpenStory: _openSharedStory,
+      messageWidgetHost: message.widget == null ? null : _messageWidgetHost(),
       onTranscribeVoice:
           _vm.canUseSpeechRecognition && message.canRecognizeSpeech
           ? (message) => unawaited(_transcribeVoice(message))
