@@ -54,7 +54,7 @@ void main() {
   testWidgets('the name colour wins over the profile colour', (tester) async {
     // The peer set both: the name colour (0) is the hue they picked for their
     // name, so the list keeps it instead of switching to the profile hue.
-    await _pumpRow(tester, _peer(accent: 0, profile: 2));
+    await _pumpRow(tester, _peer(profile: 2));
 
     expect(_nameColor(tester), kAccentColors[0]);
   });
@@ -67,7 +67,7 @@ void main() {
   });
 
   testWidgets('a premium id past the palette does not throw', (tester) async {
-    await _pumpRow(tester, _peer(accent: 9, profile: -1));
+    await _pumpRow(tester, _peer(accent: 9));
 
     expect(tester.takeException(), isNull);
     // Those hues need updateProfileAccentColors, which the list does not
