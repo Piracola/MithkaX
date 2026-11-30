@@ -1966,9 +1966,16 @@ class MessageHistoryStore extends ChangeNotifier {
     if (accountUserId == null) {
       throw StateError('No active account');
     }
+    // Only history rows leave the device: a plain active copy exists solely
+    // as the base a later deletion/edit needs (TDLib's delete update carries
+    // no content, unlike the reference client's in-memory hook), and the
+    // viewer never lists it. Exporting it would surface those invisible bases.
     final entries =
         _byKey.values
-            .where((entry) => entry.accountUserId == accountUserId)
+            .where(
+              (entry) =>
+                  entry.accountUserId == accountUserId && entry.hasHistory,
+            )
             .toList()
           ..sort((a, b) {
             final byChat = a.chatId.compareTo(b.chatId);

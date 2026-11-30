@@ -25,6 +25,11 @@ const _enabled = allowTelegramTosViolations;
 const _accountUserId = 9201;
 const _chatId = -1001754997512; // protected group from the bug report
 
+class _StubResolver implements TosAccountUserIdResolver {
+  @override
+  Future<int?> resolve(int clientId) async => _accountUserId;
+}
+
 Map<String, dynamic> _message(int id, String text) => {
   '@type': 'message',
   'id': id,
@@ -43,6 +48,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late MessageHistoryStore store;
+  late StreamController<Map<String, dynamic>> updates;
   Map<String, dynamic> Function(Map<String, dynamic> request)? proxyQuery;
 
   setUpAll(() {
@@ -62,9 +68,12 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues(const {});
     store = MessageHistoryStore.forTesting();
-    store.updateSource = (_) => const Stream<Map<String, dynamic>>.empty();
+    updates = StreamController<Map<String, dynamic>>.broadcast();
+    store.updateSource = (_) => updates.stream;
     store.activeSlotChangeSource = () => const Stream<int>.empty();
     store.activeClientIdProvider = () => 1;
+    store.accountUserIdResolver = _StubResolver();
+    store.startObserving();
     store.debugSetActiveAccount(_accountUserId);
     store.initialize(await SharedPreferences.getInstance());
     final settings = MessageHistorySettings.shared;
@@ -106,6 +115,7 @@ void main() {
     settings.setEnableAll(false);
     settings.setRecordDeleted(false);
     store.dispose();
+    return updates.close();
   });
 
   test('opening a chat records the history page it loads', () async {
@@ -130,5 +140,29 @@ void main() {
     expect(fifty!.text, 'kept fifty');
     expect(fiftyOne!.text, 'kept fifty-one');
     expect(fifty.state, MessageHistoryState.active);
+    // Active copies are the base a later event needs, not history rows.
+    expect(store.historyEntries, isEmpty);
+    expect(store.historyEntriesFor(_chatId), isEmpty);
+    final exportedBefore = await store.exportAccount();
+    expect(exportedBefore['entries'], isEmpty);
+
+    updates.add({
+      '@type': 'updateDeleteMessages',
+      '@client_id': 1,
+      'chat_id': _chatId,
+      'message_ids': [fifty.messageId],
+      'is_permanent': true,
+      'from_cache': false,
+    });
+    for (var i = 0; i < 100; i++) {
+      if (store.historyEntries.isNotEmpty) break;
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+    expect(store.historyEntries, hasLength(1));
+    expect(store.historyEntries.single.messageId, fifty.messageId);
+    expect(store.historyEntries.single.state, MessageHistoryState.deleted);
+    expect(store.historyEntries.single.text, 'kept fifty');
+    final exportedAfter = await store.exportAccount();
+    expect(exportedAfter['entries'], hasLength(1));
   });
 }
