@@ -161,10 +161,13 @@ void main() {
       reason: 'one line + padding, no reserved clock strip below the text',
     );
     expect(text.left - bubble.left, closeTo(11, 1));
-    // The clock sits at the bubble content's trailing edge.
-    expect(bubble.right - clock.right, closeTo(11, 1));
+    // The clock inks the corner: 4dp past the content box, i.e. ~7dp in from
+    // the bubble's edge (the reference client's ~5dp, not the 11dp padding).
+    expect(bubble.right - clock.right, closeTo(7, 1));
     // The clock shares the text's line, i.e. it is NOT under the paragraph.
-    expect(clock.center.dy, moreOrLessEquals(text.center.dy, epsilon: 4));
+    // It inks the bottom corner (3dp into the padding), so its centre rides a
+    // few dp below the line's centre.
+    expect(clock.center.dy, moreOrLessEquals(text.center.dy, epsilon: 9));
     expect(tester.takeException(), isNull);
   });
 
@@ -193,7 +196,7 @@ void main() {
       );
       expect(clock.top, greaterThan(bubble.top));
       expect(clock.bottom, lessThan(bubble.bottom));
-      expect(clock.right, closeTo(bubble.right - 11, 1));
+      expect(clock.right, closeTo(bubble.right - 7, 1));
       // It either rides the last line or reserves one 12dp strip — never more.
       expect(
         bubble.height - plain.height,

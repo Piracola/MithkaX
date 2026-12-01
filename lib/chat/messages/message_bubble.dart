@@ -1433,9 +1433,13 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
             padding: const EdgeInsets.only(bottom: _insideClockHeight),
             child: child,
           ),
+        // The clock and its mark hug the corner: the reference client inks
+        // them ~5dp in from the bubble's edge, while our content box stops at
+        // the 11dp text padding. Negative offsets move paint only — the
+        // reserved span keeps the text from ever running under them.
         Positioned(
-          right: 0,
-          bottom: 0,
+          right: -4,
+          bottom: -3,
           child: IgnorePointer(
             child: SelectionContainer.disabled(
               child: _insideClockRow(outgoing),
