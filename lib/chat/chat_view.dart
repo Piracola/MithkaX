@@ -1857,8 +1857,15 @@ class _ChatViewState extends State<ChatView> {
   ChatInitialViewportTarget _initialViewportTarget() {
     final i = _firstUnreadIndex();
     final boundaryLoaded = _isUnreadBoundaryLoaded();
+    final newestLoaded = _vm.messages.isEmpty ? null : _vm.messages.last.id;
+    final explicitIsNewest =
+        widget.initialMessageId != null &&
+        _vm.historyReachesLatest &&
+        newestLoaded != null &&
+        newestLoaded <= widget.initialMessageId!;
     return resolveChatInitialViewportTarget(
       explicitMessageId: widget.initialMessageId,
+      explicitTargetIsNewest: explicitIsNewest,
       pendingMessageId: _scrollTargetId,
       openAtBottom: _shouldOpenAtBottom,
       anchoredHistory: _vm.anchoredHistory,
