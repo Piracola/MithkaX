@@ -227,8 +227,13 @@ class ImageMediaAlbumBubble extends StatelessWidget {
         final chatWidth = constraints.maxWidth.isFinite
             ? constraints.maxWidth
             : MediaQuery.sizeOf(context).width;
+        // The clock joins the outside band (with the reply/forward/views
+        // chips) instead of hanging on a line of its own.
+        final albumTheme = context.watch<ThemeController>();
+        final showsAlbumTime = albumTheme.alwaysShowMessageTime || hovering;
         final gallery = _gallery(
           context,
+          showsTime: showsAlbumTime,
           outgoing: outgoing,
           captionMessage: captionMessage,
           // An album is chat media like any other: a wide transcript must not
@@ -272,26 +277,11 @@ class ImageMediaAlbumBubble extends StatelessWidget {
         // exactly what arms a bubble's floating label.
         final hasSenderRow =
             showSenderName && !outgoing && isGroup && first.senderName != null;
-        final theme = context.watch<ThemeController>();
-        final showsTime = theme.alwaysShowMessageTime || hovering;
-        // The clock hangs under the card in both directions. It used to share
-        // the sender's line, which made an album's incoming meta read
-        // differently from a bubble's outgoing meta.
-        final timedMedia = !showsTime
-            ? media
-            : _withAlbumTime(
-                media,
-                outgoing: outgoing,
-                label: _albumMetaRow(context, first),
-              );
         final body = outgoing
-            ? timedMedia
+            ? media
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (hasSenderRow) _senderHeader(context),
-                  timedMedia,
-                ],
+                children: [if (hasSenderRow) _senderHeader(context), media],
               );
 
         return Padding(
@@ -328,27 +318,6 @@ class ImageMediaAlbumBubble extends StatelessWidget {
           ),
         );
       },
-    );
-  }
-
-  /// The clock under the card: a 12dp strip the body reserves, so it never
-  /// lands on the photos, on the reaction chips, or on the album below.
-  Widget _withAlbumTime(
-    Widget body, {
-    required bool outgoing,
-    required Widget label,
-  }) {
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Padding(padding: const EdgeInsets.only(bottom: 12), child: body),
-        Positioned(
-          left: outgoing ? null : 0,
-          right: outgoing ? 0 : null,
-          bottom: 0,
-          child: IgnorePointer(child: label),
-        ),
-      ],
     );
   }
 
@@ -438,6 +407,7 @@ class ImageMediaAlbumBubble extends StatelessWidget {
   Widget _gallery(
     BuildContext context, {
     required bool outgoing,
+    required bool showsTime,
     required ChatMessage? captionMessage,
     required double maxWidth,
   }) {
@@ -733,6 +703,7 @@ class ImageMediaAlbumBubble extends StatelessWidget {
         !interactionOwner.isService &&
         !interactionOwner.isContentRestricted;
     final bandChips = <Widget>[
+      if (showsTime) _albumMetaRow(context, interactionOwner),
       if (stats && interactionOwner.viewCount > 0)
         MessageChannelStatChip(
           key: ValueKey('messageViews-${interactionOwner.id}'),

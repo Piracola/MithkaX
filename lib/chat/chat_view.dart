@@ -911,7 +911,7 @@ class _ChatViewState extends State<ChatView> {
   bool _showJumpDown = false; // scrolled up → show jump-to-bottom button
 
   bool _bannerDismissed = false; // "N条新消息" banner dismissed / caught up
-  Timer? _bannerTimer; // auto-hides the banner a few seconds after it appears
+  Timer? _bannerTimer; // legacy auto-hide timer; no longer armed
   Timer? _readSyncTimer;
   Timer? _handoffUpdateTimer;
   Timer? _linkedMessageHighlightFadeTimer;
@@ -1384,6 +1384,10 @@ class _ChatViewState extends State<ChatView> {
     _vm.addListener(_onModel);
     _vm.addListener(_publishTopicList);
     _setScrollTarget(widget.initialMessageId);
+    // A link that names a message lands the way a tapped reply marker does:
+    // the destination row gets the same landing glow once it is on screen.
+    final initialTarget = widget.initialMessageId;
+    if (initialTarget != null) _scheduleInitialTargetHighlight(initialTarget);
     _adoptExternalReplyHandoff();
     _adoptForwardHandoff();
     _vm.onAppear();

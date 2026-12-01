@@ -1683,14 +1683,10 @@ extension _ChatViewScrollSession on _ChatViewState {
     } else if (_vm.initialLoaded && _vm.messages.isNotEmpty) {
       _scheduleShortTranscriptFill();
     }
-    // Keep the entry unread banner visible; only live-new-message banners
-    // auto-hide after a short delay. (Each new live message cancels the
-    // timer, so the countdown restarts from the latest arrival.)
-    if (_liveNewMessageCount > 0 && _bannerTimer == null && !_bannerDismissed) {
-      _bannerTimer = Timer(const Duration(seconds: 6), () {
-        if (mounted) _updateState(() => _bannerDismissed = true);
-      });
-    }
+    // The new-messages pill stays until the reader reaches the bottom or taps
+    // it. It used to auto-hide after six seconds, which read as the count
+    // suddenly vanishing into the plain scroll-to-bottom arrow while the
+    // unread messages were still above; exteraless keeps it up.
     if ((wasPinnedToLoadedBottom || rebasedParkedShortArm) &&
         !_transcriptViewportClaimedByUser &&
         !_bottomScrollScheduled) {

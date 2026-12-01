@@ -222,7 +222,7 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
   });
 
-  testWidgets('an album without a sender row hangs its time under the card', (
+  testWidgets('an album without a sender row keeps the clock on the band', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({'alwaysShowMessageTime': true});
@@ -269,11 +269,12 @@ void main() {
     );
     expect(time, findsOneWidget);
     final timeRect = tester.getRect(time);
-    // A 12dp strip the body reserves under the card: never on the photos, and
-    // never on whatever the list draws next.
+    // The clock rides the album's outside band (the same line the reply /
+    // forward / views chips use), flush with the card's right edge — never on
+    // the photos and never on a line of its own under the band.
     expect(timeRect.top, greaterThanOrEqualTo(card.bottom - 1));
-    expect(timeRect.bottom, lessThanOrEqualTo(card.bottom + 12));
-    expect((timeRect.left - card.left).abs(), lessThan(1.5));
+    expect(timeRect.bottom, lessThanOrEqualTo(card.bottom + 19));
+    expect((timeRect.right - card.right).abs(), lessThan(1.5));
     final label = tester.widget<Text>(time).data ?? '';
     expect(RegExp(r'^\d{2}:\d{2}:\d{2}$').hasMatch(label), isTrue);
 

@@ -152,18 +152,23 @@ void main() {
     await tester.pump(const Duration(milliseconds: 16));
     await gesture.moveBy(const Offset(0, 90));
     await tester.pump(const Duration(milliseconds: 16));
-    await gesture.moveBy(const Offset(0, 260));
-    await tester.pump(const Duration(milliseconds: 16));
+    // The plate hides while the topmost row's own date separator is on screen,
+    // so a fixed drag distance is not guaranteed to land mid-row after any row
+    // height change. Step until it is up (it must be within one row).
+    AnimatedOpacity plate() => tester.widget<AnimatedOpacity>(
+      find.byKey(const ValueKey('chat-floating-date-animation')),
+    );
+    for (var step = 0; step < 10 && plate().opacity != 1; step++) {
+      await gesture.moveBy(const Offset(0, 24));
+      await tester.pump(const Duration(milliseconds: 16));
+    }
 
     expect(
       floating,
       findsOneWidget,
       reason: 'the plate appears while scrolling',
     );
-    final shown = tester.widget<AnimatedOpacity>(
-      find.byKey(const ValueKey('chat-floating-date-animation')),
-    );
-    expect(shown.opacity, 1);
+    expect(plate().opacity, 1);
     final dateText = tester.widget<Text>(
       find.descendant(of: floating, matching: find.byType(Text)).first,
     );
