@@ -199,10 +199,23 @@ class _MessageReactionChipsState extends State<MessageReactionChips> {
   }
 
   Widget _glyph(MessageReaction r, Color color) {
-    if (r.customEmojiId != 0) {
-      return CustomEmojiView(id: r.customEmojiId, color: color);
-    }
-    return Text(r.emoji ?? '', style: const TextStyle(fontSize: 20));
+    // A fixed 20x20 box, centred: an emoji's line box is taller than its
+    // glyph, so a bare Text in the row sat a couple of dp low in the pill —
+    // visible on a lone reaction, where nothing else shares the row.
+    final glyph = r.customEmojiId != 0
+        ? CustomEmojiView(id: r.customEmojiId, color: color)
+        : Text(
+            r.emoji ?? '',
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 20, height: 1),
+          );
+    return SizedBox(
+      width: 20,
+      height: 20,
+      child: Center(
+        child: FittedBox(fit: BoxFit.contain, child: glyph),
+      ),
+    );
   }
 
   /// The avatars that replace the count, or null when this bucket keeps it.

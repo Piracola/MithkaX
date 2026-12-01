@@ -109,6 +109,31 @@ void main() {
     expect(tester.widget<Text>(find.text('👍')).style?.fontSize, 20);
   });
 
+  testWidgets('a lone reaction centres its emoji in the pill', (tester) async {
+    await _pump(
+      tester,
+      _message(
+        chatId: -1001234567890,
+        reactions: const [
+          MessageReaction(emoji: '👍', count: 1, chosen: false),
+        ],
+      ),
+    );
+    final chip = find.byKey(const ValueKey('reactionChip-5-emoji:👍'));
+    final glyph = find.descendant(of: chip, matching: find.text('👍'));
+    final chipRect = tester.getRect(chip);
+    final glyphRect = tester.getRect(glyph);
+
+    // Vertically centred, not low on its line box.
+    expect(
+      glyphRect.center.dy,
+      closeTo(chipRect.center.dy, 1),
+      reason: 'the emoji sits in the middle of the pill',
+    );
+    // And the pill closes tight around it: 8dp lead, a 20dp glyph, 3dp tail.
+    expect(chipRect.width, closeTo(31, 1.5));
+  });
+
   testWidgets('an unchosen bucket keeps the translucent accent fill', (
     tester,
   ) async {
