@@ -1123,6 +1123,11 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
   List<Color> _replyAccentColors(bool outgoing) {
     final fallback = _messageReplyLineColor(outgoing);
     if (!_theme.replyQuoteSenderStyle) return [fallback];
+    // On OUR OWN bubble the marker takes the bubble's own reply ink, the same
+    // call a sticker's marker makes: a quoted peer's accent (an arbitrary
+    // orange/green/red) can sink into the outgoing fill, and the reply has to
+    // stay readable before it has to stay colourful.
+    if (outgoing) return [fallback];
     // exteraless uses UserObject.getColorId: a peer without a custom accent
     // still gets its id-derived theme colour (id % 7), not the plain reply
     // line. That default is what keeps a reply-to-me marker coloured.
