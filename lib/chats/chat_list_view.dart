@@ -1577,6 +1577,9 @@ class _ChatListViewState extends State<ChatListView>
 
   final ChatListViewModel _model = ChatListViewModel(
     selectFirstFilterOnLoad: true,
+    // Folder ids are account-scoped; the remembered folder must not leak
+    // across accounts.
+    accountSlot: TdClient.shared.activeSlot,
   );
   late final ScrollController _scrollController = _newScrollController();
 
