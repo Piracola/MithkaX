@@ -22,7 +22,6 @@ void main() {
     );
     await tester.pumpWidget(RenderFailureCard(details: details));
 
-    expect(find.text('This part could not be drawn'), findsOneWidget);
     expect(
       find.textContaining('Boom: monospace span out of range'),
       findsOneWidget,

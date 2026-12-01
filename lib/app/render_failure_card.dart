@@ -33,31 +33,19 @@ class RenderFailureCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: const Color(0xFF4A4A52)),
           ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text(
-                'This part could not be drawn',
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFFFFB4AB),
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                firstLine.isEmpty ? text : firstLine,
-                maxLines: 3,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontSize: 11,
-                  height: 1.35,
-                  color: Color(0xFFE6E1E5),
-                  fontFamily: 'monospace',
-                ),
-              ),
-            ],
+          // No UI copy: this card is a diagnostic, and the exception is the
+          // message. A localized title would only repeat "failed" in words the
+          // reporter already knows.
+          child: Text(
+            firstLine.isEmpty ? text : firstLine,
+            maxLines: 4,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 11,
+              height: 1.35,
+              color: Color(0xFFFFB4AB),
+              fontFamily: 'monospace',
+            ),
           ),
         ),
       ),
