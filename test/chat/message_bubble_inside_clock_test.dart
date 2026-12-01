@@ -1,0 +1,295 @@
+//
+//  message_bubble_inside_clock_test.dart
+//
+//  "Always show message time" paints the clock INSIDE the bubble, the way the
+//  reference client does: on the last text line when it fits, on a strip of
+//  its own when the line is full, and never on a sticker or caption-less media
+//  that has no bubble to sit in. A one-character message must stay flush left
+//  and one line tall instead of growing a second line for the clock.
+//
+
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mithka/chat/messages/message_bubble.dart';
+import 'package:mithka/tdlib/td_client.dart';
+import 'package:mithka/tdlib/td_models.dart';
+import 'package:mithka/theme/theme_controller.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  late StreamController<Map<String, dynamic>> updates;
+  late Directory scratch;
+  late String photoPath;
+
+  setUpAll(() {
+    scratch = Directory.systemTemp.createTempSync('inside_clock');
+    photoPath = '${scratch.path}/photo.png';
+    File(photoPath).writeAsBytesSync(
+      base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk'
+        'YAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
+      ),
+    );
+    updates = StreamController<Map<String, dynamic>>.broadcast();
+    TdClient.shared.configureProxy(
+      TdClientProxyTransport(
+        accountSlot: 1,
+        accountUserId: 1,
+        query: (request) async => switch (request['@type']) {
+          'getCustomEmojiStickers' => <String, dynamic>{
+            '@type': 'stickers',
+            'stickers': const <Map<String, dynamic>>[],
+          },
+          'downloadFile' => <String, dynamic>{'@type': 'ok'},
+          _ => <String, dynamic>{'@type': 'ok'},
+        },
+        send: (_) async {},
+        updates: updates.stream,
+      ),
+    );
+  });
+
+  tearDownAll(() {
+    updates.close();
+    scratch.deleteSync(recursive: true);
+  });
+
+  Future<void> pumpBubble(
+    WidgetTester tester,
+    ChatMessage message, {
+    bool outgoing = false,
+    bool isGroup = false,
+    bool showSenderName = true,
+    bool groupCaptions = false,
+    bool alwaysShowTime = true,
+  }) async {
+    SharedPreferences.setMockInitialValues({
+      'alwaysShowMessageTime': alwaysShowTime,
+      'groupImageMessages': groupCaptions,
+    });
+    final theme = ThemeController(await SharedPreferences.getInstance());
+    addTearDown(theme.dispose);
+    tester.view
+      ..physicalSize = const Size(1260, 2736)
+      ..devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ChangeNotifierProvider<ThemeController>.value(
+        value: theme,
+        child: MaterialApp(
+          home: Scaffold(
+            body: ListView(
+              children: [
+                MessageBubble(
+                  message: message,
+                  peerTitle: 'Mithka',
+                  isGroup: isGroup,
+                  meId: 1,
+                  showSenderName: showSenderName,
+                  showChannelPostStats: true,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+
+  ChatMessage textMessage({
+    String text = 'a',
+    bool outgoing = false,
+    bool edited = false,
+    String? senderName,
+  }) => ChatMessage(
+    id: 9,
+    isOutgoing: outgoing,
+    text: text,
+    date: 1700000000,
+    contentType: 'messageText',
+    senderId: outgoing ? 1 : 2,
+    senderName: senderName,
+    isEdited: edited,
+  );
+
+  Rect rectOf(WidgetTester tester, Finder finder) => tester.getRect(finder);
+
+  testWidgets('a one-character message keeps one flush-left line with the clock '
+      'on it', (tester) async {
+    await pumpBubble(tester, textMessage());
+
+    final bubble = rectOf(
+      tester,
+      find.byKey(const ValueKey('messageTextBubble-9')),
+    );
+    final clock = rectOf(
+      tester,
+      find.byKey(const ValueKey('messageTappedTimestamp')),
+    );
+    final text = rectOf(
+      tester,
+      find
+          .descendant(
+            of: find.byKey(const ValueKey('messageTextBubble-9')),
+            matching: find.byType(RichText),
+          )
+          .first,
+    );
+
+    expect(
+      clock.top,
+      greaterThan(bubble.top),
+      reason: 'the clock is in the bubble, not under the row',
+    );
+    expect(
+      clock.bottom,
+      lessThan(bubble.bottom),
+      reason: 'the clock is in the bubble, not under the row',
+    );
+    // One line: the text is not pushed onto a line of its own above the clock.
+    expect(
+      bubble.height,
+      lessThan(44),
+      reason: 'one line + padding, no reserved clock strip below the text',
+    );
+    expect(text.left - bubble.left, closeTo(11, 1));
+    // The clock sits at the bubble content's trailing edge.
+    expect(bubble.right - clock.right, closeTo(11, 1));
+    // The clock shares the text's line, i.e. it is NOT under the paragraph.
+    expect(clock.center.dy, moreOrLessEquals(text.center.dy, epsilon: 4));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'a long message keeps the clock inside and adds at most one line',
+    (tester) async {
+      final long = textMessage(
+        text:
+            'This message keeps going well past one line so its last line can '
+            'run out of room for the clock at the end of the paragraph.',
+      );
+      await pumpBubble(tester, long, alwaysShowTime: false);
+      final plain = rectOf(
+        tester,
+        find.byKey(const ValueKey('messageTextBubble-9')),
+      );
+
+      await pumpBubble(tester, long);
+      final bubble = rectOf(
+        tester,
+        find.byKey(const ValueKey('messageTextBubble-9')),
+      );
+      final clock = rectOf(
+        tester,
+        find.byKey(const ValueKey('messageTappedTimestamp')),
+      );
+      expect(clock.top, greaterThan(bubble.top));
+      expect(clock.bottom, lessThan(bubble.bottom));
+      expect(clock.right, closeTo(bubble.right - 11, 1));
+      // It either rides the last line or reserves one 12dp strip — never more.
+      expect(
+        bubble.height - plain.height,
+        lessThanOrEqualTo(12.5),
+        reason: 'the clock never costs a long message more than its strip',
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('an edited bubble moves the pen into the corner clock', (
+    tester,
+  ) async {
+    await pumpBubble(tester, textMessage(outgoing: true, edited: true));
+
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('messageTextBubble-9')),
+        matching: find.byKey(const ValueKey('messageDeliveryEdited')),
+      ),
+      findsOneWidget,
+    );
+    // The band chip is gone — it lives in the corner now.
+    expect(find.byKey(const ValueKey('messageDeliveryEdited')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a sticker keeps the floating time outside its artwork', (
+    tester,
+  ) async {
+    final sticker = ChatMessage(
+      id: 21,
+      isOutgoing: false,
+      text: '[Sticker 🌟]',
+      date: 1700000000,
+      contentType: 'messageSticker',
+      stickerFileId: 500,
+      image: TdFileRef(id: 500, localPath: photoPath),
+    );
+    await pumpBubble(tester, sticker);
+
+    final clock = rectOf(
+      tester,
+      find.byKey(const ValueKey('messageTappedTimestamp')),
+    );
+    final bubbleRow = rectOf(tester, find.byType(MessageBubble));
+    expect(
+      clock.top,
+      greaterThanOrEqualTo(bubbleRow.bottom - 8),
+      reason: 'the clock hangs under the row, not on the sticker',
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('caption-less media keeps the floating time too', (tester) async {
+    final photo = ChatMessage(
+      id: 22,
+      isOutgoing: false,
+      text: '',
+      date: 1700000000,
+      contentType: 'messagePhoto',
+      image: TdFileRef(id: 22, localPath: photoPath),
+      imageWidth: 800,
+      imageHeight: 600,
+    );
+    await pumpBubble(tester, photo);
+    final clock = rectOf(
+      tester,
+      find.byKey(const ValueKey('messageTappedTimestamp')),
+    );
+    final row = rectOf(tester, find.byType(MessageBubble));
+    expect(clock.top, greaterThanOrEqualTo(row.bottom - 8));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a captioned photo carries the clock inside its card', (
+    tester,
+  ) async {
+    final photo = ChatMessage(
+      id: 23,
+      isOutgoing: false,
+      text: 'a caption',
+      date: 1700000000,
+      contentType: 'messagePhoto',
+      image: TdFileRef(id: 23, localPath: photoPath),
+      imageWidth: 800,
+      imageHeight: 600,
+      senderName: 'Ada',
+    );
+    await pumpBubble(tester, photo, isGroup: true, groupCaptions: true);
+    final clock = rectOf(
+      tester,
+      find.byKey(const ValueKey('messageTappedTimestamp')),
+    );
+    final row = rectOf(tester, find.byType(MessageBubble));
+    expect(clock.bottom, lessThan(row.bottom));
+    expect(tester.takeException(), isNull);
+  });
+}

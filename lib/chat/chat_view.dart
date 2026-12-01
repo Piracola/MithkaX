@@ -4684,11 +4684,12 @@ class _ChatViewState extends State<ChatView> {
         messages: messages,
         index: entry.startIndex,
         isGroup: _vm.isGroup,
+        isChannel: _vm.isChannel,
         separatorGap: _ChatViewState._separatorGap,
       );
 
-  /// One avatar per run, like the name: a run's first row carries it and the
-  /// rest align without repeating the face.
+  /// Channel posts always carry their author; a group paints one portrait per
+  /// message, so a run from one member never leaves a blank lane.
   bool _showsAvatar(_TranscriptEntry entry, List<ChatMessage> messages) =>
       showsAvatarForMessage(
         messages: messages,

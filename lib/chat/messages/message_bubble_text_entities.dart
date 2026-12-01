@@ -152,7 +152,12 @@ extension _MessageBubbleTextEntities on _MessageBubbleState {
   }
 
   /// Trailing inline meta: delivery progress, replaced by edit status.
+  ///
+  /// With the always-on clock the trailing span is instead an invisible
+  /// reservation exactly the clock's size, so the bubble grows just enough to
+  /// hold `text + 12:34` on one line and the painted clock lands on it.
   InlineSpan _metaSpan(bool outgoing) {
+    if (_showsClockInside) return _clockReservationSpan(outgoing);
     final faint = _messageTimeColor(outgoing);
     // At most one glyph, so it needs no flex row to hold it.
     final Widget glyph;
@@ -315,13 +320,17 @@ extension _MessageBubbleTextEntities on _MessageBubbleState {
     }
     if (appendMeta && !metaAdded) {
       widgets.add(
-        Align(
-          alignment: Alignment.centerRight,
-          child: RichText(
-            textScaler: MediaQuery.textScalerOf(context),
-            text: TextSpan(children: [_metaSpan(outgoing)]),
-          ),
-        ),
+        _showsClockInside
+            // A block ended the text: no line to share. The strip under the
+            // content is where the corner clock goes.
+            ? const SizedBox(height: _MessageBubbleState._insideClockHeight)
+            : Align(
+                alignment: Alignment.centerRight,
+                child: RichText(
+                  textScaler: MediaQuery.textScalerOf(context),
+                  text: TextSpan(children: [_metaSpan(outgoing)]),
+                ),
+              ),
       );
     }
     return widgets;

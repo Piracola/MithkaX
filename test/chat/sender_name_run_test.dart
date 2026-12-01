@@ -119,7 +119,7 @@ void main() {
     );
   });
 
-  test('only the first message of a sender run keeps the avatar', () {
+  test('every message of a sender run keeps the avatar', () {
     final messages = [
       ChatMessage(
         id: 1,
@@ -146,21 +146,19 @@ void main() {
         senderName: 'Ada',
       ),
     ];
-    expect(
-      showsAvatarForMessage(messages: messages, index: 0, separatorGap: 300),
-      isTrue,
-    );
-    expect(
-      showsAvatarForMessage(messages: messages, index: 1, separatorGap: 300),
-      isFalse,
-    );
-    expect(
-      showsAvatarForMessage(messages: messages, index: 2, separatorGap: 300),
-      isFalse,
-    );
+    // The reference client repeats the portrait on every message: a long run
+    // from one member keeps the avatar column filled instead of leaving a
+    // blank lane until the next sender.
+    for (var i = 0; i < messages.length; i++) {
+      expect(
+        showsAvatarForMessage(messages: messages, index: i, separatorGap: 300),
+        isTrue,
+        reason: 'message $i belongs to the run but still carries the face',
+      );
+    }
   });
 
-  test('a gap, service message or sender change starts a new avatar run', () {
+  test('an avatar gap needs no sender change any more', () {
     final messages = [
       ChatMessage(
         id: 1,
@@ -200,7 +198,8 @@ void main() {
     );
     expect(
       showsAvatarForMessage(messages: messages, index: 2, separatorGap: 300),
-      isTrue,
+      isFalse,
+      reason: 'service rows paint no avatar',
     );
     expect(
       showsAvatarForMessage(messages: messages, index: 3, separatorGap: 300),
@@ -208,7 +207,7 @@ void main() {
     );
   });
 
-  test('private chats collapse repeated peer avatars too', () {
+  test('private chats repeat the peer avatar too', () {
     final messages = [
       ChatMessage(
         id: 1,
@@ -229,7 +228,42 @@ void main() {
     ];
     expect(
       showsAvatarForMessage(messages: messages, index: 1, separatorGap: 300),
-      isFalse,
+      isTrue,
     );
+  });
+
+  test('channel posts paint the channel name on every post', () {
+    final messages = [
+      ChatMessage(
+        id: 1,
+        isOutgoing: false,
+        text: 'one',
+        date: 10,
+        senderId: -100,
+        senderIsChat: true,
+        senderName: 'News',
+      ),
+      ChatMessage(
+        id: 2,
+        isOutgoing: false,
+        text: 'two',
+        date: 11,
+        senderId: -100,
+        senderIsChat: true,
+        senderName: 'News',
+      ),
+    ];
+    for (var i = 0; i < messages.length; i++) {
+      expect(
+        showsSenderNameForMessage(
+          messages: messages,
+          index: i,
+          isGroup: true,
+          isChannel: true,
+          separatorGap: 300,
+        ),
+        isTrue,
+      );
+    }
   });
 }

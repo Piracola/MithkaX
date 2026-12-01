@@ -204,6 +204,26 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('a grouped captioned photo reply spans the picture too', (
+    tester,
+  ) async {
+    // The default grouped branch (the caption lives in the media card) used to
+    // give the quote its intrinsic width, so the marker read as a small second
+    // card instead of the reply line across the photo.
+    await pumpBubble(tester, photo(text: 'a caption'));
+
+    final quote = find.byKey(const ValueKey('messageReplyQuote'));
+    expect(quote, findsOneWidget);
+    final media = find.byKey(const ValueKey('messageMediaClip-61'));
+    expect(media, findsOneWidget);
+    final quoteRect = tester.getRect(quote);
+    final mediaRect = tester.getRect(media);
+    expect(quoteRect.width, moreOrLessEquals(mediaRect.width - 12, epsilon: 1));
+    expect(quoteRect.left, moreOrLessEquals(mediaRect.left + 6, epsilon: 1));
+    expect(quoteRect.right, moreOrLessEquals(mediaRect.right - 6, epsilon: 1));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a sticker reply keeps its marker above the sticker', (
     tester,
   ) async {
