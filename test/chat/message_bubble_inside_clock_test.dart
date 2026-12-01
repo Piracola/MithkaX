@@ -254,13 +254,13 @@ void main() {
       find.byKey(const ValueKey('messageTappedTimestamp')),
     );
     final bubbleRow = rectOf(tester, find.byType(MessageBubble));
-    // Below the artwork (the row is the sticker plus its time strip), and
-    // centred in that strip: as much air above the label as below it.
+    // Below the artwork, and the row ends in the tick strip's own 5dp: the
+    // gap to the next message is the list's spacing, not a second reserve.
     expect(clock.top, greaterThan(bubbleRow.top + 60));
     expect(clock.bottom, lessThan(bubbleRow.bottom));
     expect(
       bubbleRow.bottom - clock.bottom,
-      closeTo(7, 1.5),
+      closeTo(5, 1.5),
       reason: 'the time keeps the same air under it as it has above',
     );
     expect(tester.takeException(), isNull);
@@ -297,6 +297,39 @@ void main() {
     );
   });
 
+  testWidgets('an inline code pill survives the clock fit measurement', (
+    tester,
+  ) async {
+    // The fit check lays the message out in a bare TextPainter to find its last
+    // line. Inline code is a WidgetSpan, and a painter with no placeholder
+    // dimensions throws on one — an assertion in a debug build, a null check in
+    // a release build, which is what turned monospace messages into grey boxes.
+    await pumpBubble(
+      tester,
+      ChatMessage(
+        id: 9,
+        isOutgoing: false,
+        text: 'run `flutter test` then\nflutter build --release',
+        textEntities: const [
+          MessageTextEntity(offset: 5, length: 13, type: 'textEntityTypeCode'),
+          MessageTextEntity(
+            offset: 23,
+            length: 23,
+            type: 'textEntityTypePreCode',
+          ),
+        ],
+        date: 1700000000,
+        contentType: 'messageText',
+        senderId: 2,
+        senderName: 'Ann',
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(find.byKey(const ValueKey('messageTextBubble-9')), findsOneWidget);
+    expect(find.byKey(const ValueKey('message-inline-code')), findsOneWidget);
+  });
+
   testWidgets('the sticker clock leaves a hair of air above it', (
     tester,
   ) async {
@@ -323,12 +356,17 @@ void main() {
       greaterThan(art.bottom),
       reason: 'the clock must clear the sticker',
     );
-    // The label owns a strip of its own now: 4dp of air under the artwork,
-    // then the time, then the same air before the next message.
+    // 4dp of air under the artwork, and nothing reserved under the label: the
+    // gap to the next message is the list's own spacing, not a second hole.
     expect(
       clock.top - art.bottom,
-      closeTo(7, 1.5),
-      reason: 'the time sits halfway between the sticker and the next row',
+      closeTo(4, 1.5),
+      reason: 'the time hangs a hair under the sticker',
+    );
+    expect(
+      rectOf(tester, find.byType(MessageBubble)).bottom - clock.bottom,
+      closeTo(5, 1.5),
+      reason: 'only the tick strip is left under the label',
     );
     expect(tester.takeException(), isNull);
   });

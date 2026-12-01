@@ -1303,6 +1303,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
           entities,
           _chatFontSize(fontSize),
           outgoing,
+          textOnly: true,
         ),
       ),
       textDirection: Directionality.of(context),
@@ -1817,7 +1818,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
               right: outgoing ? 58 : null,
               // Inside the reserved strip for a bare sticker, so the label is
               // centred in the gap; otherwise it hangs just past the row.
-              bottom: _bareArtworkTimeStrip ? _bareArtworkTimeAir : -5,
+              bottom: _bareArtworkTimeStrip ? _bareArtworkTimeTickSlack : -5,
               child: showDetailTime
                   ? IgnorePointer(child: _messageDetailTimestamp())
                   : ValueListenableBuilder<bool>(
@@ -2515,8 +2516,13 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
   /// whole band, and its right edge is the bubble's own right edge.
   /// The label's own height plus the air above and below it: the strip a bare
   /// sticker reserves to keep its time centred between two messages.
-  static const double _bareArtworkTimeExtent = 21;
-  static const double _bareArtworkTimeAir = 7;
+  // A bare sticker keeps 5dp under its artwork for the delivery tick; the
+  // outside clock starts inside that strip, so its gap to the sticker is the
+  // 4dp asked for and nothing more. The gap below the label is the message
+  // spacing's business, not a second reserved hole.
+  static const double _bareArtworkTimeTickSlack = 5;
+  static const double _bareArtworkTimeAir = 4;
+  static const double _bareArtworkTimeExtent = _bareArtworkTimeAir + 12;
 
   Widget _withFloatingBand(Widget child, bool outgoing, {bool meta = true}) {
     final showReplies = _showsCompactReplyCount;

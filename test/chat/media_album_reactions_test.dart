@@ -21,8 +21,12 @@ ChatMessage _photo(int id) => ChatMessage(
   imageHeight: 240,
 );
 
-Future<void> _pump(WidgetTester tester, Widget child) async {
-  SharedPreferences.setMockInitialValues({});
+Future<void> _pump(
+  WidgetTester tester,
+  Widget child, {
+  Map<String, Object> prefs = const {},
+}) async {
+  SharedPreferences.setMockInitialValues(prefs);
   final theme = ThemeController(await SharedPreferences.getInstance());
   addTearDown(theme.dispose);
   await tester.pumpWidget(
@@ -67,6 +71,35 @@ void main() {
 
     await tester.tap(chip);
     expect(toggled, [(2, reaction)]);
+  });
+
+  testWidgets('an incoming album keeps its clock in the bottom-left corner', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      ImageMediaAlbumBubble(
+        messages: [_photo(1), _photo(2)],
+        peerTitle: 'Chat',
+        isGroup: false,
+        meId: 42,
+        imageBuilder: (_, message, _, _) =>
+            const ColoredBox(color: Colors.blue),
+      ),
+      prefs: const {'alwaysShowMessageTime': true},
+    );
+
+    final clock = tester.getRect(
+      find.byKey(const ValueKey('messageTappedTimestamp')),
+    );
+    final card = tester.getRect(find.byType(ImageMediaAlbumBubble));
+    // The widget's own left lane is the avatar's 58dp; the clock starts right
+    // after it instead of under the card's right edge.
+    expect(
+      clock.left - card.left,
+      lessThan(card.width / 2),
+      reason: 'the clock opens the band, at the left corner',
+    );
   });
 
   testWidgets('a photo album without reactions shows no chips', (tester) async {

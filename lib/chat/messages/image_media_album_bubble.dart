@@ -765,7 +765,11 @@ class ImageMediaAlbumBubble extends StatelessWidget {
       children: [
         Padding(padding: const EdgeInsets.only(bottom: 19), child: card),
         Positioned(
-          right: 0,
+          // The band starts at the edge the message is read from: an incoming
+          // album keeps its clock in the bottom-left corner, an outgoing one
+          // under its own right edge.
+          left: outgoing ? null : 0,
+          right: outgoing ? 0 : null,
           bottom: 0,
           child: FittedBox(
             fit: BoxFit.scaleDown,

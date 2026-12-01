@@ -369,8 +369,9 @@ extension _MessageBubbleTextEntities on _MessageBubbleState {
     Color link,
     List<MessageTextEntity> sourceEntities,
     double fontSize,
-    bool outgoing,
-  ) {
+    bool outgoing, {
+    bool textOnly = false,
+  }) {
     final entities =
         sourceEntities
             .where((e) => !e.isBlockQuote && e.offset < end && e.end > start)
@@ -397,21 +398,37 @@ extension _MessageBubbleTextEntities on _MessageBubbleState {
         continue;
       }
       spans.addAll(
-        _textSegmentSpans(segment, active, base, link, fontSize, outgoing),
+        _textSegmentSpans(
+          segment,
+          active,
+          base,
+          link,
+          fontSize,
+          outgoing,
+          textOnly: textOnly,
+        ),
       );
       cursor = next;
     }
     return spans;
   }
 
+  /// [textOnly] builds plain text where a rendered run would be an inline
+  /// widget — an inline-code pill, a formula, a custom emoji, an inline button.
+  /// A TextPainter that only measures (the clock's fit check, for one) has no
+  /// placeholder dimensions to give those widgets, and asking it to lay one out
+  /// throws: an assertion in a debug build, a null check on the missing
+  /// dimensions in a release one — which is how a message carrying monospace
+  /// became a grey box.
   List<InlineSpan> _textSegmentSpans(
     String segment,
     List<MessageTextEntity> active,
     Color base,
     Color link,
     double fontSize,
-    bool outgoing,
-  ) {
+    bool outgoing, {
+    bool textOnly = false,
+  }) {
     final spoilerKey = active.spoilerKey;
     final spoilerHidden =
         spoilerKey != null && !_revealedSpoilers.contains(spoilerKey);
@@ -438,6 +455,7 @@ extension _MessageBubbleTextEntities on _MessageBubbleState {
               .toList(growable: false);
     final style = _entityStyle(effectiveActive, base, link);
     final inlineButton = _inlineButton(effectiveActive);
+    if (textOnly) return [TextSpan(text: segment, style: style)];
     if (inlineButton != null) {
       return [
         WidgetSpan(

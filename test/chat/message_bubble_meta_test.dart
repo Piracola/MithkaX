@@ -277,11 +277,12 @@ void main() {
     expect(time, findsOneWidget);
     final timeRect = tester.getRect(time);
     // The clock rides the album's outside band (the same line the reply /
-    // forward / views chips use), flush with the card's right edge — never on
-    // the photos and never on a line of its own under the band.
+    // forward / views chips use) and opens it from the card's own left edge,
+    // where an incoming message is read from — never on the photos, never on a
+    // line of its own, never pushed under the right edge.
     expect(timeRect.top, greaterThanOrEqualTo(card.bottom - 1));
     expect(timeRect.bottom, lessThanOrEqualTo(card.bottom + 19));
-    expect((timeRect.right - card.right).abs(), lessThan(1.5));
+    expect((timeRect.left - card.left).abs(), lessThan(1.5));
     final label = tester.widget<Text>(time).data ?? '';
     expect(RegExp(r'^\d{2}:\d{2}:\d{2}$').hasMatch(label), isTrue);
 
