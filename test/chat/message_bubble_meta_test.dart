@@ -61,6 +61,8 @@ void main() {
     bool showSenderName = true,
     bool showAvatar = true,
     TdFileRef? peerPhoto,
+    ValueChanged<int>? onOpenReply,
+    void Function(int chatId, int messageId, String? title)? onOpenReplyInChat,
   }) async {
     final preferences = await SharedPreferences.getInstance();
     final theme = ThemeController(preferences);
@@ -81,6 +83,8 @@ void main() {
                 showChannelPostStats: true,
                 showSenderName: showSenderName,
                 showAvatar: showAvatar,
+                onOpenReply: onOpenReply,
+                onOpenReplyInChat: onOpenReplyInChat,
               ),
             ),
           ),
@@ -536,5 +540,74 @@ void main() {
     final avatar = tester.widget<PhotoAvatar>(find.byType(PhotoAvatar).first);
     expect(avatar.photo, isNull);
     expect(avatar.title, 'Bob');
+  });
+
+  testWidgets('a reply quoting another chat opens THAT chat, not the local id', (
+    tester,
+  ) async {
+    // A channel post can quote a message elsewhere; TDLib still hands over the
+    // origin chat. The quoted number almost always exists in the open chat too,
+    // and scrolling there landed on an unrelated row.
+    final opened = <(int, int, String?)>[];
+    final localJumps = <int>[];
+    final crossChat =
+        ChatMessage(
+            id: 71,
+            isOutgoing: false,
+            text: 'see above',
+            date: 1700000000,
+            contentType: 'messageText',
+            chatId: 500,
+            senderId: 2,
+            senderName: 'HAT',
+            replyToMessageId: 6239,
+            replyToChatId: 900,
+            replyToDate: 1699990000,
+          )
+          ..replyToSender = 'Source channel'
+          ..replyToPreview = 'the quoted line';
+    await pumpBubble(
+      tester,
+      crossChat,
+      outgoing: false,
+      isGroup: true,
+      onOpenReply: localJumps.add,
+      onOpenReplyInChat: (chatId, messageId, title) =>
+          opened.add((chatId, messageId, title)),
+    );
+    await tester.tap(find.byKey(const ValueKey('messageReplyOpenOriginal')));
+    await tester.pump();
+    expect(opened, [(900, 6239, 'Source channel')]);
+    expect(localJumps, isEmpty);
+
+    // Same chat: the jump stays local.
+    final local =
+        ChatMessage(
+            id: 72,
+            isOutgoing: false,
+            text: 'see above',
+            date: 1700000000,
+            contentType: 'messageText',
+            chatId: 500,
+            senderId: 2,
+            senderName: 'HAT',
+            replyToMessageId: 6239,
+            replyToChatId: 500,
+            replyToDate: 1699990000,
+          )
+          ..replyToSender = 'HAT'
+          ..replyToPreview = 'the quoted line';
+    await pumpBubble(
+      tester,
+      local,
+      outgoing: false,
+      isGroup: true,
+      onOpenReply: localJumps.add,
+      onOpenReplyInChat: (chatId, messageId, title) =>
+          opened.add((chatId, messageId, title)),
+    );
+    await tester.tap(find.byKey(const ValueKey('messageReplyOpenOriginal')));
+    await tester.pump();
+    expect(localJumps, [6239]);
   });
 }

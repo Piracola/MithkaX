@@ -2267,6 +2267,7 @@ class _ChatViewState extends State<ChatView> {
         }
       },
       onOpenReply: _openReplyMessage,
+      onOpenReplyInChat: _openReplyInOtherChat,
       onOpenForwarded: _openForwardedMessage,
       onTapViaBot: (m) => unawaited(_activateMessageViaBot(m)),
       onOpenComments: _openMessageComments,
@@ -5175,6 +5176,7 @@ class _ChatViewState extends State<ChatView> {
         onPlayVideo: _playVideo,
         onEditCaption: (message) => unawaited(_editMessageText(message)),
         onOpenReply: _openReplyMessage,
+        onOpenReplyInChat: _openReplyInOtherChat,
         onOpenComments: _openMessageComments,
         onLongPress: _showActionMenuForMessage,
         onToggleReaction: (message, reaction) =>

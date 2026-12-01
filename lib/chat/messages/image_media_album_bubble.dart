@@ -102,6 +102,7 @@ class ImageMediaAlbumBubble extends StatelessWidget {
     this.onPlayVideo,
     this.onEditCaption,
     this.onOpenReply,
+    this.onOpenReplyInChat,
     this.onOpenComments,
     this.onLongPress,
     this.onToggleReaction,
@@ -158,6 +159,10 @@ class ImageMediaAlbumBubble extends StatelessWidget {
   final ValueChanged<ChatMessage>? onPlayVideo;
   final ValueChanged<ChatMessage>? onEditCaption;
   final ValueChanged<int>? onOpenReply;
+
+  /// Opens a quoted message that lives in another chat (see MessageBubble).
+  final void Function(int chatId, int messageId, String? title)?
+  onOpenReplyInChat;
   final ValueChanged<ChatMessage>? onOpenComments;
   final void Function(
     ChatMessage message,
@@ -532,9 +537,26 @@ class ImageMediaAlbumBubble extends StatelessWidget {
                 ),
                 faded: baseTextColor.withValues(alpha: 0.72),
                 width: layout.width,
-                onTap: _first.replyToMessageId == null || onOpenReply == null
+                onTap:
+                    _first.replyToMessageId == null ||
+                        (onOpenReply == null && onOpenReplyInChat == null)
                     ? null
-                    : () => onOpenReply!(_first.replyToMessageId!),
+                    : () {
+                        final originChatId = _first.replyToChatId;
+                        final currentChatId = _first.chatId;
+                        if (originChatId != null &&
+                            currentChatId != null &&
+                            originChatId != currentChatId &&
+                            onOpenReplyInChat != null) {
+                          onOpenReplyInChat!(
+                            originChatId,
+                            _first.replyToMessageId!,
+                            _first.replyToSender,
+                          );
+                          return;
+                        }
+                        onOpenReply?.call(_first.replyToMessageId!);
+                      },
               ),
             ),
           Padding(

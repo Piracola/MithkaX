@@ -844,6 +844,27 @@ extension _ChatViewActions on _ChatViewState {
     );
   }
 
+  /// Opens a quoted message that lives in another chat. A reply header can
+  /// name a message number that ALSO exists in the open chat; scrolling there
+  /// showed an unrelated row, so the origin chat wins whenever TDLib names it.
+  Future<void> _openReplyInOtherChat(
+    int chatId,
+    int messageId,
+    String? title,
+  ) async {
+    if (chatId == widget.chatId) {
+      await _openReplyMessage(messageId);
+      return;
+    }
+    if (!mounted) return;
+    await openChatFromCurrentWindow(
+      context,
+      chatId: chatId,
+      title: title?.trim().isNotEmpty == true ? title! : _vm.peerTitle,
+      initialMessageId: messageId,
+    );
+  }
+
   Future<void> _viewMessageRepliesInChat(
     MessageRepliesViewTarget target,
   ) async {

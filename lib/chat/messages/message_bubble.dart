@@ -187,6 +187,7 @@ class MessageBubble extends StatelessWidget {
     this.onAvatarTap,
     this.onAvatarLongPress,
     this.onOpenReply,
+    this.onOpenReplyInChat,
     this.onOpenForwarded,
     this.onTapViaBot,
     this.onOpenImage,
@@ -279,6 +280,13 @@ class MessageBubble extends StatelessWidget {
   final ValueChanged<ChatMessage>? onAvatarTap;
   final ValueChanged<ChatMessage>? onAvatarLongPress;
   final ValueChanged<int>? onOpenReply;
+
+  /// Opens a quoted message that lives in ANOTHER chat. TDLib's reply header
+  /// carries `chat_id`; a channel post can quote a post elsewhere (or a
+  /// private chat), and the same message number exists in the current chat —
+  /// scrolling to it locally landed on that unrelated row.
+  final void Function(int chatId, int messageId, String? title)?
+  onOpenReplyInChat;
   final ValueChanged<ChatMessage>? onOpenForwarded;
   final ValueChanged<ChatMessage>? onTapViaBot;
   final ValueChanged<ChatMessage>? onOpenImage;
@@ -5245,9 +5253,27 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
         : context.colors.textSecondary;
     final sender = message.replyToSender ?? '';
     final targetId = message.replyToMessageId;
-    final openOriginal = targetId == null || widget.bubble.onOpenReply == null
+    final bubble = widget.bubble;
+    final canOpen =
+        bubble.onOpenReply != null || bubble.onOpenReplyInChat != null;
+    final openOriginal = targetId == null || !canOpen
         ? null
-        : () => widget.bubble.onOpenReply!.call(targetId);
+        : () {
+            final originChatId = message.replyToChatId;
+            final currentChatId = message.chatId;
+            if (originChatId != null &&
+                currentChatId != null &&
+                originChatId != currentChatId &&
+                bubble.onOpenReplyInChat != null) {
+              bubble.onOpenReplyInChat!(
+                originChatId,
+                targetId,
+                message.replyToSender,
+              );
+              return;
+            }
+            bubble.onOpenReply?.call(targetId);
+          };
     final preview = (message.replyPreviewText ?? '').trim();
     final emojiId = _replySenderBackgroundEmojiId;
     return GestureDetector(
@@ -5365,9 +5391,27 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     final faded = _messageReplyTextColor(outgoing);
     final sender = message.replyToSender ?? '';
     final targetId = message.replyToMessageId;
-    final openOriginal = targetId == null || widget.bubble.onOpenReply == null
+    final bubble = widget.bubble;
+    final canOpen =
+        bubble.onOpenReply != null || bubble.onOpenReplyInChat != null;
+    final openOriginal = targetId == null || !canOpen
         ? null
-        : () => widget.bubble.onOpenReply!.call(targetId);
+        : () {
+            final originChatId = message.replyToChatId;
+            final currentChatId = message.chatId;
+            if (originChatId != null &&
+                currentChatId != null &&
+                originChatId != currentChatId &&
+                bubble.onOpenReplyInChat != null) {
+              bubble.onOpenReplyInChat!(
+                originChatId,
+                targetId,
+                message.replyToSender,
+              );
+              return;
+            }
+            bubble.onOpenReply?.call(targetId);
+          };
     final emojiId = _replySenderBackgroundEmojiId;
     final hasThumb = message.replyToImage != null;
     // The reference client's reply panel: a content-sized rounded block, a
