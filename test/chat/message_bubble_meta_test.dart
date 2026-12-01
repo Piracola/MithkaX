@@ -17,6 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mithka/chat/messages/image_media_album_bubble.dart';
 import 'package:mithka/chat/messages/message_bubble.dart';
 import 'package:mithka/chat/messages/message_reaction_chips.dart';
+import 'package:mithka/components/photo_avatar.dart';
 import 'package:mithka/tdlib/td_client.dart';
 import 'package:mithka/tdlib/td_models.dart';
 import 'package:mithka/theme/theme_controller.dart';
@@ -59,6 +60,7 @@ void main() {
     bool isGroup = false,
     bool showSenderName = true,
     bool showAvatar = true,
+    TdFileRef? peerPhoto,
   }) async {
     final preferences = await SharedPreferences.getInstance();
     final theme = ThemeController(preferences);
@@ -72,6 +74,7 @@ void main() {
               child: MessageBubble(
                 message: message,
                 peerTitle: 'Channel',
+                peerPhoto: peerPhoto,
                 isGroup: isGroup,
                 meId: 1,
                 forceShowTimestamp: forceShowTimestamp,
@@ -505,5 +508,33 @@ void main() {
       closeTo(withAvatar.right, 0.5),
       reason: 'the hidden trailing avatar must not move the bubble edge',
     );
+  });
+
+  testWidgets('a member without a photo never wears the group photo', (
+    tester,
+  ) async {
+    // A group portrait must not stand in for a member who has none: with a
+    // face on every message the old fallback painted the GROUP's photo onto
+    // every photoless sender.
+    final member = ChatMessage(
+      id: 61,
+      isOutgoing: false,
+      text: 'no pic here',
+      date: 1700000000,
+      contentType: 'messageText',
+      senderId: 7,
+      senderName: 'Bob',
+    );
+    await pumpBubble(
+      tester,
+      member,
+      outgoing: false,
+      isGroup: true,
+      peerPhoto: TdFileRef(id: 999),
+    );
+
+    final avatar = tester.widget<PhotoAvatar>(find.byType(PhotoAvatar).first);
+    expect(avatar.photo, isNull);
+    expect(avatar.title, 'Bob');
   });
 }

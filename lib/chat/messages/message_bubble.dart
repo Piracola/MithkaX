@@ -1722,8 +1722,12 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                       title: widget.bubble.isGroup
                           ? (message.senderName ?? widget.bubble.peerTitle)
                           : widget.bubble.peerTitle,
+                      // A group member without a portrait shows their
+                      // initials, never the GROUP's photo — the fallback used
+                      // to leak the chat photo onto every member once each
+                      // message carried a face.
                       photo: widget.bubble.isGroup
-                          ? (message.senderPhoto ?? widget.bubble.peerPhoto)
+                          ? message.senderPhoto
                           : widget.bubble.peerPhoto,
                       size: 38 * ContentSizeScope.of(context).appScale,
                       isDeleted:
