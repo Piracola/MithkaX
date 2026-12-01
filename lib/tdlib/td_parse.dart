@@ -2777,6 +2777,7 @@ abstract final class TDParse {
               size: f?.int64('size') ?? 0,
               ext: ext,
               file: fileRef(f),
+              mimeType: doc.str('mime_type'),
             ),
           );
         }

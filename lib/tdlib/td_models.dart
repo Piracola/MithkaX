@@ -1445,11 +1445,18 @@ class MessageDocument {
     required this.size,
     required this.ext,
     required this.file,
+    this.mimeType,
   });
   final String fileName;
   final int size;
   final String ext;
   final TdFileRef? file;
+
+  /// The MIME the sender declared. Opening a file with the handler for the
+  /// extension alone can pick the wrong app (an `.xml` is `text/xml` by
+  /// extension but `application/xml` or `application/octet-stream` in
+  /// practice), so the opener prefers this and falls back to the extension.
+  final String? mimeType;
 }
 
 class MessageMusic {
