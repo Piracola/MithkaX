@@ -23,12 +23,28 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 class ReplyQuoteRule extends StatefulWidget {
-  const ReplyQuoteRule({super.key, required this.colors, this.width = 3});
+  const ReplyQuoteRule({
+    super.key,
+    required this.colors,
+    this.width = 3,
+    this.loading = false,
+    this.reversed = false,
+  });
 
   /// The quoted author's accent palette: one colour, or two/three for a
   /// collectible accent.
   final List<Color> colors;
   final double width;
+
+  /// Whether to march the pattern. The reference only advances the offset
+  /// while the message is still being sent — at rest the stripes stand
+  /// still, so a chat full of collectible accents is not a screen of
+  /// perpetual motion.
+  final bool loading;
+
+  /// Outgoing rules start a little further down the tile, as in the
+  /// reference (its `reversedOut ? 100 : 0` offset).
+  final bool reversed;
 
   @override
   State<ReplyQuoteRule> createState() => _ReplyQuoteRuleState();
@@ -43,8 +59,10 @@ class _ReplyQuoteRuleState extends State<ReplyQuoteRule>
   @override
   void initState() {
     super.initState();
-    if (_striped) _armScroll();
+    if (_scrolling) _armScroll();
   }
+
+  bool get _scrolling => _striped && widget.loading;
 
   void _armScroll() {
     // 30dp/s, like the reference: one tile every ~422ms (2 colours) or ~633ms.
@@ -58,9 +76,9 @@ class _ReplyQuoteRuleState extends State<ReplyQuoteRule>
   @override
   void didUpdateWidget(covariant ReplyQuoteRule oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (_striped && _scroll == null) {
+    if (_scrolling && _scroll == null) {
       _armScroll();
-    } else if (!_striped && _scroll != null) {
+    } else if (!_scrolling && _scroll != null) {
       _scroll!.dispose();
       _scroll = null;
     }
@@ -74,9 +92,18 @@ class _ReplyQuoteRuleState extends State<ReplyQuoteRule>
 
   @override
   Widget build(BuildContext context) {
+    if (!_striped) return ColoredBox(color: widget.colors.first);
     final scroll = _scroll;
+    final baseDp = widget.reversed ? ReplyQuoteRulePainter.reversedOffset : 0.0;
     if (scroll == null) {
-      return ColoredBox(color: widget.colors.first);
+      return CustomPaint(
+        painter: ReplyQuoteRulePainter(
+          colors: widget.colors,
+          scroll: 0,
+          baseDp: baseDp,
+        ),
+        child: const SizedBox.expand(),
+      );
     }
     return AnimatedBuilder(
       animation: scroll,
@@ -84,6 +111,7 @@ class _ReplyQuoteRuleState extends State<ReplyQuoteRule>
         painter: ReplyQuoteRulePainter(
           colors: widget.colors,
           scroll: scroll.value,
+          baseDp: baseDp,
         ),
         child: const SizedBox.expand(),
       ),
@@ -92,12 +120,22 @@ class _ReplyQuoteRuleState extends State<ReplyQuoteRule>
 }
 
 class ReplyQuoteRulePainter extends CustomPainter {
-  ReplyQuoteRulePainter({required this.colors, required this.scroll});
+  ReplyQuoteRulePainter({
+    required this.colors,
+    required this.scroll,
+    this.baseDp = 0,
+  });
 
   final List<Color> colors;
 
   /// 0..1 of one tile: the pattern marches upward by a full period per cycle.
   final double scroll;
+
+  /// A fixed vertical offset, in dp, that does not depend on the tile height.
+  final double baseDp;
+
+  /// `reversedOut ? 100 : 0` in the reference, i.e. 3dp of its 30dp/s scale.
+  static const double reversedOffset = 3;
 
   static const double barHeight = 6.33;
   static const double _tail = 3.33;
@@ -132,7 +170,7 @@ class ReplyQuoteRulePainter extends CustomPainter {
     // The reference skews the tile 45 (column x reads y + x); on a 3dp rule
     // that shear is what makes the stripes read as moving diagonals.
     canvas.transform((Matrix4.skewY(1)).storage);
-    final shift = -scroll * period;
+    final shift = -(scroll * period) - baseDp;
     for (var top = shift - period; top < size.height + period; top += period) {
       var y = top;
       for (final (height, color) in tile) {
@@ -146,5 +184,7 @@ class ReplyQuoteRulePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant ReplyQuoteRulePainter oldDelegate) =>
-      oldDelegate.scroll != scroll || !listEquals(oldDelegate.colors, colors);
+      oldDelegate.scroll != scroll ||
+      oldDelegate.baseDp != baseDp ||
+      !listEquals(oldDelegate.colors, colors);
 }

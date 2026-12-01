@@ -2894,7 +2894,9 @@ class _ChatListViewState extends State<ChatListView>
     _pendingScrollShouldToggle = toggle;
     _pendingToggleMayHaveUnread = mayHaveUnread;
     _pendingScrollAttempts = 0;
-    _model.selectAllFilter();
+    // Jump inside the folder the reader is in. Forcing the All folder here
+    // would also forget the remembered one (selectAllFilter clears it), and
+    // the reference client toggles within the open folder too.
     _model.loadMore();
     _tryScrollToFirstUnread();
   }

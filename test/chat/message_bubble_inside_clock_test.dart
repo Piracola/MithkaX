@@ -254,12 +254,47 @@ void main() {
       find.byKey(const ValueKey('messageTappedTimestamp')),
     );
     final bubbleRow = rectOf(tester, find.byType(MessageBubble));
+    // Below the artwork (the row is the sticker plus its time strip), and
+    // centred in that strip: as much air above the label as below it.
+    expect(clock.top, greaterThan(bubbleRow.top + 60));
+    expect(clock.bottom, lessThan(bubbleRow.bottom));
     expect(
-      clock.top,
-      greaterThanOrEqualTo(bubbleRow.bottom - 8),
-      reason: 'the clock hangs under the row, not on the sticker',
+      bubbleRow.bottom - clock.bottom,
+      closeTo(7, 1.5),
+      reason: 'the time keeps the same air under it as it has above',
     );
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a monospaced message renders instead of breaking the row', (
+    tester,
+  ) async {
+    // A message carrying a code block used to come back as an unlabelled grey
+    // box; the guard here is simply that the bubble builds and lays out.
+    final message = ChatMessage(
+      id: 9,
+      isOutgoing: false,
+      text: 'run this\ncd /root/foo && ls -la\nthen read the log',
+      date: 1700000000,
+      contentType: 'messageText',
+      senderId: 2,
+      textEntities: const [
+        MessageTextEntity(
+          offset: 9,
+          length: 23,
+          type: 'textEntityTypePreCode',
+          language: 'bash',
+        ),
+      ],
+    );
+    await pumpBubble(tester, message);
+
+    expect(tester.takeException(), isNull);
+    expect(
+      find.byKey(const ValueKey('messageTextBubble-9')),
+      findsOneWidget,
+      reason: 'the bubble still builds with monospace ink in it',
+    );
   });
 
   testWidgets('the sticker clock leaves a hair of air above it', (
@@ -288,10 +323,12 @@ void main() {
       greaterThan(art.bottom),
       reason: 'the clock must clear the sticker',
     );
+    // The label owns a strip of its own now: 4dp of air under the artwork,
+    // then the time, then the same air before the next message.
     expect(
       clock.top - art.bottom,
-      lessThan(8),
-      reason: 'the reference leaves a hair of air, not a gap',
+      closeTo(7, 1.5),
+      reason: 'the time sits halfway between the sticker and the next row',
     );
     expect(tester.takeException(), isNull);
   });

@@ -43,7 +43,7 @@ void main() {
     expect(bands.single.$2, const Color(0xFFCC5049));
   });
 
-  testWidgets('two colours paint a striped, continuously scrolling rule', (
+  testWidgets('two colours paint stripes that stand still when idle', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -55,6 +55,45 @@ void main() {
               height: 60,
               child: ReplyQuoteRule(
                 colors: [Color(0xFFCC5049), Color(0xFF368AD1)],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    // A resting rule must settle: no ticker, so the phase never moves.
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    final idle = tester.widget<CustomPaint>(
+      find.descendant(
+        of: find.byType(ReplyQuoteRule),
+        matching: find.byType(CustomPaint),
+      ),
+    );
+    expect((idle.painter! as ReplyQuoteRulePainter).scroll, 0);
+    await tester.pump(const Duration(milliseconds: 200));
+    final still = tester.widget<CustomPaint>(
+      find.descendant(
+        of: find.byType(ReplyQuoteRule),
+        matching: find.byType(CustomPaint),
+      ),
+    );
+    expect((still.painter! as ReplyQuoteRulePainter).scroll, 0);
+  });
+
+  testWidgets('two colours march only while the message is sending', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: SizedBox(
+              width: 3,
+              height: 60,
+              child: ReplyQuoteRule(
+                colors: [Color(0xFFCC5049), Color(0xFF368AD1)],
+                loading: true,
               ),
             ),
           ),
@@ -85,6 +124,36 @@ void main() {
             as ReplyQuoteRulePainter;
     expect(next.scroll, isNot(first));
     await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('an outgoing rule starts 3dp down the tile', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: Center(
+            child: SizedBox(
+              width: 3,
+              height: 60,
+              child: ReplyQuoteRule(
+                colors: [Color(0xFFCC5049), Color(0xFF368AD1)],
+                reversed: true,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final paint = tester.widget<CustomPaint>(
+      find.descendant(
+        of: find.byType(ReplyQuoteRule),
+        matching: find.byType(CustomPaint),
+      ),
+    );
+    expect(
+      (paint.painter! as ReplyQuoteRulePainter).baseDp,
+      ReplyQuoteRulePainter.reversedOffset,
+    );
   });
 
   testWidgets('a single colour never starts a ticker', (tester) async {

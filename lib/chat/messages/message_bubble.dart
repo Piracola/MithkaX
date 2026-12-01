@@ -1603,6 +1603,10 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
   /// the row padding is created.
   bool _bandChipsShown = false;
 
+  /// True while a bare sticker's row reserves a strip for the outside clock so
+  /// the label sits halfway between the artwork and the next message.
+  bool _bareArtworkTimeStrip = false;
+
   Widget _row(bool outgoing) {
     final detailForced =
         widget.bubble.forceShowTimestamp || _theme.alwaysShowMessageTime;
@@ -1811,7 +1815,9 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
             Positioned(
               left: outgoing ? null : 58,
               right: outgoing ? 58 : null,
-              bottom: -5,
+              // Inside the reserved strip for a bare sticker, so the label is
+              // centred in the gap; otherwise it hangs just past the row.
+              bottom: _bareArtworkTimeStrip ? _bareArtworkTimeAir : -5,
               child: showDetailTime
                   ? IgnorePointer(child: _messageDetailTimestamp())
                   : ValueListenableBuilder<bool>(
@@ -2507,6 +2513,11 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
 
   /// The band under the bubble's outside edge: one chip language for the
   /// whole band, and its right edge is the bubble's own right edge.
+  /// The label's own height plus the air above and below it: the strip a bare
+  /// sticker reserves to keep its time centred between two messages.
+  static const double _bareArtworkTimeExtent = 21;
+  static const double _bareArtworkTimeAir = 7;
+
   Widget _withFloatingBand(Widget child, bool outgoing, {bool meta = true}) {
     final showReplies = _showsCompactReplyCount;
     // One chip language for the whole band: reply count, edited mark and
@@ -2595,7 +2606,16 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
           message.isDice ||
           (message.stickerFileId != null && message.image != null);
       if (!bareArtwork || _showsClockInside) return child;
-      return Padding(padding: const EdgeInsets.only(bottom: 6), child: child);
+      // A sticker's time is drawn UNDER the row. When it is armed, reserve its
+      // own line so the label lands halfway between the artwork and the next
+      // message instead of hugging either of them; a hover-only label keeps
+      // the row tight.
+      final armed = _pendingBandTimestamp != null;
+      _bareArtworkTimeStrip = armed;
+      return Padding(
+        padding: EdgeInsets.only(bottom: armed ? _bareArtworkTimeExtent : 6),
+        child: child,
+      );
     }
     // The armed timestamp leads the band, the pre-1.14 order: `09:59:00` and
     // then the counters. The overlay stands down while it does.
@@ -5530,8 +5550,9 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
           borderRadius: BorderRadius.circular(4),
           // A collectible accent's second colour belongs in the rule, not in
           // the name or a gradient wash: one colour keeps the plain border,
-          // two or more swap it for the striped, drifting rule the reference
-          // client draws (see ReplyQuoteRule).
+          // two or more swap it for the striped rule the reference client
+          // draws (see ReplyQuoteRule) — still at rest, marching only while
+          // the message is being sent.
           border: accentColors.length > 1
               ? null
               : Border(left: BorderSide(color: line, width: 3)),
@@ -5545,7 +5566,11 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                 top: 0,
                 bottom: 0,
                 width: 3,
-                child: ReplyQuoteRule(colors: accentColors),
+                child: ReplyQuoteRule(
+                  colors: accentColors,
+                  loading: message.isSending,
+                  reversed: outgoing,
+                ),
               ),
             if (emojiId != 0)
               Positioned.fill(
