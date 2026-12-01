@@ -212,9 +212,7 @@ class _MessageReactionChipsState extends State<MessageReactionChips> {
     return SizedBox(
       width: 20,
       height: 20,
-      child: Center(
-        child: FittedBox(fit: BoxFit.contain, child: glyph),
-      ),
+      child: Center(child: FittedBox(child: glyph)),
     );
   }
 
