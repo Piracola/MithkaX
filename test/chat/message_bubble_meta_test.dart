@@ -409,6 +409,7 @@ void main() {
     'a channel post keeps its buttons on the bubble, reactions below',
     (tester) async {
       final post = message()
+        ..isEdited = true
         ..reactions = const [
           MessageReaction(emoji: '👍', count: 1, chosen: false),
         ]
@@ -435,6 +436,16 @@ void main() {
         button.bottom,
         lessThanOrEqualTo(reactions.top + 1),
         reason: 'the keyboard hugs the bubble, reactions move underneath it',
+      );
+      // And the counter band (the edited pen here, views in a channel) is the
+      // last thing under the post — never wedged between bubble and keyboard.
+      final pen = tester.getRect(
+        find.byKey(const ValueKey('messageDeliveryEdited')),
+      );
+      expect(
+        pen.top,
+        greaterThanOrEqualTo(reactions.bottom - 1),
+        reason: 'the band closes the post, below the buttons',
       );
     },
   );

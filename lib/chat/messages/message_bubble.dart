@@ -1631,44 +1631,13 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
         ),
       ),
     );
-    // Buttons belong to the bubble: they sit directly under it, before the
-    // reactions and the band. Putting the reaction strip in between made a
-    // channel post's keyboard look detached from the post it answers.
-    final bubbleAndButtons = message.buttonRows.isEmpty
-        ? body
-        : Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: outgoing
-                ? CrossAxisAlignment.end
-                : CrossAxisAlignment.start,
-            children: [body, const SizedBox(height: 6), _buttonRows(outgoing)],
-          );
+    // Buttons and reactions are already part of the bubble's own column (see
+    // [_withFloatingMeta]): the counter band — views, forwards, the edited
+    // pen — must be the LAST thing under a post, never wedged between the
+    // bubble and its keyboard.
     final contentWidget = ConstrainedBox(
       constraints: BoxConstraints(maxWidth: _bubbleMaxWidth()),
-      child: message.reactions.isEmpty
-          ? bubbleAndButtons
-          : Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: outgoing
-                  ? CrossAxisAlignment.end
-                  : CrossAxisAlignment.start,
-              children: [
-                bubbleAndButtons,
-                const SizedBox(height: 4),
-                MessageReactionChips(
-                  message: message,
-                  outgoing: outgoing,
-                  onToggle: widget.bubble.onToggleReaction,
-                  onShowUsers: widget.bubble.onShowReactionUsers,
-                  canSeeReactorList: message.reactionsCanSeeList,
-                  meId: widget.bubble.meId,
-                  meName: widget.bubble.meName.l10n(context),
-                  mePhoto: widget.bubble.mePhoto,
-                  peerTitle: widget.bubble.peerTitle,
-                  peerPhoto: widget.bubble.peerPhoto,
-                ),
-              ],
-            ),
+      child: body,
     );
     final content = contentWidget;
     final messageRow = Padding(
@@ -2402,12 +2371,54 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
   /// BELOW that row, never between the post body and it.
   Widget _withFloatingMeta(Widget body, bool outgoing, {bool meta = true}) {
     final withTick = _withDeliveryTick(body, outgoing, meta: meta);
+    // Order under the bubble: the inline keyboard hugs it, then reactions,
+    // then the counter band. The band is built last, so views/forwards and
+    // the edited pen always sit at the very bottom of a post.
+    final withButtons = message.buttonRows.isEmpty
+        ? withTick
+        : Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: outgoing
+                ? CrossAxisAlignment.end
+                : CrossAxisAlignment.start,
+            children: [
+              withTick,
+              const SizedBox(height: 6),
+              _buttonRows(outgoing),
+            ],
+          );
+    final withReactions = message.reactions.isEmpty
+        ? withButtons
+        : _withReactionRow(withButtons, outgoing);
     return _withFloatingBand(
-      _withCommentsOnly(withTick, outgoing),
+      _withCommentsOnly(withReactions, outgoing),
       outgoing,
       meta: meta,
     );
   }
+
+  Widget _withReactionRow(Widget child, bool outgoing) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: outgoing
+        ? CrossAxisAlignment.end
+        : CrossAxisAlignment.start,
+    children: [
+      child,
+      const SizedBox(height: 4),
+      MessageReactionChips(
+        message: message,
+        outgoing: outgoing,
+        onToggle: widget.bubble.onToggleReaction,
+        onShowUsers: widget.bubble.onShowReactionUsers,
+        canSeeReactorList: message.reactionsCanSeeList,
+        meId: widget.bubble.meId,
+        meName: widget.bubble.meName.l10n(context),
+        mePhoto: widget.bubble.mePhoto,
+        peerTitle: widget.bubble.peerTitle,
+        peerPhoto: widget.bubble.peerPhoto,
+      ),
+    ],
+  );
 
   /// The delivery tick of an own message, in the bubble's corner. The edited
   /// pen is NOT part of this ink: it hangs below the bubble as an outside
