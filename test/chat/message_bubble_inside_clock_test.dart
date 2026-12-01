@@ -390,4 +390,39 @@ void main() {
     expect(pen.top, greaterThanOrEqualTo(bubble.bottom - 1));
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('a full last line takes a tight strip, not a whole line', (
+    tester,
+  ) async {
+    await pumpBubble(
+      tester,
+      textMessage(text: 'abcdefghijklmnop', outgoing: true),
+    );
+
+    final text = rectOf(tester, find.byType(RichText).first);
+    final clock = rectOf(
+      tester,
+      find.byKey(const ValueKey('messageTappedTimestamp')),
+    );
+    final bubble = rectOf(
+      tester,
+      find.byKey(const ValueKey('messageTextBubble-9')),
+    );
+    // The reservation cannot fit beside the text, so the clock takes the
+    // strip: the words stay one line and the strip is 12dp + the overhang,
+    // never a full text line under a short message.
+    expect(text.height, lessThan(30), reason: 'the text stays one line');
+    expect(clock.top, greaterThan(text.bottom));
+    expect(
+      clock.top - text.bottom,
+      lessThanOrEqualTo(6),
+      reason: 'the strip hugs the last line',
+    );
+    expect(
+      bubble.bottom - clock.bottom,
+      closeTo(4, 1),
+      reason: 'the time keeps its distance from the bubble edge',
+    );
+    expect(tester.takeException(), isNull);
+  });
 }

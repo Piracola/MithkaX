@@ -1272,6 +1272,49 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     return width + ((outgoing || message.isEdited) ? 3 + 10 : 0);
   }
 
+  /// Whether the clock's inline reservation still fits on the last line.
+  ///
+  /// The reservation is an inline box, so when it does not fit it wraps onto a
+  /// line of its own — and a wrapped line is a FULL text line tall, which is
+  /// the hole that opened between a short message and its time. Measuring the
+  /// last line lets the bubble fall back to the compact corner strip instead.
+  bool _clockFitsLastLine(
+    String text,
+    List<MessageTextEntity> entities,
+    Color base,
+    Color link,
+    double fontSize,
+    double maxWidth,
+    double reserveWidth,
+    bool outgoing,
+  ) {
+    if (maxWidth <= 0 || reserveWidth <= 0) return false;
+    final painter = TextPainter(
+      text: TextSpan(
+        style: DefaultTextStyle.of(
+          context,
+        ).style.merge(TextStyle(fontSize: _chatFontSize(fontSize))),
+        children: _entitySpans(
+          text,
+          0,
+          text.length,
+          base,
+          link,
+          entities,
+          _chatFontSize(fontSize),
+          outgoing,
+        ),
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout(maxWidth: maxWidth);
+    final metrics = painter.computeLineMetrics();
+    final fits =
+        metrics.isNotEmpty && metrics.last.width + reserveWidth <= maxWidth;
+    painter.dispose();
+    return fits;
+  }
+
   /// The time (and its delivery/edited mark) drawn in the bubble's corner.
   ///
   /// Order is Telegram's: `12:34` then the mark. The mark is the edited pen
@@ -3089,14 +3132,29 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
         !_showsTranslationBlockFor(source) &&
         !_showsAiSummary &&
         !(message.summaryLanguageCode.isNotEmpty &&
-            widget.bubble.onSummarizeMessage != null);
+            widget.bubble.onSummarizeMessage != null) &&
+        // A reservation that cannot fit wraps a whole extra line under the
+        // words; the compact strip is tighter than that hole.
+        _clockFitsLastLine(
+          displayText,
+          displayEntities,
+          baseColor,
+          linkColor,
+          textFontSize,
+          previewMaxWidth,
+          _insideClockWidth(outgoing) + _insideClockGap,
+          outgoing,
+        );
     // When the clock cannot share the last line it takes a strip of its own.
     // The bubble then gives up most of its bottom padding: Telegram grows a
     // text bubble by 14dp for that line, and the old 12dp strip on top of
     // both paddings read as a hole under the words.
     final clockStrip = _showsClockInside && !inlineClock;
+    // The strip is 12dp of reserved space plus the clock's own 3dp overhang;
+    // 7dp under the surface keeps the time about 4dp off the bubble's edge,
+    // the same breathing room it gets on the last text line.
     final resolvedBubblePadding = clockStrip
-        ? bubblePadding.copyWith(bottom: 3)
+        ? bubblePadding.copyWith(bottom: 7)
         : bubblePadding;
     final selectableParts = <Widget>[
       if (replacesOriginal)
