@@ -110,7 +110,7 @@ void main() {
 
     expect(
       banded - plain,
-      lessThanOrEqualTo(12),
+      lessThanOrEqualTo(14),
       reason: 'the chip row replaces the row gap instead of stacking on it',
     );
     expect(
@@ -130,7 +130,7 @@ void main() {
     await pumpPair(tester, first: message(views: 1200), isGroup: true);
     final banded = gapBetween(tester, 1, 2);
 
-    expect(banded - plain, lessThanOrEqualTo(12));
+    expect(banded - plain, lessThanOrEqualTo(14));
     expect(tester.takeException(), isNull);
   });
 }

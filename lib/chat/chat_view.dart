@@ -863,6 +863,15 @@ class _ChatViewState extends State<ChatView> {
   Rect? _actionRect; // bounds in the action-overlay Stack's coordinate space
 
   final GlobalKey _actionOverlayKey = GlobalKey();
+
+  /// The bot-topic rail when it is docked beside the transcript; the action
+  /// menu measures it so its surfaces start where the messages do.
+  final GlobalKey _sideTopicTabsKey = GlobalKey();
+
+  /// Horizontal band (overlay coordinates) the action surfaces may use. The
+  /// full overlay width unless a side rail narrows the transcript.
+  double _actionBandLeft = 0;
+  double _actionBandRight = 0;
   GlobalKey<SelectionAreaState>? _mobileTextSelectionAreaKey;
   int? _mobileTextSelectionMessageId;
 
@@ -1198,6 +1207,7 @@ class _ChatViewState extends State<ChatView> {
       _onRevealLatestRequested,
     );
     _wallpaperController.addListener(_onWallpaperChanged);
+    ChatDeepLinkController.shared.messageRevealHandler = _revealMessageInPlace;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       unawaited(_wallpaperController.load(widget.chatId));
@@ -1871,8 +1881,23 @@ class _ChatViewState extends State<ChatView> {
 
   bool get _isSelecting => _selectionAnchorId != null;
 
+  /// Reveals [messageId] inside THIS transcript when it is the route the
+  /// reader is looking at; returns false so the caller falls back to opening
+  /// the conversation. The music player uses it to avoid stacking a second
+  /// copy of the chat it is already playing in.
+  bool _revealMessageInPlace(int chatId, int messageId) {
+    if (!mounted || chatId != widget.chatId) return false;
+    if (ModalRoute.of(context)?.isCurrent != true) return false;
+    _setScrollTarget(messageId, forceNavigation: true);
+    return true;
+  }
+
   @override
   void dispose() {
+    if (ChatDeepLinkController.shared.messageRevealHandler ==
+        _revealMessageInPlace) {
+      ChatDeepLinkController.shared.messageRevealHandler = null;
+    }
     _prepareExitState();
     _detachPaneBackHandler?.call();
     _detachExitController?.call();
@@ -2630,7 +2655,17 @@ class _ChatViewState extends State<ChatView> {
                                                           CrossAxisAlignment
                                                               .stretch,
                                                       children: [
-                                                        sideTabs,
+                                                        // Keyed so the
+                                                        // long-press overlay
+                                                        // can measure the
+                                                        // rail and keep the
+                                                        // action menu out of
+                                                        // it.
+                                                        KeyedSubtree(
+                                                          key:
+                                                              _sideTopicTabsKey,
+                                                          child: sideTabs,
+                                                        ),
                                                         Expanded(
                                                           child:
                                                               transcriptColumn,
@@ -5222,6 +5257,13 @@ class _ChatViewState extends State<ChatView> {
     final safeArea = MediaQuery.paddingOf(context);
     final screenW = screenSize.width;
     final screenH = screenSize.height;
+    // The transcript's band: the full overlay unless a side rail narrows it.
+    final bandLeft = _actionBandLeft.clamp(0.0, screenW);
+    final bandRight = _actionBandRight > bandLeft
+        ? _actionBandRight.clamp(bandLeft, screenW)
+        : screenW;
+    final bandWidth = math.max(1.0, bandRight - bandLeft);
+    final bandInsetRight = screenW - bandRight;
     final topSafe = safeArea.top + 8;
     final bottomSafe = screenH - safeArea.bottom - 8;
     final outgoing = target.isOutgoing;
@@ -5330,7 +5372,7 @@ class _ChatViewState extends State<ChatView> {
     final align = outgoing ? Alignment.centerRight : Alignment.centerLeft;
     final verticalMenuWidth = math.min(
       actionMenu.preferredWidthFor(context),
-      math.max(0.0, screenW - 20),
+      math.max(0.0, bandWidth - 20),
     );
     final boundedActionMenu = verticalMenu
         ? SizedBox(width: verticalMenuWidth, height: menuH, child: actionMenu)
@@ -5346,6 +5388,16 @@ class _ChatViewState extends State<ChatView> {
             bottomSafe: bottomSafe,
           )
         : Offset.zero;
+    // Keep a desktop menu inside the transcript's band too, so it never
+    // slides over the side rail either.
+    final desktopDx = desktopMenu
+        ? desktopOrigin.dx
+              .clamp(
+                bandLeft + 10,
+                math.max(bandLeft + 10, bandRight - verticalMenuWidth - 10),
+              )
+              .toDouble()
+        : 0.0;
 
     return Stack(
       children: [
@@ -5353,8 +5405,8 @@ class _ChatViewState extends State<ChatView> {
         if (showReactions)
           Positioned(
             top: desktopMenu ? desktopOrigin.dy : reactionTop,
-            left: desktopMenu ? desktopOrigin.dx : 10,
-            right: desktopMenu ? null : 10,
+            left: desktopMenu ? desktopDx : bandLeft + 10,
+            right: desktopMenu ? null : bandInsetRight + 10,
             child: AnimatedBuilder(
               animation: EmojiStore.shared,
               builder: (context, _) {
@@ -5373,7 +5425,7 @@ class _ChatViewState extends State<ChatView> {
                 // reopen the same set.
                 final capacity = desktopMenu
                     ? MenuReactionBar.maxReactionCount
-                    : QuickReactionBar.fittedCapacity(screenW - 24);
+                    : QuickReactionBar.fittedCapacity(bandWidth - 24);
                 final fitsAll =
                     availability.choices.isNotEmpty &&
                     availability.choices.length <= capacity;
@@ -5406,8 +5458,8 @@ class _ChatViewState extends State<ChatView> {
         if (showActionMenu)
           Positioned(
             top: desktopMenu ? desktopOrigin.dy + desktopStripH : menuTop,
-            left: desktopMenu ? desktopOrigin.dx : 10,
-            right: desktopMenu ? null : 10,
+            left: desktopMenu ? desktopDx : bandLeft + 10,
+            right: desktopMenu ? null : bandInsetRight + 10,
             child: desktopMenu
                 ? boundedActionMenu
                 : Align(alignment: align, child: boundedActionMenu),

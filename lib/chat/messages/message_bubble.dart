@@ -1241,11 +1241,15 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
 
   /// The clock row's width, including the edited pen or the delivery tick.
   double _insideClockWidth(bool outgoing) {
+    // The drawn Text merges the ambient DefaultTextStyle (font family,
+    // fallbacks) under the clock style, so the measured span must merge it too
+    // — a bare TextSpan measures the fallback face and the reservation comes
+    // out a few pixels short, letting the clock slide over the text's end.
+    final style = DefaultTextStyle.of(
+      context,
+    ).style.merge(_insideClockStyle(outgoing));
     final painter = TextPainter(
-      text: TextSpan(
-        text: DateText.clockLabel(message.date),
-        style: _insideClockStyle(outgoing),
-      ),
+      text: TextSpan(text: DateText.clockLabel(message.date), style: style),
       textScaler: TextScaler.noScaling,
       textDirection: Directionality.of(context),
     )..layout();
@@ -1298,6 +1302,23 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     child: SizedBox(
       width: _insideClockWidth(outgoing) + _insideClockGap,
       height: _insideClockHeight,
+    ),
+  );
+
+  /// The clock as a REAL inline run, for text that opens a fixed-width card.
+  ///
+  /// A caption under a picture sits in a card as wide as the media, so a clock
+  /// pinned to the card's corner drifts far away from a short caption and
+  /// leaves a dead strip under it. Flowing the clock after the last caption
+  /// character keeps it beside the words — bottom-left for a short caption —
+  /// and lets it wrap onto the next line's start when that line is full, the
+  /// reference client's inline time.
+  InlineSpan _clockFlowSpan(bool outgoing) => WidgetSpan(
+    alignment: PlaceholderAlignment.baseline,
+    baseline: TextBaseline.alphabetic,
+    child: Padding(
+      padding: const EdgeInsets.only(left: _insideClockGap),
+      child: SelectionContainer.disabled(child: _insideClockRow(outgoing)),
     ),
   );
 
@@ -1641,7 +1662,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     );
     final content = contentWidget;
     final messageRow = Padding(
-      padding: EdgeInsets.fromLTRB(12, 7, 12, _bandChipsShown ? 0 : 7),
+      padding: EdgeInsets.fromLTRB(12, 5, 12, _bandChipsShown ? 0 : 5),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: outgoing
@@ -2374,16 +2395,14 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     );
   }
 
-  /// The delivery tick is ink on the bubble's inside corner — it never
-  /// reserves a strip below the bubble. The edited mark replaces it, as it
-  /// always has. With the always-on clock the corner carries time + tick
-  /// together (see [_insideClockRow]) and this overlay stands down; otherwise
-  /// the time floats outside and the corner holds only the tick.
+  /// The corner ink inside the bubble: the edited pen, or the delivery tick
+  /// of an own message. Neither ever hangs below the bubble as an outside
+  /// chip — the band under the bubble speaks for counters, not for state.
+  /// With the always-on clock the corner carries time + this mark together
+  /// (see [_insideClockRow]) and this overlay stands down.
   Widget _withDeliveryTick(Widget child, bool outgoing, {bool meta = true}) {
-    // The clock inside the bubble already carries the tick.
-    if (!(meta && outgoing && !message.isEdited) || _showsClockInside) {
-      return child;
-    }
+    if (!meta || _showsClockInside) return child;
+    if (!message.isEdited && !outgoing) return child;
     final usesMediaOverlayColor =
         message.animatedSticker != null ||
         message.videoSticker != null ||
@@ -2396,15 +2415,19 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
         : outgoing
         ? _outgoingTextColor.withValues(alpha: 0.72)
         : _colors.textTertiary;
+    final mark = message.isEdited
+        ? AppIcon(
+            HeroAppIcons.penToSquare,
+            key: const ValueKey('messageDeliveryEdited'),
+            size: 11,
+            color: tickColor,
+          )
+        : _deliveryTick(color: tickColor);
     return Stack(
       clipBehavior: Clip.none,
       children: [
         child,
-        Positioned(
-          right: 5,
-          bottom: 3,
-          child: IgnorePointer(child: _deliveryTick(color: tickColor)),
-        ),
+        Positioned(right: 5, bottom: 3, child: IgnorePointer(child: mark)),
       ],
     );
   }
@@ -2439,7 +2462,8 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
             foreground: chipForeground,
             background: chipBackground,
           );
-    final showEditedChip = meta && message.isEdited && !_showsClockInside;
+    // The edited pen lives in the bubble's corner now (see
+    // [_withDeliveryTick]); the band carries counters only.
     // Channel posts carry their views and forwards in this same band; a
     // post that was never read or forwarded reserves nothing.
     final stats =
@@ -2474,7 +2498,6 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     final hasChips =
         showReplies ||
         ghostMarker != null ||
-        showEditedChip ||
         viewsChip != null ||
         forwardsChip != null;
     _bandChipsShown = hasChips;
@@ -2483,24 +2506,6 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     // then the counters. The overlay stands down while it does.
     final bandTimestamp = _pendingBandTimestamp;
     _bandTimestampShown = bandTimestamp != null;
-    // The edited mark rides the band's chip language like its siblings.
-    final editedChip = showEditedChip
-        ? IgnorePointer(
-            child: Container(
-              key: const ValueKey('messageDeliveryEdited'),
-              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-              decoration: BoxDecoration(
-                color: chipBackground,
-                borderRadius: BorderRadius.circular(AppRadius.control),
-              ),
-              child: AppIcon(
-                HeroAppIcons.penToSquare,
-                size: 12,
-                color: chipForeground,
-              ),
-            ),
-          )
-        : null;
     // One 4px gap between neighbours, whichever marks a bubble carries.
     final bandChips = <Widget>[
       ?bandTimestamp,
@@ -2516,7 +2521,6 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
               ? null
               : () => widget.bubble.onOpenComments?.call(message),
         ),
-      ?editedChip,
       ?ghostMarker,
     ];
     return Stack(
@@ -3033,6 +3037,14 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
         !_showsAiSummary &&
         !(message.summaryLanguageCode.isNotEmpty &&
             widget.bubble.onSummarizeMessage != null);
+    // When the clock cannot share the last line it takes a strip of its own.
+    // The bubble then gives up most of its bottom padding: Telegram grows a
+    // text bubble by 14dp for that line, and the old 12dp strip on top of
+    // both paddings read as a hole under the words.
+    final clockStrip = _showsClockInside && !inlineClock;
+    final resolvedBubblePadding = clockStrip
+        ? bubblePadding.copyWith(bottom: 3)
+        : bubblePadding;
     final selectableParts = <Widget>[
       if (replacesOriginal)
         KeyedSubtree(
@@ -3047,6 +3059,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
               outgoing,
               inlineClock,
               displayEntities,
+              false,
               textFontSize,
             ),
           ),
@@ -3065,6 +3078,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
               outgoing,
               inlineClock,
               displayEntities,
+              false,
               textFontSize,
             ),
           ),
@@ -3193,7 +3207,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
       constraints: width == null
           ? BoxConstraints(maxWidth: _bubbleMaxWidth())
           : BoxConstraints.tightFor(width: width),
-      padding: bubblePadding,
+      padding: resolvedBubblePadding,
       borderRadius: _messageBorderRadius(messageTextBubbleRadius),
       clockReserved: inlineClock,
       // A plain text message is one span block; the column around it would
@@ -3492,6 +3506,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
         outgoing,
         false,
         entities,
+        false,
         fontSize,
       ),
     );
@@ -3658,6 +3673,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
               outgoing,
               false,
               block.captionEntities,
+              false,
               13,
             ),
           ],
@@ -4134,6 +4150,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
           outgoing,
           false,
           block.captionEntities,
+          false,
           13,
         ),
       ],
@@ -4245,6 +4262,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                     outgoing,
                     false,
                     block.captionEntities,
+                    false,
                     13.5,
                   ),
                 ),
@@ -4384,6 +4402,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                   false,
                   false,
                   cell?.entities ?? const [],
+                  false,
                   isHeader ? 13.5 : 13,
                 ),
               ),
@@ -4629,6 +4648,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
           outgoing,
           false,
           preview.descriptionEntities,
+          false,
           15,
           true,
           messageLinkPreviewDescriptionMaxLines,
@@ -5439,11 +5459,14 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     unicode: true,
   );
 
-  /// The quoted author's name. A collectible accent with a second colour
-  /// paints the split name like the reference client; a single-colour accent
-  /// stays a plain text run.
+  /// The quoted author's name in ONE solid colour.
+  ///
+  /// exteraless paints the reply author with the single name colour its
+  /// `getColorId` resolved; the split two-colour name only exists on the
+  /// author line of the message itself, never inside a reply marker. The
+  /// gradient here made a quote's name read as a different kind of label.
   Widget _replySenderName(String sender, List<Color> colors, Color line) {
-    final text = Text.rich(
+    return Text.rich(
       TextSpan(
         text: sender,
         style: const TextStyle(fontWeight: FontWeight.w700),
@@ -5452,15 +5475,8 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
       overflow: TextOverflow.ellipsis,
       style: TextStyle(
         fontSize: 14,
-        color: colors.length > 1 ? Colors.white : line,
+        color: colors.isNotEmpty ? colors.first : line,
       ),
-    );
-    if (colors.length < 2) return text;
-    return ShaderMask(
-      blendMode: BlendMode.srcIn,
-      shaderCallback: (bounds) =>
-          LinearGradient(colors: colors).createShader(bounds),
-      child: text,
     );
   }
 
@@ -5503,6 +5519,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     double fontSize = 15,
     bool bodyLeading = true,
     TextOverflow? overflow,
+    bool clockInline = false,
   }) {
     final effectiveFontSize = _chatFontSize(fontSize);
     final children = _entitySpans(
@@ -5515,7 +5532,11 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
       effectiveFontSize,
       outgoing,
     );
-    if (appendMeta) children.add(_metaSpan(outgoing));
+    if (clockInline) {
+      children.add(_clockFlowSpan(outgoing));
+    } else if (appendMeta) {
+      children.add(_metaSpan(outgoing));
+    }
     final hasCustomEmoji = (entities ?? message.textEntities).any(
       (e) =>
           !e.isBlockQuote &&
@@ -5956,9 +5977,11 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     final captionEntities = replacesOriginal
         ? message.translationEntities
         : _activeTextEntities;
-    // The caption is the bubble's last content, so the clock can ride its last
-    // line; a translation block under it (or an RTL caption) gets a strip.
-    final captionInlineClock =
+    // The caption is the bubble's last content, so the clock flows after its
+    // last word: bottom-left beside a short caption instead of pinned to a
+    // corner an entire photo away. A translation block under it (or an RTL
+    // caption) keeps the corner clock on a strip instead.
+    final captionClockFlows =
         _showsClockInside &&
         displayCaption.trim().isNotEmpty &&
         Directionality.of(context) == TextDirection.ltr &&
@@ -6011,6 +6034,9 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
           media,
           Padding(
             padding: const EdgeInsets.fromLTRB(6, 7, 6, 3),
+            // The flowing clock is part of the paragraph; only a caption whose
+            // clock cannot flow (a translation block below, RTL) gets the
+            // corner strip.
             child: _withInsideClock(
               _mobileSelectableText(
                 Column(
@@ -6028,8 +6054,9 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                             baseColor,
                             linkColor,
                             outgoing,
-                            captionInlineClock,
+                            false,
                             captionEntities,
+                            captionClockFlows,
                           ),
                         ),
                       )
@@ -6045,8 +6072,9 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                             baseColor,
                             linkColor,
                             outgoing,
-                            captionInlineClock,
+                            false,
                             captionEntities,
+                            captionClockFlows,
                           ),
                         ),
                         entities: captionEntities,
@@ -6059,7 +6087,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                 ),
               ),
               outgoing,
-              reserved: captionInlineClock,
+              showClock: !captionClockFlows,
             ),
           ),
         ],

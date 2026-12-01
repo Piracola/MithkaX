@@ -180,7 +180,8 @@ void main() {
     expect(find.byType(MessageChannelStatChip), findsNothing);
   });
 
-  testWidgets('the counters join the edited chip in one band', (tester) async {
+  testWidgets('the counters share one band; the edited pen stays in the '
+      'bubble', (tester) async {
     final theme = await _theme();
     await tester.pumpWidget(
       _harness(theme, _post(views: 10, forwards: 2, edited: true), stats: true),
@@ -193,12 +194,17 @@ void main() {
     final edited = tester.getRect(
       find.byKey(const ValueKey('messageDeliveryEdited')),
     );
-    expect(edited.left, greaterThan(forwards.right));
     expect(views.left, lessThan(forwards.left));
     expect(
-      (views.center.dy - edited.center.dy).abs(),
+      (views.center.dy - forwards.center.dy).abs(),
       lessThan(2),
-      reason: 'every mark shares one row',
+      reason: 'the two counters share one row',
+    );
+    // The edited pen is ink inside the bubble, never an outside chip.
+    expect(
+      edited.bottom,
+      lessThanOrEqualTo(views.top),
+      reason: 'the pen sits in the bubble, above the counter band',
     );
   });
 }

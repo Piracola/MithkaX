@@ -289,7 +289,57 @@ void main() {
       find.byKey(const ValueKey('messageTappedTimestamp')),
     );
     final row = rectOf(tester, find.byType(MessageBubble));
+    final card = rectOf(
+      tester,
+      find.byKey(const ValueKey('messageMediaClip-23')),
+    );
+    final caption = rectOf(
+      tester,
+      find
+          .byWidgetPredicate(
+            (widget) =>
+                widget is RichText &&
+                widget.text.toPlainText().contains('a caption'),
+          )
+          .first,
+    );
     expect(clock.bottom, lessThan(row.bottom));
+    // The clock FLOWS after the caption's last word: for a short caption it
+    // sits at the card's bottom-left instead of being pinned to the far right
+    // edge of a full-width photo card.
+    expect(clock.left, greaterThan(card.left));
+    expect(
+      clock.right,
+      lessThan(card.right - 30),
+      reason: 'the clock follows the caption text instead of the card corner',
+    );
+    expect(
+      clock.center.dy,
+      moreOrLessEquals(caption.center.dy, epsilon: 12),
+      reason: 'the clock flows on the caption line, not on a corner strip',
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('an edited pen sits inside the bubble even with the clock off', (
+    tester,
+  ) async {
+    await pumpBubble(tester, textMessage(edited: true), alwaysShowTime: false);
+
+    final bubble = rectOf(
+      tester,
+      find.byKey(const ValueKey('messageTextBubble-9')),
+    );
+    final pen = rectOf(
+      tester,
+      find.byKey(const ValueKey('messageDeliveryEdited')),
+    );
+    expect(
+      bubble.contains(pen.topLeft) && bubble.contains(pen.center),
+      isTrue,
+      reason: 'the edited pen is ink on the bubble, never an outside chip',
+    );
+    expect(pen.left, greaterThan(bubble.center.dx));
     expect(tester.takeException(), isNull);
   });
 }

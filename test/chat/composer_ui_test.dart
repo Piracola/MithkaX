@@ -436,6 +436,8 @@ void main() {
         find.text(AppStrings.t(AppStringKeys.historyDeletedLabel)),
         findsOneWidget,
       );
+      // The edited pen is ink inside the bubble; the band keeps the reply
+      // count and the deleted chip side by side.
       final edited = find.byKey(const ValueKey('messageDeliveryEdited'));
       expect(edited, findsOneWidget);
       final replies = find.byKey(const ValueKey('messageCompactReplies-1'));
@@ -448,7 +450,12 @@ void main() {
       expect(
         badgeLeft,
         greaterThan(rowRight),
-        reason: 'order on the row: replies, edited, deleted (right to left)',
+        reason: 'order on the row: replies then deleted (right to left)',
+      );
+      expect(
+        tester.getRect(edited).bottom,
+        lessThanOrEqualTo(tester.getRect(replies).top),
+        reason: 'the pen sits in the bubble, above the band',
       );
 
       // Same chip geometry: the deleted chip's container and the reply

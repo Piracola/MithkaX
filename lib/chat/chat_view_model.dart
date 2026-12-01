@@ -52,6 +52,7 @@ import 'forward_handoff.dart';
 import 'links_search/link_preview_fixer.dart';
 import 'messages/forward_markdown.dart';
 import 'messages/forward_options.dart';
+import 'messages/message_preview_text.dart';
 import 'messages/message_reaction_availability.dart';
 import 'messages/message_text_quote.dart';
 import 'messages/pangu_spacing.dart';
@@ -4151,38 +4152,7 @@ class ChatViewModel extends ChangeNotifier {
     m.replyToSenderIsPremium = info.isPremium;
   }
 
-  String _replyPreview(ChatMessage q) {
-    if (q.document != null) {
-      return AppStrings.t(AppStringKeys.composerFilePreview, {
-        'value1': q.document!.fileName,
-      });
-    }
-    if (q.voice != null) {
-      return AppStrings.t(AppStringKeys.composerVoicePreview);
-    }
-    if (q.location != null) {
-      return AppStrings.t(AppStringKeys.composerLocationPreview);
-    }
-    if (q.isDice) {
-      return q.diceEmoji ?? q.text;
-    }
-    if (q.isAnimatedEmoji) {
-      return q.text;
-    }
-    if (q.animatedSticker != null) {
-      return AppStrings.t(AppStringKeys.composerAnimatedEmojiPreview);
-    }
-    if (q.image != null) {
-      final placeholder = switch (q.contentType) {
-        'messagePhoto' => AppStrings.t(AppStringKeys.composerImagePreview),
-        'messageVideo' => AppStrings.t(AppStringKeys.chatVideoPlaceholder),
-        'messageAnimation' => AppStrings.t(AppStringKeys.tdMessageGif),
-        _ => null,
-      };
-      return q.text == placeholder ? '' : q.text;
-    }
-    return q.text;
-  }
+  String _replyPreview(ChatMessage q) => messagePreviewText(q);
 
   // MARK: - Merge / mutate
 
