@@ -18,6 +18,7 @@ import '../../media/video_playback_reporting.dart';
 import '../../tdlib/td_client.dart';
 import '../../tdlib/td_image_loader.dart';
 import '../../tdlib/td_models.dart';
+import 'sticker_loop_pacing.dart';
 
 /// FVP's Android MDK decoder can crash while creating a native video surface
 /// on Android 14 and later. Video stickers always include a static thumbnail,
@@ -67,6 +68,12 @@ class _VideoStickerViewState extends State<VideoStickerView>
   VideoPlayerController? _initializingController;
   VideoPlaybackDiagnostics? _playbackDiagnostics;
   Timer? _loopReplayTimer;
+
+  /// One pass of the clip, measured from its own position wraps, and the speed
+  /// correction it earned. See [stickerLoopSpeed].
+  Stopwatch? _loopStopwatch;
+  double? _lastLoopPositionMs;
+  bool _loopPaced = false;
 
   /// Keeps a sticker alive across a short overscroll instead of tearing its
   /// decoder down and rebuilding it on the way back.
@@ -289,6 +296,9 @@ class _VideoStickerViewState extends State<VideoStickerView>
         return;
       }
       await c.play();
+      _loopStopwatch = Stopwatch()..start();
+      _lastLoopPositionMs = c.value.position.inMicroseconds / 1000;
+      _loopPaced = false;
     } catch (error) {
       final ownsCurrentSource = _ownsLoad(generation, ref, slot, lease);
       if (ownsCurrentSource) {
@@ -325,6 +335,7 @@ class _VideoStickerViewState extends State<VideoStickerView>
         diagnostics.reportTerminal();
         return;
       }
+      _paceLoop(c, generation, ref, slot);
       // A backend that ignored setLooping completes the clip once and stops on
       // its last frame; a video sticker must loop forever. Replay it after
       // video_player's own completed handler has parked it, or the wrap flashes
@@ -341,6 +352,48 @@ class _VideoStickerViewState extends State<VideoStickerView>
   }
 
   static const _loopReplayDelay = Duration(milliseconds: 50);
+
+  /// Times one loop of a self-looping backend and, if that loop is shorter than
+  /// the clip's declared duration, slows playback down by exactly that ratio so
+  /// a pass takes as long as the file says. MDK (fvp) ends a pass on the last
+  /// frame's presentation time, losing that frame's hold: six frames at 0.48s
+  /// looped in 0.40s, a fifth fast, on every pass.
+  ///
+  /// The correction runs once — a second measurement through a re-timed clip
+  /// would compound itself.
+  void _paceLoop(
+    VideoPlayerController c,
+    int generation,
+    TdFileRef ref,
+    int slot,
+  ) {
+    final stopwatch = _loopStopwatch;
+    if (stopwatch == null ||
+        _loopPaced ||
+        !_ownsAttempt(generation, ref, slot)) {
+      return;
+    }
+    final positionMs = c.value.position.inMicroseconds / 1000;
+    final previous = _lastLoopPositionMs;
+    _lastLoopPositionMs = positionMs;
+    // A position that jumps backwards is the loop's own wrap.
+    if (previous == null || positionMs + 1 >= previous) return;
+    final pass = stopwatch.elapsed;
+    stopwatch
+      ..reset()
+      ..start();
+    final speed = stickerLoopSpeed(c.value.duration, pass);
+    if (speed == 1.0) {
+      _loopPaced = true;
+      return;
+    }
+    _loopPaced = true;
+    unawaited(
+      c.setPlaybackSpeed(speed).catchError((Object _) {
+        // A backend that cannot re-time keeps its own pace.
+      }),
+    );
+  }
 
   Future<void> _replayCompletedSticker(
     VideoPlayerController controller,
@@ -421,6 +474,10 @@ class _VideoStickerViewState extends State<VideoStickerView>
     _loadPending = false;
     _loopReplayTimer?.cancel();
     _loopReplayTimer = null;
+    _loopStopwatch?.stop();
+    _loopStopwatch = null;
+    _lastLoopPositionMs = null;
+    _loopPaced = false;
     final controller = _controller;
     final initializingController = _initializingController;
     final lease = _lease;
