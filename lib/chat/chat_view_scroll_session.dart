@@ -796,7 +796,7 @@ extension _ChatViewScrollSession on _ChatViewState {
     final target = _loadedBottomOffset;
     final delta = (target - _scroll.position.pixels).abs();
     if (delta <= 0.5) return;
-    if (!animated || delta < 48) {
+    if (!animated || delta < 12) {
       _scroll.jumpTo(target);
       return;
     }
@@ -1609,7 +1609,10 @@ extension _ChatViewScrollSession on _ChatViewState {
           );
       if (shouldAutoScroll) {
         _unreadProgress.clearLiveMessages();
-        _scheduleScrollToBottom(animated: newest.isOutgoing);
+        // Both directions slide the follow in: jumping one whole row height in
+        // a single frame read as the transcript flickering when a message
+        // arrived while the reader was at the bottom.
+        _scheduleScrollToBottom();
       } else if (_didInitialScroll &&
           appendedNewest &&
           appendedIncomingIds.isNotEmpty &&
