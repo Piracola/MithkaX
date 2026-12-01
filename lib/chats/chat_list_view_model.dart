@@ -739,7 +739,14 @@ class ChatListViewModel extends ChangeNotifier {
   Future<void> restoreRememberedFolderForTesting() => _loadRememberedFolder();
 
   Future<void> _loadRememberedFolder() async {
-    final prefs = await SharedPreferences.getInstance();
+    final SharedPreferences prefs;
+    try {
+      prefs = await SharedPreferences.getInstance();
+    } catch (_) {
+      // No preference store on this platform (or none registered in a test):
+      // the list simply keeps its default folder.
+      return;
+    }
     if (_disposed) return;
     _rememberedFolderLoaded = true;
     _rememberedFolderId = prefs.getInt(_folderPrefsKey);
@@ -762,11 +769,15 @@ class ChatListViewModel extends ChangeNotifier {
   Future<void> _rememberFolder(int? folderId) async {
     _rememberedFolderId = folderId;
     _rememberedFolderLoaded = true;
-    final prefs = await SharedPreferences.getInstance();
-    if (folderId == null) {
-      await prefs.remove(_folderPrefsKey);
-    } else {
-      await prefs.setInt(_folderPrefsKey, folderId);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (folderId == null) {
+        await prefs.remove(_folderPrefsKey);
+      } else {
+        await prefs.setInt(_folderPrefsKey, folderId);
+      }
+    } catch (_) {
+      // Without a store the choice still lives for this session only.
     }
   }
 
