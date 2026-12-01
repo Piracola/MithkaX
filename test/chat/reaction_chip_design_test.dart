@@ -130,7 +130,14 @@ void main() {
       closeTo(chipRect.center.dy, 1),
       reason: 'the emoji sits in the middle of the pill',
     );
-    // And the pill closes tight around it: 8dp lead, a 20dp glyph, 3dp tail.
+    // Horizontally centred too: the reference's 8/3 split left the glyph
+    // off-centre in a pill that has nothing else in it.
+    expect(
+      glyphRect.center.dx,
+      closeTo(chipRect.center.dx, 1),
+      reason: 'the emoji is centred across the pill, not just down it',
+    );
+    // And the pill closes tight around it: 5.5 + 20 + 5.5.
     expect(chipRect.width, closeTo(31, 1.5));
   });
 

@@ -172,12 +172,14 @@ class _MessageReactionChipsState extends State<MessageReactionChips> {
           : null,
       child: Container(
         height: 26,
+        // A lone emoji closes at the reference's 31pt, but with equal sides:
+        // the 8/3 split left the glyph visibly off-centre in the pill, which is
+        // exactly the case a channel's first reaction shows. 8 + emoji 20 + 4 +
+        // count + 8 stays the box once there is a count, and an avatar stack
+        // keeps the reference's short 4pt tail.
         padding: EdgeInsets.only(
-          left: 8,
-          // 8 + emoji 20 + 4 + count + 8 is the reference chip's box; a lone
-          // emoji closes at 31pt (8 + 20 + 3), and an avatar stack keeps the
-          // reference's short 4pt tail.
-          right: avatars == null ? (r.count <= 1 ? 3 : 8) : 4,
+          left: avatars == null && r.count <= 1 ? 5.5 : 8,
+          right: avatars == null ? (r.count <= 1 ? 5.5 : 8) : 4,
         ),
         decoration: BoxDecoration(
           color: fill,
