@@ -83,6 +83,7 @@ import 'message_swipe_reply.dart';
 import 'message_text_entity_runs.dart';
 import 'mobile_message_text_selection.dart';
 import 'pangu_spacing.dart';
+import 'reply_quote_rule.dart';
 import 'sensitive_content_reveal_prompt.dart';
 import 'stretchable_message_bubble_background.dart';
 
@@ -5438,10 +5439,25 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
             alpha: _brightness == Brightness.dark ? 0.12 : 0.10,
           ),
           borderRadius: BorderRadius.circular(4),
-          border: Border(left: BorderSide(color: line, width: 3)),
+          // A collectible accent's second colour belongs in the rule, not in
+          // the name or a gradient wash: one colour keeps the plain border,
+          // two or more swap it for the striped, drifting rule the reference
+          // client draws (see ReplyQuoteRule).
+          border: accentColors.length > 1
+              ? null
+              : Border(left: BorderSide(color: line, width: 3)),
         ),
         child: Stack(
           children: [
+            if (accentColors.length > 1)
+              Positioned(
+                key: const ValueKey('messageReplyRule'),
+                left: 0,
+                top: 0,
+                bottom: 0,
+                width: 3,
+                child: ReplyQuoteRule(colors: accentColors),
+              ),
             if (emojiId != 0)
               Positioned.fill(
                 child: IgnorePointer(
@@ -5457,7 +5473,14 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
               // The thumbnail sits at 8/5 in the reference panel and the
               // text starts 3pt after it; without a thumbnail the text
               // takes the panel's own 10pt inset.
-              padding: EdgeInsets.fromLTRB(hasThumb ? 8 : 10, 5, 10, 5),
+              padding: EdgeInsets.fromLTRB(
+                // The stripe rule is a positioned layer, not a border: the
+                // content keeps the border's 3dp inset by hand.
+                (hasThumb ? 8 : 10) + (accentColors.length > 1 ? 3 : 0),
+                5,
+                10,
+                5,
+              ),
               child: IgnorePointer(
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
