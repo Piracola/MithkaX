@@ -2437,38 +2437,14 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
               _buttonRows(outgoing),
             ],
           );
-    final withReactions = message.reactions.isEmpty
-        ? withButtons
-        : _withReactionRow(withButtons, outgoing);
+    // Reactions ride the outside band now, with the counters and the edited
+    // pen: the bubble carries content, the band carries state.
     return _withFloatingBand(
-      _withCommentsOnly(withReactions, outgoing),
+      _withCommentsOnly(withButtons, outgoing),
       outgoing,
       meta: meta,
     );
   }
-
-  Widget _withReactionRow(Widget child, bool outgoing) => Column(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: outgoing
-        ? CrossAxisAlignment.end
-        : CrossAxisAlignment.start,
-    children: [
-      child,
-      const SizedBox(height: 4),
-      MessageReactionChips(
-        message: message,
-        outgoing: outgoing,
-        onToggle: widget.bubble.onToggleReaction,
-        onShowUsers: widget.bubble.onShowReactionUsers,
-        canSeeReactorList: message.reactionsCanSeeList,
-        meId: widget.bubble.meId,
-        meName: widget.bubble.meName.l10n(context),
-        mePhoto: widget.bubble.mePhoto,
-        peerTitle: widget.bubble.peerTitle,
-        peerPhoto: widget.bubble.peerPhoto,
-      ),
-    ],
-  );
 
   /// The delivery tick of an own message, in the bubble's corner. The edited
   /// pen is NOT part of this ink: it hangs below the bubble as an outside
@@ -2520,6 +2496,10 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
   // outside clock starts inside that strip, so its gap to the sticker is the
   // 4dp asked for and nothing more. The gap below the label is the message
   // spacing's business, not a second reserved hole.
+  /// A reaction chip is 26dp tall, with 4dp of air before the counter row.
+  static const double _reactionBandGap = 4;
+  static const double _reactionBandExtent = 26 + _reactionBandGap;
+
   static const double _bareArtworkTimeTickSlack = 5;
   static const double _bareArtworkTimeAir = 4;
   static const double _bareArtworkTimeExtent = _bareArtworkTimeAir + 12;
@@ -2594,7 +2574,22 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
             ),
           )
         : null;
+    final reactions = message.reactions.isEmpty
+        ? null
+        : MessageReactionChips(
+            message: message,
+            outgoing: outgoing,
+            onToggle: widget.bubble.onToggleReaction,
+            onShowUsers: widget.bubble.onShowReactionUsers,
+            canSeeReactorList: message.reactionsCanSeeList,
+            meId: widget.bubble.meId,
+            meName: widget.bubble.meName.l10n(context),
+            mePhoto: widget.bubble.mePhoto,
+            peerTitle: widget.bubble.peerTitle,
+            peerPhoto: widget.bubble.peerPhoto,
+          );
     final hasChips =
+        reactions != null ||
         showReplies ||
         ghostMarker != null ||
         editedChip != null ||
@@ -2648,7 +2643,13 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        Padding(padding: const EdgeInsets.only(bottom: 18), child: child),
+        Padding(
+          // 18dp for the counter row, plus the reaction row it sits under.
+          padding: EdgeInsets.only(
+            bottom: 18 + (reactions == null ? 0 : _reactionBandExtent),
+          ),
+          child: child,
+        ),
         // The band, when any outside mark shows: its right edge is the
         // bubble's own right edge. The tight left+right constraints keep
         // the cluster inside the bubble's width — the FittedBox shrinks it
@@ -2659,20 +2660,38 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
           left: 0,
           right: 0,
           bottom: 0,
-          child: Align(
-            alignment: Alignment.centerRight,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (var i = 0; i < bandChips.length; i++) ...[
-                    if (i > 0) const SizedBox(width: 4),
-                    bandChips[i],
-                  ],
-                ],
-              ),
-            ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: outgoing
+                ? CrossAxisAlignment.end
+                : CrossAxisAlignment.start,
+            children: [
+              // Reactions lead the band, above the counters, on the side the
+              // message is read from.
+              if (reactions != null)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: _reactionBandGap),
+                  child: reactions,
+                ),
+              if (bandChips.isNotEmpty)
+                Align(
+                  alignment: outgoing
+                      ? Alignment.centerRight
+                      : Alignment.centerLeft,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (var i = 0; i < bandChips.length; i++) ...[
+                          if (i > 0) const SizedBox(width: 4),
+                          bandChips[i],
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+            ],
           ),
         ),
       ],

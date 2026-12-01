@@ -431,7 +431,9 @@ void main() {
       final button = tester.getRect(
         find.byKey(const ValueKey('message-button-Open')),
       );
-      final reactions = tester.getRect(find.byType(MessageReactionChips));
+      final reactions = tester.getRect(
+        find.byKey(const ValueKey('reactionChip-9-emoji:👍')),
+      );
       expect(button.top, greaterThanOrEqualTo(bubble.bottom - 1));
       expect(
         button.bottom,
@@ -450,6 +452,32 @@ void main() {
       );
     },
   );
+
+  testWidgets('an incoming post keeps its reactions in the outside band', (
+    tester,
+  ) async {
+    final post = message(outgoing: false, viewCount: 1200)
+      ..isEdited = true
+      ..reactions = const [
+        MessageReaction(emoji: '👍', count: 1, chosen: false),
+      ];
+    await pumpBubble(tester, post, outgoing: false);
+
+    final bubble = tester.getRect(
+      find.byKey(const ValueKey('messageTextBubble-9')),
+    );
+    final reactions = tester.getRect(find.byType(MessageReactionChips));
+    final pen = tester.getRect(
+      find.byKey(const ValueKey('messageDeliveryEdited')),
+    );
+
+    // The band sits outside the surface, never inside it.
+    expect(reactions.top, greaterThanOrEqualTo(bubble.bottom - 1));
+    // An incoming post opens its band at the left edge, reactions first and
+    // the counters under them.
+    expect((reactions.left - bubble.left).abs(), lessThan(1.5));
+    expect(pen.top, greaterThanOrEqualTo(reactions.bottom - 1));
+  });
 
   testWidgets('an incoming group name line never carries the clock', (
     tester,
