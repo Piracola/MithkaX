@@ -15,6 +15,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mithka/chat/messages/message_bubble.dart';
+import 'package:mithka/chat/stickers/animated_sticker_view.dart';
 import 'package:mithka/tdlib/td_client.dart';
 import 'package:mithka/tdlib/td_models.dart';
 import 'package:mithka/theme/theme_controller.dart';
@@ -207,20 +208,30 @@ void main() {
     },
   );
 
-  testWidgets('an edited bubble moves the pen into the corner clock', (
+  testWidgets('an edited bubble keeps the pen OUTSIDE, not in the clock', (
     tester,
   ) async {
     await pumpBubble(tester, textMessage(outgoing: true, edited: true));
 
+    // The corner clock carries the time only: an edited own message shows no
+    // delivery tick, and the pen is not squeezed in beside it.
     expect(
       find.descendant(
         of: find.byKey(const ValueKey('messageTextBubble-9')),
         matching: find.byKey(const ValueKey('messageDeliveryEdited')),
       ),
-      findsOneWidget,
+      findsNothing,
     );
-    // The band chip is gone — it lives in the corner now.
-    expect(find.byKey(const ValueKey('messageDeliveryEdited')), findsOneWidget);
+    final bubble = rectOf(
+      tester,
+      find.byKey(const ValueKey('messageTextBubble-9')),
+    );
+    final pen = rectOf(
+      tester,
+      find.byKey(const ValueKey('messageDeliveryEdited')),
+    );
+    // The pen is the band's chip, below the bubble's own edge.
+    expect(pen.top, greaterThanOrEqualTo(bubble.bottom - 1));
     expect(tester.takeException(), isNull);
   });
 
@@ -247,6 +258,40 @@ void main() {
       clock.top,
       greaterThanOrEqualTo(bubbleRow.bottom - 8),
       reason: 'the clock hangs under the row, not on the sticker',
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the sticker clock leaves a hair of air above it', (
+    tester,
+  ) async {
+    final sticker = ChatMessage(
+      id: 22,
+      isOutgoing: false,
+      text: '[Sticker (animated)]',
+      date: 1700000000,
+      contentType: 'messageSticker',
+      stickerFileId: 501,
+      animatedSticker: TdFileRef(id: 501, localPath: '/nonexistent/tgs'),
+      image: TdFileRef(id: 501, localPath: photoPath),
+    );
+    await pumpBubble(tester, sticker);
+
+    final art = rectOf(tester, find.byType(AnimatedStickerView));
+    final clock = rectOf(
+      tester,
+      find.byKey(const ValueKey('messageTappedTimestamp')),
+    );
+    // Not touching the artwork, and not floating a row away either.
+    expect(
+      clock.top,
+      greaterThan(art.bottom),
+      reason: 'the clock must clear the sticker',
+    );
+    expect(
+      clock.top - art.bottom,
+      lessThan(8),
+      reason: 'the reference leaves a hair of air, not a gap',
     );
     expect(tester.takeException(), isNull);
   });
@@ -324,7 +369,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('an edited pen sits inside the bubble even with the clock off', (
+  testWidgets('the edited pen hangs outside the bubble with the clock off', (
     tester,
   ) async {
     await pumpBubble(tester, textMessage(edited: true), alwaysShowTime: false);
@@ -338,11 +383,11 @@ void main() {
       find.byKey(const ValueKey('messageDeliveryEdited')),
     );
     expect(
-      bubble.contains(pen.topLeft) && bubble.contains(pen.center),
-      isTrue,
-      reason: 'the edited pen is ink on the bubble, never an outside chip',
+      bubble.contains(pen.center),
+      isFalse,
+      reason: 'the edited pen is an outside chip, never ink on the bubble',
     );
-    expect(pen.left, greaterThan(bubble.center.dx));
+    expect(pen.top, greaterThanOrEqualTo(bubble.bottom - 1));
     expect(tester.takeException(), isNull);
   });
 }

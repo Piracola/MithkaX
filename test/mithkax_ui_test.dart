@@ -452,10 +452,12 @@ void main() {
         greaterThan(rowRight),
         reason: 'order on the row: replies then deleted (right to left)',
       );
+      // The pen is a chip of the same band, not ink inside the bubble.
       expect(
-        tester.getRect(edited).bottom,
-        lessThanOrEqualTo(tester.getRect(replies).top),
-        reason: 'the pen sits in the bubble, above the band',
+        (tester.getRect(edited).center.dy - tester.getRect(replies).center.dy)
+            .abs(),
+        lessThan(2),
+        reason: 'the pen and the reply badge share one chip row',
       );
 
       // Same chip geometry: the deleted chip's container and the reply

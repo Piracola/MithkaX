@@ -1289,15 +1289,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
           textScaler: TextScaler.noScaling,
           style: _insideClockStyle(outgoing),
         ),
-        if (message.isEdited) ...[
-          const SizedBox(width: 3),
-          AppIcon(
-            HeroAppIcons.penToSquare,
-            key: const ValueKey('messageDeliveryEdited'),
-            size: 10,
-            color: color,
-          ),
-        ] else if (outgoing) ...[
+        if (outgoing) ...[
           const SizedBox(width: 3),
           _deliveryTick(color: color),
         ],
@@ -2417,14 +2409,14 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     );
   }
 
-  /// The corner ink inside the bubble: the edited pen, or the delivery tick
-  /// of an own message. Neither ever hangs below the bubble as an outside
-  /// chip — the band under the bubble speaks for counters, not for state.
-  /// With the always-on clock the corner carries time + this mark together
-  /// (see [_insideClockRow]) and this overlay stands down.
+  /// The delivery tick of an own message, in the bubble's corner. The edited
+  /// pen is NOT part of this ink: it hangs below the bubble as an outside
+  /// chip with the counters (see [_withFloatingBand]), the pre-1.14 look.
+  /// With the always-on clock the corner carries time + tick together (see
+  /// [_insideClockRow]) and this overlay stands down.
   Widget _withDeliveryTick(Widget child, bool outgoing, {bool meta = true}) {
     if (!meta || _showsClockInside) return child;
-    if (!message.isEdited && !outgoing) return child;
+    if (!outgoing || message.isEdited) return child;
     final usesMediaOverlayColor =
         message.animatedSticker != null ||
         message.videoSticker != null ||
@@ -2437,19 +2429,15 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
         : outgoing
         ? _outgoingTextColor.withValues(alpha: 0.72)
         : _colors.textTertiary;
-    final mark = message.isEdited
-        ? AppIcon(
-            HeroAppIcons.penToSquare,
-            key: const ValueKey('messageDeliveryEdited'),
-            size: 11,
-            color: tickColor,
-          )
-        : _deliveryTick(color: tickColor);
     return Stack(
       clipBehavior: Clip.none,
       children: [
         child,
-        Positioned(right: 5, bottom: 3, child: IgnorePointer(child: mark)),
+        Positioned(
+          right: 5,
+          bottom: 3,
+          child: IgnorePointer(child: _deliveryTick(color: tickColor)),
+        ),
       ],
     );
   }
@@ -2484,8 +2472,9 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
             foreground: chipForeground,
             background: chipBackground,
           );
-    // The edited pen lives in the bubble's corner now (see
-    // [_withDeliveryTick]); the band carries counters only.
+    // The edited pen rides this band as a chip of its own, never inside the
+    // bubble: state marks live outside, the bubble carries content.
+    final showEditedChip = meta && message.isEdited;
     // Channel posts carry their views and forwards in this same band; a
     // post that was never read or forwarded reserves nothing.
     final stats =
@@ -2517,13 +2506,43 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
             }),
           )
         : null;
+    final editedChip = showEditedChip
+        ? IgnorePointer(
+            child: Container(
+              key: const ValueKey('messageDeliveryEdited'),
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+              decoration: BoxDecoration(
+                color: chipBackground,
+                borderRadius: BorderRadius.circular(AppRadius.control),
+              ),
+              child: AppIcon(
+                HeroAppIcons.penToSquare,
+                size: 12,
+                color: chipForeground,
+              ),
+            ),
+          )
+        : null;
     final hasChips =
         showReplies ||
         ghostMarker != null ||
+        editedChip != null ||
         viewsChip != null ||
         forwardsChip != null;
     _bandChipsShown = hasChips;
-    if (!hasChips) return child;
+    if (!hasChips) {
+      // A bare sticker has no surface to hold the clock and no chip band to
+      // make room for it: without a sliver of padding the outside clock's top
+      // cut into the artwork. Reserve just its own height minus the overhang,
+      // so the label clears the sticker by a hair.
+      final bareArtwork =
+          message.animatedSticker != null ||
+          message.videoSticker != null ||
+          message.isDice ||
+          (message.stickerFileId != null && message.image != null);
+      if (!bareArtwork || _showsClockInside) return child;
+      return Padding(padding: const EdgeInsets.only(bottom: 6), child: child);
+    }
     // The armed timestamp leads the band, the pre-1.14 order: `09:59:00` and
     // then the counters. The overlay stands down while it does.
     final bandTimestamp = _pendingBandTimestamp;
@@ -2543,6 +2562,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
               ? null
               : () => widget.bubble.onOpenComments?.call(message),
         ),
+      ?editedChip,
       ?ghostMarker,
     ];
     return Stack(
