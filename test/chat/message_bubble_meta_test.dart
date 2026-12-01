@@ -473,10 +473,11 @@ void main() {
 
     // The band sits outside the surface, never inside it.
     expect(reactions.top, greaterThanOrEqualTo(bubble.bottom - 1));
-    // An incoming post opens its band at the left edge, reactions first and
-    // the counters under them.
+    // The reactions open the band on the message's own side, and the counter
+    // row stays flush right under them, as the reference draws a post.
     expect((reactions.left - bubble.left).abs(), lessThan(1.5));
     expect(pen.top, greaterThanOrEqualTo(reactions.bottom - 1));
+    expect((pen.right - bubble.right).abs(), lessThan(1.5));
   });
 
   testWidgets('an incoming group name line never carries the clock', (

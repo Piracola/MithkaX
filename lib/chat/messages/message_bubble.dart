@@ -2662,22 +2662,25 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
           bottom: 0,
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: outgoing
-                ? CrossAxisAlignment.end
-                : CrossAxisAlignment.start,
+            // The counter row keeps the reference's flush-right band; the
+            // reactions above it follow the message's own side.
+            crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               // Reactions lead the band, above the counters, on the side the
               // message is read from.
               if (reactions != null)
                 Padding(
                   padding: const EdgeInsets.only(bottom: _reactionBandGap),
-                  child: reactions,
+                  child: Align(
+                    alignment: outgoing
+                        ? Alignment.centerRight
+                        : Alignment.centerLeft,
+                    child: reactions,
+                  ),
                 ),
               if (bandChips.isNotEmpty)
                 Align(
-                  alignment: outgoing
-                      ? Alignment.centerRight
-                      : Alignment.centerLeft,
+                  alignment: Alignment.centerRight,
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Row(
