@@ -180,8 +180,7 @@ void main() {
     expect(find.byType(MessageChannelStatChip), findsNothing);
   });
 
-  testWidgets('the counters share one band; the edited pen stays in the '
-      'bubble', (tester) async {
+  testWidgets('the counters and the edited pen share one band', (tester) async {
     final theme = await _theme();
     await tester.pumpWidget(
       _harness(theme, _post(views: 10, forwards: 2, edited: true), stats: true),
@@ -200,11 +199,16 @@ void main() {
       lessThan(2),
       reason: 'the two counters share one row',
     );
-    // The edited pen is ink inside the bubble, never an outside chip.
+    // The edited pen is a chip of the same band, outside the bubble.
     expect(
-      edited.bottom,
-      lessThanOrEqualTo(views.top),
-      reason: 'the pen sits in the bubble, above the counter band',
+      (edited.center.dy - views.center.dy).abs(),
+      lessThan(2),
+      reason: 'the pen and the counters share one row',
+    );
+    expect(
+      edited.left,
+      greaterThan(forwards.right),
+      reason: 'the pen trails the counters in the same cluster',
     );
   });
 }
