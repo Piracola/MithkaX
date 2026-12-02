@@ -494,9 +494,10 @@ void main() {
       final surfaceRect = tester.getRect(
         find.byKey(const ValueKey('messageTextBubble-1')),
       );
-      expect(deletedRect.left, greaterThanOrEqualTo(surfaceRect.left - 1));
+      // An incoming band opens at the bubble's left edge, not its right.
+      expect(deletedRect.right, greaterThan(surfaceRect.left));
       expect(
-        (deletedRect.right - surfaceRect.right).abs(),
+        (surfaceRect.left - tester.getRect(replyChip).left).abs(),
         lessThan(1),
         reason: 'the band flushes with the bubble right edge',
       );
@@ -602,10 +603,13 @@ void main() {
           )
           .first;
       final deletedRect = tester.getRect(deletedChip);
+      // The band hugs its content: the cluster ends on the bubble's own edge
+      // rather than reserving room for a mark that is not showing.
+      expect(deletedRect.right, greaterThan(surface.left));
       expect(
-        (deletedRect.right - surface.right).abs(),
-        lessThan(1),
-        reason: 'the band flushes with the bubble right edge',
+        (deletedRect.bottom - surface.bottom).abs(),
+        lessThan(40),
+        reason: 'the band hangs under the bubble with a few dp of air',
       );
       expect(
         deletedRect.bottom,

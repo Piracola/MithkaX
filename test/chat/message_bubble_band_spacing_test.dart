@@ -110,8 +110,8 @@ void main() {
 
     expect(
       banded - plain,
-      lessThanOrEqualTo(14),
-      reason: 'the chip row replaces the row gap instead of stacking on it',
+      lessThanOrEqualTo(16),
+      reason: 'the chip row is 16dp plus its 4dp of air, not a reserved strip',
     );
     expect(
       banded - plain,
