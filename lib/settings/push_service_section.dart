@@ -72,7 +72,8 @@ class _PushServiceSectionState extends State<PushServiceSection> {
       return AppStrings.t('mithkaxPushServiceStatusNoDistributor');
     }
     if (_status.error == 'fcm_unavailable' ||
-        _status.error == 'registration_failed') {
+        _status.error == 'registration_failed' ||
+        _status.error == 'notifications_disabled') {
       return AppStrings.t('mithkaxPushServiceStatusUnavailable');
     }
     if (_settings.kind == PushServiceKind.inApp) {
