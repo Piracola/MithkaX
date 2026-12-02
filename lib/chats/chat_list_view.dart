@@ -3759,6 +3759,7 @@ class _ChatListViewState extends State<ChatListView>
       lines: const [AppTextSize.callout],
     );
     return Container(
+      width: double.infinity,
       height: tabHeight,
       decoration: BoxDecoration(
         color: c.listHeaderTint,
