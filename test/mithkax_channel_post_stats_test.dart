@@ -117,9 +117,9 @@ void main() {
       reason: 'the counters hang below the bubble, not inside it',
     );
     expect(
-      (tester.getRect(forwards).right - surface.right).abs(),
+      (viewsRect.left - surface.left).abs(),
       lessThanOrEqualTo(1),
-      reason: 'the band is flush with the bubble right edge',
+      reason: 'an incoming band opens at the bubble left edge',
     );
     expect(
       tester.getRect(forwards).left,
@@ -156,9 +156,9 @@ void main() {
           'the band hangs below the comment row, not between it and the post',
     );
     expect(
-      (tester.getRect(forwards).right - comments.right).abs(),
+      (viewsRect.left - comments.left).abs(),
       lessThanOrEqualTo(1),
-      reason: 'the band stays flush with the bubble right edge',
+      reason: 'the band opens at the edge the message is read from',
     );
   });
 

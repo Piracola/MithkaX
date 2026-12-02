@@ -760,28 +760,27 @@ class ImageMediaAlbumBubble extends StatelessWidget {
         ),
     ];
     if (bandChips.isEmpty) return card;
-    return Stack(
-      clipBehavior: Clip.none,
+    // The band flows under the card with the same 4dp of air a sticker's
+    // outside clock gets — no reserved strip, the message spacing owns the rest
+    // of the gap — and starts at the edge the message is read from.
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: outgoing
+          ? CrossAxisAlignment.end
+          : CrossAxisAlignment.start,
       children: [
-        Padding(padding: const EdgeInsets.only(bottom: 19), child: card),
-        Positioned(
-          // The band starts at the edge the message is read from: an incoming
-          // album keeps its clock in the bottom-left corner, an outgoing one
-          // under its own right edge.
-          left: outgoing ? null : 0,
-          right: outgoing ? 0 : null,
-          bottom: 0,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (var i = 0; i < bandChips.length; i++) ...[
-                  if (i > 0) const SizedBox(width: 4),
-                  bandChips[i],
-                ],
+        card,
+        const SizedBox(height: 4),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var i = 0; i < bandChips.length; i++) ...[
+                if (i > 0) const SizedBox(width: 4),
+                bandChips[i],
               ],
-            ),
+            ],
           ),
         ),
       ],

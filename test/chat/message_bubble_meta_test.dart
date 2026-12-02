@@ -440,15 +440,21 @@ void main() {
         lessThanOrEqualTo(reactions.top + 1),
         reason: 'the keyboard hugs the bubble, reactions move underneath it',
       );
-      // And the counter band (the edited pen here, views in a channel) is the
-      // last thing under the post — never wedged between bubble and keyboard.
+      // And the counter band (the edited pen here, views in a channel) closes
+      // the post, below the keyboard — sharing its line with the reactions,
+      // which sit to its right while they fit.
       final pen = tester.getRect(
         find.byKey(const ValueKey('messageDeliveryEdited')),
       );
       expect(
         pen.top,
-        greaterThanOrEqualTo(reactions.bottom - 1),
+        greaterThanOrEqualTo(button.bottom - 1),
         reason: 'the band closes the post, below the buttons',
+      );
+      expect(
+        pen.right,
+        lessThan(reactions.left + 1),
+        reason: 'the marks lead the line, the reaction follows',
       );
     },
   );
@@ -473,11 +479,23 @@ void main() {
 
     // The band sits outside the surface, never inside it.
     expect(reactions.top, greaterThanOrEqualTo(bubble.bottom - 1));
-    // The reactions open the band on the message's own side, and the counter
-    // row stays flush right under them, as the reference draws a post.
-    expect((reactions.left - bubble.left).abs(), lessThan(1.5));
-    expect(pen.top, greaterThanOrEqualTo(reactions.bottom - 1));
-    expect((pen.right - bubble.right).abs(), lessThan(1.5));
+    // An incoming post opens its band at the left edge, the reaction rides the
+    // same line right after the marks.
+    // The armed clock leads the band at the bubble's left edge, the counters
+    // follow it and the reaction closes the line.
+    final clock = tester.getRect(
+      find.byKey(const ValueKey('messageTappedTimestamp')),
+    );
+    final views = tester.getRect(find.byKey(const ValueKey('messageViews-9')));
+    expect((clock.left - bubble.left).abs(), lessThan(1.5));
+    expect(clock.right, lessThan(views.left + 1));
+    expect(views.right, lessThan(pen.left + 1));
+    expect(pen.right, lessThan(reactions.left + 1));
+    expect(
+      (views.center.dy - reactions.center.dy).abs(),
+      lessThan(1.5),
+      reason: 'the reaction shares the line with the counters',
+    );
   });
 
   testWidgets('an incoming group name line never carries the clock', (

@@ -2496,9 +2496,9 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
   // outside clock starts inside that strip, so its gap to the sticker is the
   // 4dp asked for and nothing more. The gap below the label is the message
   // spacing's business, not a second reserved hole.
-  /// A reaction chip is 26dp tall, with 4dp of air before the counter row.
-  static const double _reactionBandGap = 4;
-  static const double _reactionBandExtent = 26 + _reactionBandGap;
+  /// The air between a bubble and its outside band, and between band chips.
+  static const double _bandAir = 4;
+  static const double _bandChipGap = 4;
 
   static const double _bareArtworkTimeTickSlack = 5;
   static const double _bareArtworkTimeAir = 4;
@@ -2640,60 +2640,56 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
       ?editedChip,
       ?ghostMarker,
     ];
-    return Stack(
-      clipBehavior: Clip.none,
+    // The band flows under the bubble with 4dp of air — the gap a sticker's
+    // outside clock and an album's band already get. It used to sit in a
+    // reserved strip 18dp deep, which on a short message read as a hollow hole
+    // between the bubble and its own marks.
+    //
+    // The clock and the counters take the line first; a reaction rides it while
+    // it fits and drops to a second line when it does not, so the marks never
+    // move sideways to make room.
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: outgoing
+          ? CrossAxisAlignment.end
+          : CrossAxisAlignment.start,
       children: [
-        Padding(
-          // 18dp for the counter row, plus the reaction row it sits under.
-          padding: EdgeInsets.only(
-            bottom: 18 + (reactions == null ? 0 : _reactionBandExtent),
-          ),
-          child: child,
-        ),
-        // The band, when any outside mark shows: its right edge is the
-        // bubble's own right edge. The tight left+right constraints keep
-        // the cluster inside the bubble's width — the FittedBox shrinks it
-        // only when the bubble is genuinely too narrow — and the alignment
-        // flushes it with the border, never reserving space for a mark
-        // that is not showing.
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: 0,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            // The counter row keeps the reference's flush-right band; the
-            // reactions above it follow the message's own side.
-            crossAxisAlignment: CrossAxisAlignment.end,
+        child,
+        const SizedBox(height: _bandAir),
+        // The band hugs its own content and is then placed on the side the
+        // message is read from; letting it fill the slot let the marks drift to
+        // the far edge of a wide row instead of staying under the bubble.
+        Align(
+          alignment: outgoing ? Alignment.centerRight : Alignment.centerLeft,
+          child: OverflowBar(
+            // OverflowBar is the rule itself: the marks and the reaction share
+            // a row while they fit, and the reaction is the one that moves to a
+            // second row when they do not.
+            alignment: outgoing
+                ? MainAxisAlignment.end
+                : MainAxisAlignment.start,
+            overflowAlignment: outgoing
+                ? OverflowBarAlignment.end
+                : OverflowBarAlignment.start,
+            spacing: _bandChipGap,
+            overflowSpacing: _bandChipGap,
             children: [
-              // Reactions lead the band, above the counters, on the side the
-              // message is read from.
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < bandChips.length; i++) ...[
+                      if (i > 0) const SizedBox(width: 4),
+                      bandChips[i],
+                    ],
+                  ],
+                ),
+              ),
+              // Shrink-wrapping the reactions keeps their chips together when
+              // the row has slack, instead of letting them drift apart.
               if (reactions != null)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: _reactionBandGap),
-                  child: Align(
-                    alignment: outgoing
-                        ? Alignment.centerRight
-                        : Alignment.centerLeft,
-                    child: reactions,
-                  ),
-                ),
-              if (bandChips.isNotEmpty)
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        for (var i = 0; i < bandChips.length; i++) ...[
-                          if (i > 0) const SizedBox(width: 4),
-                          bandChips[i],
-                        ],
-                      ],
-                    ),
-                  ),
-                ),
+                FittedBox(fit: BoxFit.scaleDown, child: reactions),
             ],
           ),
         ),
