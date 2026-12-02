@@ -4242,4 +4242,7 @@
     <string name="autoDownloadChatChannels">頻道</string>
     <string name="settingsResetDatabaseDone">資料庫已重設</string>
     <string name="settingsResetDatabaseFailed">部分帳號未能重設，其本機資料庫維持原樣。</string>
+    <string name="mithkaxPushServiceBattery">電池優化</string>
+    <string name="mithkaxPushServiceBatteryExempt">不受限制</string>
+    <string name="mithkaxPushServiceBatteryRestricted">受限制</string>
 </resources>

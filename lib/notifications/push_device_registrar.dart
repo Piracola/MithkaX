@@ -666,7 +666,9 @@ class PushDeviceRegistrar {
         // (transient, the mapping is still right) or the accounts may really
         // be gone. Drop only the entries whose client no longer exists.
         final live = _client.registeredClientIds.toSet();
-        _knownUserIdsByClient.removeWhere((clientId, _) => !live.contains(clientId));
+        _knownUserIdsByClient.removeWhere(
+          (clientId, _) => !live.contains(clientId),
+        );
         return;
       }
       final userIds = usersByClient.values.toSet().toList()..sort();

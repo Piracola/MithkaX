@@ -7,6 +7,9 @@
     <uses-permission android:name="android.permission.CREDENTIAL_MANAGER_SET_ORIGIN" />
     <!-- Local message notifications on Android 13+. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- The keep-alive only survives Doze and the OEM battery savers when the
+         user exempts the app; the settings row asks for it explicitly. -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <!-- Voice messages (flutter_sound / permission_handler) + in-call audio -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- Keep media playback alive while the screen is off/backgrounded. -->
@@ -94,6 +97,11 @@
             android:permission="android.permission.BIND_JOB_SERVICE" />
         <!-- UnifiedPush distributor callbacks. The connector starts this
              service by explicit intent, including from a cold process. -->
+        <!-- Not exported on purpose: the connector ships an exported
+             MessagingReceiverImpl that runs in this app's process and forwards
+             distributor events here, and its documentation requires the
+             PushService itself to be android:exported="false". Exporting it
+             would let any app on the device fake push events. -->
         <service
             android:name=".MithkaUnifiedPushService"
             android:exported="false">

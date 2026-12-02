@@ -4260,4 +4260,7 @@
     <string name="autoDownloadChatChannels">Canales</string>
     <string name="settingsResetDatabaseDone">Base de datos restablecida</string>
     <string name="settingsResetDatabaseFailed">Algunas cuentas no se pudieron restablecer; sus bases de datos quedaron intactas.</string>
+    <string name="mithkaxPushServiceBattery">Optimización de batería</string>
+    <string name="mithkaxPushServiceBatteryExempt">Sin restricciones</string>
+    <string name="mithkaxPushServiceBatteryRestricted">Restringido</string>
 </resources>

@@ -4260,4 +4260,7 @@
     <string name="autoDownloadChatChannels">Kanäle</string>
     <string name="settingsResetDatabaseDone">Datenbank zurückgesetzt</string>
     <string name="settingsResetDatabaseFailed">Einige Konten konnten nicht zurückgesetzt werden; ihre Datenbanken blieben unverändert.</string>
+    <string name="mithkaxPushServiceBattery">Akku-Optimierung</string>
+    <string name="mithkaxPushServiceBatteryExempt">Uneingeschränkt</string>
+    <string name="mithkaxPushServiceBatteryRestricted">Eingeschränkt</string>
 </resources>

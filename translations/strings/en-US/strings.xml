@@ -4260,4 +4260,7 @@
     <string name="autoDownloadChatChannels">Channels</string>
     <string name="settingsResetDatabaseDone">Database reset</string>
     <string name="settingsResetDatabaseFailed">Some accounts could not be reset; their databases were left untouched.</string>
+    <string name="mithkaxPushServiceBattery">Battery optimization</string>
+    <string name="mithkaxPushServiceBatteryExempt">Unrestricted</string>
+    <string name="mithkaxPushServiceBatteryRestricted">Restricted</string>
 </resources>

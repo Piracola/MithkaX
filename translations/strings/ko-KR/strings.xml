@@ -4242,4 +4242,7 @@
     <string name="autoDownloadChatChannels">채널</string>
     <string name="settingsResetDatabaseDone">데이터베이스를 초기화했습니다</string>
     <string name="settingsResetDatabaseFailed">일부 계정은 초기화하지 못했으며 해당 데이터베이스는 그대로 남아 있습니다.</string>
+    <string name="mithkaxPushServiceBattery">배터리 최적화</string>
+    <string name="mithkaxPushServiceBatteryExempt">제한 없음</string>
+    <string name="mithkaxPushServiceBatteryRestricted">제한됨</string>
 </resources>

@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 import '../components/app_icons.dart';
 import '../components/ui_components.dart';
 import '../l10n/app_localizations.dart';
+import '../notifications/battery_optimization.dart';
 import '../notifications/push_device_registrar.dart';
 import '../notifications/push_service_settings.dart';
 import '../theme/app_motion.dart';
@@ -37,19 +38,23 @@ class _PushServiceSectionState extends State<PushServiceSection> {
 
   final PushServiceSettings _settings = PushServiceSettings.shared;
   final PushServiceStatus _status = PushServiceStatus.shared;
+  final BatteryOptimizationStatus _battery = BatteryOptimizationStatus.shared;
 
   @override
   void initState() {
     super.initState();
     _settings.addListener(_changed);
     _status.addListener(_changed);
+    _battery.addListener(_changed);
     unawaited(_settings.ensureInitialized());
+    unawaited(_battery.refresh());
   }
 
   @override
   void dispose() {
     _settings.removeListener(_changed);
     _status.removeListener(_changed);
+    _battery.removeListener(_changed);
     super.dispose();
   }
 
@@ -167,6 +172,22 @@ class _PushServiceSectionState extends State<PushServiceSection> {
               ),
               onTap: _pickKind,
             ),
+            // The socket cannot outlive Doze or an OEM battery saver, no
+            // matter how the service is declared; the system exemption is the
+            // only lever the app has, so it is offered where the transport is
+            // chosen.
+            if (_battery.exempt != null)
+              SettingsRow(
+                key: const ValueKey('mithkax-push-battery-optimization'),
+                title: AppStrings.t('mithkaxPushServiceBattery'),
+                value: AppStrings.t(
+                  _battery.exempt!
+                      ? 'mithkaxPushServiceBatteryExempt'
+                      : 'mithkaxPushServiceBatteryRestricted',
+                ),
+                leading: const SettingsLeadingIcon(icon: HeroAppIcons.battery),
+                onTap: () => unawaited(_battery.request()),
+              ),
             if (kind == PushServiceKind.inApp)
               SettingsSwitchRow(
                 key: const ValueKey('mithkax-push-resident-notification'),

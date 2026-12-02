@@ -1,10 +1,15 @@
 package x.empty.mithka
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
+import android.provider.Settings
 import android.util.Log
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
@@ -65,6 +70,14 @@ class PushServiceBridge(
 
             "getPushStatus" -> result.success(status(context))
 
+            "isIgnoringBatteryOptimizations" ->
+                result.success(isIgnoringBatteryOptimizations(context))
+
+            "requestIgnoreBatteryOptimizations" -> {
+                requestIgnoreBatteryOptimizations(activity)
+                result.success(null)
+            }
+
             "consumeNotificationTap" -> {
                 result.success(mapOf("payload" to PushServiceStore.takePendingTap(context)))
             }
@@ -75,6 +88,31 @@ class PushServiceBridge(
             }
 
             else -> result.notImplemented()
+        }
+    }
+
+    /**
+     * The keep-alive is only as good as the system's willingness to let it
+     * run: Doze and the OEM battery savers stop the process even when the
+     * service is declared and started correctly.
+     */
+    private fun isIgnoringBatteryOptimizations(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return true
+        val power = context.getSystemService(Context.POWER_SERVICE) as PowerManager
+        return power.isIgnoringBatteryOptimizations(context.packageName)
+    }
+
+    private fun requestIgnoreBatteryOptimizations(activity: Activity) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
+        val direct = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+            .setData(Uri.parse("package:${activity.packageName}"))
+        try {
+            activity.startActivity(direct)
+        } catch (_: ActivityNotFoundException) {
+            // Some builds hide the per-app dialog; the list is always there.
+            activity.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+        } catch (_: SecurityException) {
+            activity.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
         }
     }
 

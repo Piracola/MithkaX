@@ -4242,4 +4242,7 @@
     <string name="autoDownloadChatChannels">チャンネル</string>
     <string name="settingsResetDatabaseDone">データベースをリセットしました</string>
     <string name="settingsResetDatabaseFailed">一部のアカウントをリセットできませんでした。そのデータベースは変更されていません。</string>
+    <string name="mithkaxPushServiceBattery">バッテリー最適化</string>
+    <string name="mithkaxPushServiceBatteryExempt">制限なし</string>
+    <string name="mithkaxPushServiceBatteryRestricted">制限あり</string>
 </resources>
