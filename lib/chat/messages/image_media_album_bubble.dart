@@ -770,7 +770,9 @@ class ImageMediaAlbumBubble extends StatelessWidget {
       children: [
         card,
         Align(
-          alignment: Alignment.centerRight,
+          // The clock opens the band at the picture's left edge; reactions, when
+          // the album carries them, take the same side and push it over.
+          alignment: Alignment.centerLeft,
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: Row(

@@ -277,11 +277,11 @@ void main() {
     expect(time, findsOneWidget);
     final timeRect = tester.getRect(time);
     // The clock rides the album's outside band (the same line the reply /
-    // forward / views chips use) and closes it on the card's own right edge —
+    // forward / views chips use) and opens it at the card's own left edge —
     // never on the photos, never on a line of its own.
     expect(timeRect.top, greaterThanOrEqualTo(card.bottom - 1));
     expect(timeRect.bottom, lessThanOrEqualTo(card.bottom + 19));
-    expect((timeRect.right - card.right).abs(), lessThan(1.5));
+    expect((timeRect.left - card.left).abs(), lessThan(1.5));
     final label = tester.widget<Text>(time).data ?? '';
     expect(RegExp(r'^\d{2}:\d{2}:\d{2}$').hasMatch(label), isTrue);
 
@@ -499,9 +499,9 @@ void main() {
       reason: 'the marks close on the bubble edge, not the chat edge',
     );
     expect(
-      (views.bottom - reactions.bottom).abs(),
+      (views.top - reactions.top).abs(),
       lessThan(1.5),
-      reason: 'the reaction shares the line with the counters',
+      reason: 'the counters share the band top edge with the reaction',
     );
   });
 
@@ -553,8 +553,7 @@ void main() {
       lessThan(chip.right),
       reason: 'the second line starts back at the left edge, it does not drift',
     );
-    // The marks close the band on the message's right edge, level with the last
-    // reaction line.
+    // The marks close the band on the message's right edge, up on its top.
     final clock = tester.getRect(
       find.byKey(const ValueKey('messageTappedTimestamp')),
     );
@@ -566,13 +565,10 @@ void main() {
     );
     expect((pen.right - block.right).abs(), lessThan(1.5));
     expect(clock.right, lessThan(views.left + 1));
-    final last = tester.getRect(
-      find.byKey(const ValueKey('reactionChip-9-emoji:💯')),
-    );
     expect(
-      (views.bottom - last.bottom).abs(),
+      (views.top - chip.top).abs(),
       lessThan(2),
-      reason: 'the marks sit level with the last reaction line',
+      reason: 'the marks stay on the band top edge, level with the first line',
     );
   });
 

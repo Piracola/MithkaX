@@ -2671,12 +2671,12 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     // outside clock and an album's band get. It used to sit in a reserved strip
     // 18dp deep, which on a short message read as a hollow hole.
     //
-    // The reactions open from the message's left edge and the clock and the
-    // counters close on its right edge, on every message: the band is laid out
-    // exactly as wide as the bubble, so those marks land on the bubble's own
-    // corner. When the reactions run out of room they take the next line — and
-    // the one after that — at their natural size, never shrunk to fit, and the
-    // marks stay level with the last line.
+    // The band is laid out exactly as wide as the bubble, so its marks land on
+    // the bubble's own edges. With reactions beside them the reactions open from
+    // the message's left edge and the clock and the counters close on its right
+    // edge; on their own they start back at the left edge, where the message is
+    // read from. When the reactions run out of room they take the next line —
+    // and the one after that — at their natural size, never shrunk to fit.
     final chipsBox = bandChips.isEmpty
         ? null
         : FittedBox(
@@ -2697,7 +2697,9 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
             child: Align(alignment: Alignment.centerLeft, child: reactions),
           );
     final band = Row(
-      crossAxisAlignment: CrossAxisAlignment.end,
+      // The marks share the band's top edge: a reaction pill is 26dp tall and
+      // would otherwise hang the clock and the counters down by 10dp.
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (reactionsBox != null) ...[
           reactionsBox,
@@ -2705,7 +2707,14 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
         ],
         if (chipsBox != null)
           Flexible(
-            child: Align(alignment: Alignment.centerRight, child: chipsBox),
+            child: Align(
+              // Alone, the marks open the band at the message's left edge; with
+              // reactions in front of them they close it on the far edge.
+              alignment: reactionsBox == null
+                  ? Alignment.centerLeft
+                  : Alignment.centerRight,
+              child: chipsBox,
+            ),
           ),
       ],
     );
