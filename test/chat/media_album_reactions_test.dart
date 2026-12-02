@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mithka/chat/messages/bubble_band_layout.dart';
 import 'package:mithka/chat/messages/image_media_album_bubble.dart';
 import 'package:mithka/l10n/app_localizations.dart';
 import 'package:mithka/tdlib/td_models.dart';
@@ -92,7 +93,8 @@ void main() {
     final clock = tester.getRect(
       find.byKey(const ValueKey('messageTappedTimestamp')),
     );
-    final card = tester.getRect(find.byType(ImageMediaAlbumBubble));
+    // The album's outer row spans the chat; the band is as wide as the card.
+    final card = tester.getRect(find.byType(BubbleBandLayout));
     // The band is as wide as the album, so the clock closes on the picture's
     // right edge — reactions, when there are any, take the left side.
     expect(
