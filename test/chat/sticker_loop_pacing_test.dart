@@ -80,7 +80,7 @@ void main() {
 
   test('a slow timeline is sped up, within the cap', () {
     expect(stickerSlopeSpeed(0.5), closeTo(1.6, 1e-9));
-    expect(stickerSlopeSpeed(0.5, current: 1.0, maxSpeed: 2.0), 2.0);
+    expect(stickerSlopeSpeed(0.5, maxSpeed: 2.0), 2.0);
   });
 
   test('nonsense samples leave the speed alone', () {
