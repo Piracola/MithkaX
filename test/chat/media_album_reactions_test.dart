@@ -74,7 +74,7 @@ void main() {
     expect(toggled, [(2, reaction)]);
   });
 
-  testWidgets('an incoming album opens its clock at the left corner', (
+  testWidgets('an incoming album closes its clock on the right corner', (
     tester,
   ) async {
     await _pump(
@@ -95,12 +95,12 @@ void main() {
     );
     // The album's outer row spans the chat; the band is as wide as the card.
     final card = tester.getRect(find.byType(BubbleBandLayout));
-    // The band is as wide as the album and carries nothing but the clock, so it
-    // opens at the picture's left edge — the side the message is read from.
+    // The band is as wide as the album, so the clock closes on the picture's
+    // right edge.
     expect(
-      (clock.left - card.left).abs(),
+      (card.right - clock.right).abs(),
       lessThan(2),
-      reason: 'the clock opens the band, at the left corner',
+      reason: 'the clock closes the band, at the right corner',
     );
   });
 
