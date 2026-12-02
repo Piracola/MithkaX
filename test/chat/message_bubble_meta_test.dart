@@ -452,9 +452,9 @@ void main() {
         reason: 'the band closes the post, below the buttons',
       );
       expect(
-        pen.right,
-        lessThan(reactions.left + 1),
-        reason: 'the marks lead the line, the reaction follows',
+        reactions.right,
+        lessThan(pen.left + 1),
+        reason: 'the reaction leads the line, the marks close it',
       );
     },
   );
@@ -487,15 +487,63 @@ void main() {
       find.byKey(const ValueKey('messageTappedTimestamp')),
     );
     final views = tester.getRect(find.byKey(const ValueKey('messageViews-9')));
-    expect((clock.left - bubble.left).abs(), lessThan(1.5));
+    // The reaction opens the band at the bubble's edge; the clock, the
+    // counters and the pen close it on the same line.
+    expect((reactions.left - bubble.left).abs(), lessThan(1.5));
+    expect(reactions.right, lessThan(clock.left + 1));
     expect(clock.right, lessThan(views.left + 1));
     expect(views.right, lessThan(pen.left + 1));
-    expect(pen.right, lessThan(reactions.left + 1));
     expect(
       (views.center.dy - reactions.center.dy).abs(),
       lessThan(1.5),
       reason: 'the reaction shares the line with the counters',
     );
+  });
+
+  testWidgets('a band that runs out of width drops the marks below', (
+    tester,
+  ) async {
+    // Six reactions plus a clock and two counters cannot share the bubble's
+    // width: the reactions keep the upper line and the marks close the band.
+    final post = message(outgoing: false, viewCount: 8300, text: 'News')
+      ..isEdited = true
+      ..reactions = const [
+        MessageReaction(emoji: '👍', count: 3, chosen: false),
+        MessageReaction(emoji: '🔥', count: 2, chosen: false),
+        MessageReaction(emoji: '❤️', count: 2, chosen: false),
+        MessageReaction(emoji: '😁', count: 1, chosen: false),
+        MessageReaction(emoji: '🤔', count: 1, chosen: false),
+        MessageReaction(emoji: '👏', count: 1, chosen: false),
+      ];
+    // A narrow phone: the band's natural width is wider than the row.
+    tester.view.physicalSize = const Size(320, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pumpBubble(tester, post, outgoing: false);
+
+    final bubble = tester.getRect(
+      find.byKey(const ValueKey('messageTextBubble-9')),
+    );
+    final chip = tester.getRect(
+      find.byKey(const ValueKey('reactionChip-9-emoji:👍')),
+    );
+    final views = tester.getRect(find.byKey(const ValueKey('messageViews-9')));
+
+    expect(chip.top, greaterThanOrEqualTo(bubble.bottom - 1));
+    expect(
+      views.top,
+      greaterThanOrEqualTo(chip.bottom - 1),
+      reason: 'the marks take the lower line, the reactions stay above them',
+    );
+    final clock = tester.getRect(
+      find.byKey(const ValueKey('messageTappedTimestamp')),
+    );
+    expect(
+      (clock.left - bubble.left).abs(),
+      lessThan(1.5),
+      reason: 'the clock opens the lower line at the bubble edge',
+    );
+    expect(clock.right, lessThan(views.left + 1));
   });
 
   testWidgets('an incoming group name line never carries the clock', (

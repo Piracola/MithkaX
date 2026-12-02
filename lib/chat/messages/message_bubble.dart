@@ -2674,6 +2674,13 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
             spacing: _bandChipGap,
             overflowSpacing: _bandChipGap,
             children: [
+              // Reactions come first so that, when the row runs out of width,
+              // the Wrap pushes the clock and the counters — not the reactions
+              // — onto the lower line: reactions hang closest to the bubble,
+              // the marks close the message. On one line they simply read
+              // reactions, then marks.
+              if (reactions != null)
+                FittedBox(fit: BoxFit.scaleDown, child: reactions),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Row(
@@ -2686,10 +2693,6 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                   ],
                 ),
               ),
-              // Shrink-wrapping the reactions keeps their chips together when
-              // the row has slack, instead of letting them drift apart.
-              if (reactions != null)
-                FittedBox(fit: BoxFit.scaleDown, child: reactions),
             ],
           ),
         ),
