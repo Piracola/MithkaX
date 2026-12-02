@@ -45,10 +45,16 @@ class MessageReactionChips extends StatefulWidget {
     this.mePhoto,
     this.peerTitle,
     this.peerPhoto,
+    this.alignment,
   });
 
   final ChatMessage message;
   final bool outgoing;
+
+  /// Where the chips sit when the row has slack. The outside band overrides the
+  /// direction default: its reactions hug the far side from the message's own
+  /// edge, which is the side [outgoing] alone cannot describe.
+  final WrapAlignment? alignment;
   final ValueChanged<MessageReaction>? onToggle;
   final void Function(ChatMessage message, MessageReaction reaction)?
   onShowUsers;
@@ -118,7 +124,9 @@ class _MessageReactionChipsState extends State<MessageReactionChips> {
     return Wrap(
       spacing: 4,
       runSpacing: 4,
-      alignment: widget.outgoing ? WrapAlignment.end : WrapAlignment.start,
+      alignment:
+          widget.alignment ??
+          (widget.outgoing ? WrapAlignment.end : WrapAlignment.start),
       children: [for (final r in reactions) _chip(c, r, total)],
     );
   }

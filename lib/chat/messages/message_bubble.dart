@@ -1606,7 +1606,6 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
 
   /// True while a bare sticker's row reserves a strip for the outside clock so
   /// the label sits halfway between the artwork and the next message.
-  bool _bareArtworkTimeStrip = false;
 
   Widget _row(bool outgoing) {
     final detailForced =
@@ -1688,8 +1687,17 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
       child: body,
     );
     final content = contentWidget;
+    // The label is laid out in flow when it is shown for good, so the row keeps
+    // no bottom padding for it: the flow below owns the 4dp of air.
+    final detailTimeInFlow =
+        showDetailTime && !_bandTimestampShown && !clockInside;
     final messageRow = Padding(
-      padding: EdgeInsets.fromLTRB(12, 5, 12, _bandChipsShown ? 0 : 5),
+      padding: EdgeInsets.fromLTRB(
+        12,
+        5,
+        12,
+        (_bandChipsShown || detailTimeInFlow) ? 0 : 5,
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: outgoing
@@ -1812,26 +1820,47 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
         clipBehavior: Clip.none,
         children: [
           messageRow,
-          if (!_bandTimestampShown && !clockInside)
+          if (!_bandTimestampShown && !clockInside && !showDetailTime)
             Positioned(
               left: outgoing ? null : 58,
               right: outgoing ? 58 : null,
               // Inside the reserved strip for a bare sticker, so the label is
-              // centred in the gap; otherwise it hangs just past the row.
-              bottom: _bareArtworkTimeStrip ? _bareArtworkTimeTickSlack : -5,
-              child: showDetailTime
-                  ? IgnorePointer(child: _messageDetailTimestamp())
-                  : ValueListenableBuilder<bool>(
-                      valueListenable: _hoveringTimestamp,
-                      builder: (context, hovering, _) => hovering
-                          ? IgnorePointer(child: _messageDetailTimestamp())
-                          : const SizedBox.shrink(),
-                    ),
+              // centred in the gap; otherwise it hangs just past the row, low
+              // enough that its top clears the artwork instead of grazing it.
+              bottom: -(_detailTimeHeight - 5 + _bandAir),
+              child: ValueListenableBuilder<bool>(
+                valueListenable: _hoveringTimestamp,
+                builder: (context, hovering, _) => hovering
+                    ? IgnorePointer(child: _messageDetailTimestamp())
+                    : const SizedBox.shrink(),
+              ),
             ),
         ],
       ),
     );
-    return _maybeGhost(row, outgoing);
+    if (!detailTimeInFlow) return _maybeGhost(row, outgoing);
+    // The clock is always on: it flows under the row with the band's own 4dp of
+    // air, so it can never be drawn on top of a picture's bottom edge.
+    return _maybeGhost(
+      Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: outgoing
+            ? CrossAxisAlignment.end
+            : CrossAxisAlignment.start,
+        children: [
+          row,
+          const SizedBox(height: _bandAir),
+          Padding(
+            padding: EdgeInsets.only(
+              left: outgoing ? 0 : 58,
+              right: outgoing ? 58 : 0,
+            ),
+            child: IgnorePointer(child: _messageDetailTimestamp()),
+          ),
+        ],
+      ),
+      outgoing,
+    );
   }
 
   /// Ghost styling for a deleted message's kept copy (Telegram §1.4
@@ -2498,11 +2527,10 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
   // spacing's business, not a second reserved hole.
   /// The air between a bubble and its outside band, and between band chips.
   static const double _bandAir = 4;
-  static const double _bandChipGap = 4;
 
-  static const double _bareArtworkTimeTickSlack = 5;
-  static const double _bareArtworkTimeAir = 4;
-  static const double _bareArtworkTimeExtent = _bareArtworkTimeAir + 12;
+  /// The height of the floating clock label: 10pt of ink at 1.2 line height.
+  static const double _detailTimeHeight = 12;
+  static const double _bandChipGap = 4;
 
   Widget _withFloatingBand(Widget child, bool outgoing, {bool meta = true}) {
     final showReplies = _showsCompactReplyCount;
@@ -2611,12 +2639,10 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
       // own line so the label lands halfway between the artwork and the next
       // message instead of hugging either of them; a hover-only label keeps
       // the row tight.
-      final armed = _pendingBandTimestamp != null;
-      _bareArtworkTimeStrip = armed;
-      return Padding(
-        padding: EdgeInsets.only(bottom: armed ? _bareArtworkTimeExtent : 6),
-        child: child,
-      );
+      // The label is laid out in flow when it is always on and brings its own
+      // 4dp of air, so the artwork reserves nothing extra; the hover-only
+      // overlay is positioned from the row's own edge instead.
+      return child;
     }
     // The armed timestamp leads the band, the pre-1.14 order: `09:59:00` and
     // then the counters. The overlay stands down while it does.
@@ -2641,13 +2667,38 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
       ?ghostMarker,
     ];
     // The band flows under the bubble with 4dp of air — the gap a sticker's
-    // outside clock and an album's band already get. It used to sit in a
-    // reserved strip 18dp deep, which on a short message read as a hollow hole
-    // between the bubble and its own marks.
+    // outside clock and an album's band get. It used to sit in a reserved strip
+    // 18dp deep, which on a short message read as a hollow hole.
     //
-    // The clock and the counters take the line first; a reaction rides it while
-    // it fits and drops to a second line when it does not, so the marks never
-    // move sideways to make room.
+    // Its two groups sit on opposite sides: the clock and the counters hug the
+    // bubble's leading edge, the reactions open from the far edge. When the
+    // reactions need more room they wrap inside their own side — their lines
+    // stay flush with the far edge, the marks stay on the lower-left of the
+    // band — and they are never shrunk to fit.
+    final chipsBox = bandChips.isEmpty
+        ? null
+        : FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (var i = 0; i < bandChips.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 4),
+                  bandChips[i],
+                ],
+              ],
+            ),
+          );
+    final Widget? reactionsBox = reactions == null
+        ? null
+        : Flexible(
+            child: Align(
+              alignment: outgoing
+                  ? Alignment.centerLeft
+                  : Alignment.centerRight,
+              child: reactions,
+            ),
+          );
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: outgoing
@@ -2656,45 +2707,37 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
       children: [
         child,
         const SizedBox(height: _bandAir),
-        // The band hugs its own content and is then placed on the side the
-        // message is read from; letting it fill the slot let the marks drift to
-        // the far edge of a wide row instead of staying under the bubble.
-        Align(
-          alignment: outgoing ? Alignment.centerRight : Alignment.centerLeft,
-          child: OverflowBar(
-            // OverflowBar is the rule itself: the marks and the reaction share
-            // a row while they fit, and the reaction is the one that moves to a
-            // second row when they do not.
-            alignment: outgoing
-                ? MainAxisAlignment.end
-                : MainAxisAlignment.start,
-            overflowAlignment: outgoing
-                ? OverflowBarAlignment.end
-                : OverflowBarAlignment.start,
-            spacing: _bandChipGap,
-            overflowSpacing: _bandChipGap,
-            children: [
-              // Reactions come first so that, when the row runs out of width,
-              // the Wrap pushes the clock and the counters — not the reactions
-              // — onto the lower line: reactions hang closest to the bubble,
-              // the marks close the message. On one line they simply read
-              // reactions, then marks.
-              if (reactions != null)
-                FittedBox(fit: BoxFit.scaleDown, child: reactions),
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    for (var i = 0; i < bandChips.length; i++) ...[
-                      if (i > 0) const SizedBox(width: 4),
-                      bandChips[i],
-                    ],
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          mainAxisAlignment: outgoing
+              ? MainAxisAlignment.end
+              : MainAxisAlignment.start,
+          children: outgoing
+              ? [
+                  ?reactionsBox,
+                  if (chipsBox != null) ...[
+                    const SizedBox(width: _bandChipGap),
+                    Flexible(
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        child: chipsBox,
+                      ),
+                    ),
                   ],
-                ),
-              ),
-            ],
-          ),
+                ]
+              : [
+                  if (chipsBox != null)
+                    Flexible(
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: chipsBox,
+                      ),
+                    ),
+                  if (reactionsBox != null) ...[
+                    const SizedBox(width: _bandChipGap),
+                    reactionsBox,
+                  ],
+                ],
         ),
       ],
     );
@@ -6109,9 +6152,10 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
               constraints: BoxConstraints.tightFor(width: mediaWidth),
               padding: EdgeInsets.zero,
               borderRadius: _messageBorderRadius(8),
-              // A caption rides in its own bubble below; that bubble owns the
-              // message's clock.
-              showClock: caption == null,
+              // The clock never rides the artwork: a photo's time hangs in
+              // the outside band, 4dp under the picture, so it cannot land on
+              // the image itself. A caption bubble owns its own clock.
+              showClock: false,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,

@@ -254,14 +254,13 @@ void main() {
       find.byKey(const ValueKey('messageTappedTimestamp')),
     );
     final bubbleRow = rectOf(tester, find.byType(MessageBubble));
-    // Below the artwork, and the row ends in the tick strip's own 5dp: the
-    // gap to the next message is the list's spacing, not a second reserve.
+    // Below the artwork, in flow, and the label closes the row: nothing is
+    // reserved under it, the gap to the next message is the list's spacing.
     expect(clock.top, greaterThan(bubbleRow.top + 60));
-    expect(clock.bottom, lessThan(bubbleRow.bottom));
     expect(
       bubbleRow.bottom - clock.bottom,
-      closeTo(5, 1.5),
-      reason: 'the time keeps the same air under it as it has above',
+      closeTo(0, 1.5),
+      reason: 'the label is the last thing in the row',
     );
     expect(tester.takeException(), isNull);
   });
@@ -365,8 +364,8 @@ void main() {
     );
     expect(
       rectOf(tester, find.byType(MessageBubble)).bottom - clock.bottom,
-      closeTo(5, 1.5),
-      reason: 'only the tick strip is left under the label',
+      closeTo(0, 1.5),
+      reason: 'nothing is reserved under the label',
     );
     expect(tester.takeException(), isNull);
   });
@@ -387,8 +386,12 @@ void main() {
       tester,
       find.byKey(const ValueKey('messageTappedTimestamp')),
     );
-    final row = rectOf(tester, find.byType(MessageBubble));
-    expect(clock.top, greaterThanOrEqualTo(row.bottom - 8));
+    final clip = rectOf(
+      tester,
+      find.byKey(const ValueKey('messageMediaClip-22')),
+    );
+    // Never on the picture: 4dp of air under its bottom edge.
+    expect(clock.top, closeTo(clip.bottom + 4, 1.5));
     expect(tester.takeException(), isNull);
   });
 

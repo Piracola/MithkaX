@@ -120,11 +120,10 @@ void main() {
     final row = tester.getRect(find.byType(MessageBubble));
     expect(time, findsOneWidget);
     final timeRect = tester.getRect(time);
-    // Its pre-1.14 place: 58dp in from the row's trailing side, hanging 5dp
-    // past the row's bottom edge.
-    expect((row.right - timeRect.right - 58).abs(), lessThan(1.5));
-    expect((timeRect.bottom - row.bottom - 5).abs(), lessThan(1.5));
-    expect(timeRect.top, greaterThan(bubble.bottom - 6));
+    // Its pre-1.14 place: 58dp in from the row's trailing side, and now in flow
+    // 4dp under the bubble so it can never be drawn over a picture.
+    expect((row.right - timeRect.right - 58).abs(), lessThan(3));
+    expect((timeRect.top - bubble.bottom - 4).abs(), lessThan(3));
     // Clock only, never a date.
     final label = tester.widget<Text>(time).data ?? '';
     expect(
@@ -487,14 +486,14 @@ void main() {
       find.byKey(const ValueKey('messageTappedTimestamp')),
     );
     final views = tester.getRect(find.byKey(const ValueKey('messageViews-9')));
-    // The reaction opens the band at the bubble's edge; the clock, the
-    // counters and the pen close it on the same line.
-    expect((reactions.left - bubble.left).abs(), lessThan(1.5));
-    expect(reactions.right, lessThan(clock.left + 1));
+    // The marks hug the bubble's leading edge; the reaction opens from the far
+    // side of the band.
+    expect((clock.left - bubble.left).abs(), lessThan(1.5));
     expect(clock.right, lessThan(views.left + 1));
     expect(views.right, lessThan(pen.left + 1));
+    expect(pen.right, lessThan(reactions.left + 1));
     expect(
-      (views.center.dy - reactions.center.dy).abs(),
+      (views.bottom - reactions.bottom).abs(),
       lessThan(1.5),
       reason: 'the reaction shares the line with the counters',
     );
@@ -514,9 +513,13 @@ void main() {
         MessageReaction(emoji: '😁', count: 1, chosen: false),
         MessageReaction(emoji: '🤔', count: 1, chosen: false),
         MessageReaction(emoji: '👏', count: 1, chosen: false),
+        MessageReaction(emoji: '🎉', count: 1, chosen: false),
+        MessageReaction(emoji: '😮', count: 1, chosen: false),
+        MessageReaction(emoji: '🥰', count: 1, chosen: false),
+        MessageReaction(emoji: '💯', count: 1, chosen: false),
       ];
     // A narrow phone: the band's natural width is wider than the row.
-    tester.view.physicalSize = const Size(320, 800);
+    tester.view.physicalSize = const Size(260, 800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await pumpBubble(tester, post, outgoing: false);
@@ -530,20 +533,30 @@ void main() {
     final views = tester.getRect(find.byKey(const ValueKey('messageViews-9')));
 
     expect(chip.top, greaterThanOrEqualTo(bubble.bottom - 1));
-    expect(
-      views.top,
-      greaterThanOrEqualTo(chip.bottom - 1),
-      reason: 'the marks take the lower line, the reactions stay above them',
+    // The reactions wrap inside their own side instead of being shrunk, and
+    // their extra line still opens from the far edge.
+    final second = tester.getRect(
+      find.byKey(const ValueKey('reactionChip-9-emoji:🔥')),
     );
+    expect(
+      second.top,
+      greaterThan(chip.top + 1),
+      reason: 'six reactions cannot share one line on a 320dp phone',
+    );
+    // The marks stay on the bubble's leading edge, level with the last line.
     final clock = tester.getRect(
       find.byKey(const ValueKey('messageTappedTimestamp')),
     );
-    expect(
-      (clock.left - bubble.left).abs(),
-      lessThan(1.5),
-      reason: 'the clock opens the lower line at the bubble edge',
-    );
+    expect((clock.left - bubble.left).abs(), lessThan(1.5));
     expect(clock.right, lessThan(views.left + 1));
+    final last = tester.getRect(
+      find.byKey(const ValueKey('reactionChip-9-emoji:💯')),
+    );
+    expect(
+      (views.bottom - last.bottom).abs(),
+      lessThan(2),
+      reason: 'the marks sit level with the last reaction line',
+    );
   });
 
   testWidgets('an incoming group name line never carries the clock', (
