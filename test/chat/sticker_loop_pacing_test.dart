@@ -67,4 +67,24 @@ void main() {
       );
     });
   });
+
+  test('a timeline running twice as fast is slowed by half', () {
+    // A decoder replaying a 12.5fps clip at 25fps advances 2ms per ms.
+    expect(stickerSlopeSpeed(2.0), closeTo(0.5, 1e-9));
+  });
+
+  test('a timeline already on the wall clock keeps its speed', () {
+    expect(stickerSlopeSpeed(1.02, current: 0.83), 0.83);
+    expect(stickerSlopeSpeed(1.1), 1.0);
+  });
+
+  test('a slow timeline is sped up, within the cap', () {
+    expect(stickerSlopeSpeed(0.5), closeTo(1.6, 1e-9));
+    expect(stickerSlopeSpeed(0.5, current: 1.0, maxSpeed: 2.0), 2.0);
+  });
+
+  test('nonsense samples leave the speed alone', () {
+    expect(stickerSlopeSpeed(0), 1.0);
+    expect(stickerSlopeSpeed(double.nan), 1.0);
+  });
 }

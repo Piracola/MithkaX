@@ -12,6 +12,10 @@
 //  the speed that makes that pass last as long as the file declares. A backend
 //  that already loops correctly measures 1.0 and is left alone.
 //
+//  A decoder can also replay its loops faster than real time, which no pass
+//  measurement catches because every pass is short by the same factor; the
+//  timeline's own slope against the wall clock does see it.
+//
 
 /// The speed a looping sticker should run at so one pass lasts [declared].
 ///
@@ -34,4 +38,25 @@ double stickerLoopSpeed(
   }
   final speed = measured.inMicroseconds / declared.inMicroseconds;
   return speed.clamp(1 / maxStretch, maxStretch);
+}
+
+/// The speed a sticker should run at when its own timeline advances [ratio]
+/// milliseconds per wall-clock millisecond.
+///
+/// A decoder that replays loops at a fixed frame rate instead of honouring the
+/// file's timestamps advances its position faster than real time — a 25fps
+/// replay of a 12.5fps clip runs at 2.0 — and no pass measurement sees it,
+/// because every pass is short by the same factor. Sampling the slope catches
+/// it directly: playing at `current / ratio` puts the timeline back on the wall
+/// clock. A slope within [tolerance] of 1.0 is real time and is left alone.
+double stickerSlopeSpeed(
+  double ratio, {
+  double current = 1.0,
+  double tolerance = 0.12,
+  double minSpeed = 0.4,
+  double maxSpeed = 1.6,
+}) {
+  if (!ratio.isFinite || ratio <= 0 || current <= 0) return current;
+  if ((ratio - 1).abs() <= tolerance) return current;
+  return (current / ratio).clamp(minSpeed, maxSpeed);
 }

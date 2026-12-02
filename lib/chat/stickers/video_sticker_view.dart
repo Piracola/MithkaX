@@ -75,6 +75,14 @@ class _VideoStickerViewState extends State<VideoStickerView>
   double? _lastLoopPositionMs;
   bool _loopPaced = false;
 
+  /// The clip's own timeline against the wall clock, sampled between listener
+  /// ticks. A decoder that replays its loops at a fixed frame rate — rather
+  /// than the file's timestamps — shows up here as a slope above 1.0.
+  Duration? _slopeElapsed;
+  double _slopePositionMs = 0;
+  double _slopeWindowMs = 0;
+  double _playbackSpeed = 1;
+
   /// Keeps a sticker alive across a short overscroll instead of tearing its
   /// decoder down and rebuilding it on the way back.
   static const double _visibilityMargin = 64;
@@ -299,6 +307,10 @@ class _VideoStickerViewState extends State<VideoStickerView>
       _loopStopwatch = Stopwatch()..start();
       _lastLoopPositionMs = c.value.position.inMicroseconds / 1000;
       _loopPaced = false;
+      _slopeElapsed = null;
+      _slopePositionMs = 0;
+      _slopeWindowMs = 0;
+      _playbackSpeed = 1;
     } catch (error) {
       final ownsCurrentSource = _ownsLoad(generation, ref, slot, lease);
       if (ownsCurrentSource) {
@@ -368,14 +380,41 @@ class _VideoStickerViewState extends State<VideoStickerView>
     int slot,
   ) {
     final stopwatch = _loopStopwatch;
-    if (stopwatch == null ||
-        _loopPaced ||
-        !_ownsAttempt(generation, ref, slot)) {
-      return;
-    }
+    if (stopwatch == null || !_ownsAttempt(generation, ref, slot)) return;
     final positionMs = c.value.position.inMicroseconds / 1000;
     final previous = _lastLoopPositionMs;
+    final previousSlopeElapsed = _slopeElapsed;
+    final slopeElapsed = stopwatch.elapsed;
     _lastLoopPositionMs = positionMs;
+    _slopeElapsed = slopeElapsed;
+    if (previous != null && previousSlopeElapsed != null) {
+      final advanced = positionMs - previous;
+      final elapsedMs =
+          (slopeElapsed - previousSlopeElapsed).inMicroseconds / 1000;
+      // A wrap ends the sample: the next window starts at the new pass.
+      if (advanced >= 0 && elapsedMs > 0) {
+        _slopePositionMs += advanced;
+        _slopeWindowMs += elapsedMs;
+        if (_slopeWindowMs >= 400 && _slopePositionMs > 200) {
+          final ratio = _slopePositionMs / _slopeWindowMs;
+          final speed = stickerSlopeSpeed(ratio, current: _playbackSpeed);
+          _slopePositionMs = 0;
+          _slopeWindowMs = 0;
+          if ((speed - _playbackSpeed).abs() > 0.02) {
+            _playbackSpeed = speed;
+            unawaited(
+              c.setPlaybackSpeed(speed).catchError((Object _) {
+                // A backend that cannot re-time keeps its own pace.
+              }),
+            );
+          }
+        }
+      } else {
+        _slopePositionMs = 0;
+        _slopeWindowMs = 0;
+      }
+    }
+    if (_loopPaced) return;
     // A position that jumps backwards is the loop's own wrap.
     if (previous == null || positionMs + 1 >= previous) return;
     final pass = stopwatch.elapsed;
@@ -388,6 +427,7 @@ class _VideoStickerViewState extends State<VideoStickerView>
       return;
     }
     _loopPaced = true;
+    _playbackSpeed = speed;
     unawaited(
       c.setPlaybackSpeed(speed).catchError((Object _) {
         // A backend that cannot re-time keeps its own pace.
