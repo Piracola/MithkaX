@@ -14,6 +14,7 @@ import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mithka/chat/messages/bubble_band_layout.dart';
 import 'package:mithka/chat/messages/image_media_album_bubble.dart';
 import 'package:mithka/chat/messages/message_bubble.dart';
 import 'package:mithka/chat/messages/message_reaction_chips.dart';
@@ -461,11 +462,17 @@ void main() {
   testWidgets('an incoming post keeps its reactions in the outside band', (
     tester,
   ) async {
-    final post = message(outgoing: false, viewCount: 1200)
-      ..isEdited = true
-      ..reactions = const [
-        MessageReaction(emoji: '👍', count: 1, chosen: false),
-      ];
+    final post =
+        message(
+            outgoing: false,
+            viewCount: 1200,
+            // A full-width bubble: the band must close on its own right edge.
+            text: 'A channel post long enough to fill the whole bubble width',
+          )
+          ..isEdited = true
+          ..reactions = const [
+            MessageReaction(emoji: '👍', count: 1, chosen: false),
+          ];
     await pumpBubble(tester, post, outgoing: false);
 
     final bubble = tester.getRect(
@@ -478,20 +485,20 @@ void main() {
 
     // The band sits outside the surface, never inside it.
     expect(reactions.top, greaterThanOrEqualTo(bubble.bottom - 1));
-    // An incoming post opens its band at the left edge, the reaction rides the
-    // same line right after the marks.
-    // The armed clock leads the band at the bubble's left edge, the counters
-    // follow it and the reaction closes the line.
     final clock = tester.getRect(
       find.byKey(const ValueKey('messageTappedTimestamp')),
     );
     final views = tester.getRect(find.byKey(const ValueKey('messageViews-9')));
-    // The marks hug the bubble's leading edge; the reaction opens from the far
-    // side of the band.
-    expect((clock.left - bubble.left).abs(), lessThan(1.5));
+    // The reaction opens the band at the message's left edge; the clock, the
+    // counters and the pen close it on the message's right edge.
+    expect((reactions.left - bubble.left).abs(), lessThan(1.5));
     expect(clock.right, lessThan(views.left + 1));
     expect(views.right, lessThan(pen.left + 1));
-    expect(pen.right, lessThan(reactions.left + 1));
+    expect(
+      (pen.right - bubble.right).abs(),
+      lessThan(1.5),
+      reason: 'the marks close on the bubble edge, not the chat edge',
+    );
     expect(
       (views.bottom - reactions.bottom).abs(),
       lessThan(1.5),
@@ -530,24 +537,35 @@ void main() {
     final chip = tester.getRect(
       find.byKey(const ValueKey('reactionChip-9-emoji:👍')),
     );
-    final views = tester.getRect(find.byKey(const ValueKey('messageViews-9')));
 
     expect(chip.top, greaterThanOrEqualTo(bubble.bottom - 1));
-    // The reactions wrap inside their own side instead of being shrunk, and
-    // their extra line still opens from the far edge.
+    // Ten reactions cannot share the message's width at their natural size, so
+    // they take the next lines — never a shrunken chip.
     final second = tester.getRect(
       find.byKey(const ValueKey('reactionChip-9-emoji:🔥')),
     );
     expect(
       second.top,
       greaterThan(chip.top + 1),
-      reason: 'six reactions cannot share one line on a 320dp phone',
+      reason: 'the reactions run onto a second line',
     );
-    // The marks stay on the bubble's leading edge, level with the last line.
+    expect(
+      second.left,
+      lessThan(chip.right),
+      reason: 'the second line starts back at the left edge, it does not drift',
+    );
+    // The marks close the band on the message's right edge, level with the last
+    // reaction line.
     final clock = tester.getRect(
       find.byKey(const ValueKey('messageTappedTimestamp')),
     );
-    expect((clock.left - bubble.left).abs(), lessThan(1.5));
+    final views = tester.getRect(find.byKey(const ValueKey('messageViews-9')));
+    // The band outgrew the one-word bubble, so it closes on the block's edge.
+    final block = tester.getRect(find.byType(BubbleBandLayout));
+    final pen = tester.getRect(
+      find.byKey(const ValueKey('messageDeliveryEdited')),
+    );
+    expect((pen.right - block.right).abs(), lessThan(1.5));
     expect(clock.right, lessThan(views.left + 1));
     final last = tester.getRect(
       find.byKey(const ValueKey('reactionChip-9-emoji:💯')),

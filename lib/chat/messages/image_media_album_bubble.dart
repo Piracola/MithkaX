@@ -16,6 +16,7 @@ import '../../theme/message_name_colors.dart';
 import '../../theme/telegram_cloud_theme.dart';
 import '../../theme/theme_controller.dart';
 import '../appearance/chat_appearance_preview.dart';
+import 'bubble_band_layout.dart';
 import 'desktop_message_quote_source.dart';
 import 'desktop_message_text_selection.dart';
 import 'media_album_layout.dart';
@@ -762,25 +763,25 @@ class ImageMediaAlbumBubble extends StatelessWidget {
     if (bandChips.isEmpty) return card;
     // The band flows under the card with the same 4dp of air a sticker's
     // outside clock gets — no reserved strip, the message spacing owns the rest
-    // of the gap — and starts at the edge the message is read from.
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: outgoing
-          ? CrossAxisAlignment.end
-          : CrossAxisAlignment.start,
+    // of the gap — and the clock and counters close on the picture's right edge.
+    return BubbleBandLayout(
+      air: 4,
+      alignEnd: outgoing,
       children: [
         card,
-        const SizedBox(height: 4),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (var i = 0; i < bandChips.length; i++) ...[
-                if (i > 0) const SizedBox(width: 4),
-                bandChips[i],
+        Align(
+          alignment: Alignment.centerRight,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (var i = 0; i < bandChips.length; i++) ...[
+                  if (i > 0) const SizedBox(width: 4),
+                  bandChips[i],
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ],

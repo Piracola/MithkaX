@@ -73,7 +73,7 @@ void main() {
     expect(toggled, [(2, reaction)]);
   });
 
-  testWidgets('an incoming album keeps its clock in the bottom-left corner', (
+  testWidgets('an incoming album closes its clock on the right corner', (
     tester,
   ) async {
     await _pump(
@@ -93,12 +93,12 @@ void main() {
       find.byKey(const ValueKey('messageTappedTimestamp')),
     );
     final card = tester.getRect(find.byType(ImageMediaAlbumBubble));
-    // The widget's own left lane is the avatar's 58dp; the clock starts right
-    // after it instead of under the card's right edge.
+    // The band is as wide as the album, so the clock closes on the picture's
+    // right edge — reactions, when there are any, take the left side.
     expect(
-      clock.left - card.left,
-      lessThan(card.width / 2),
-      reason: 'the clock opens the band, at the left corner',
+      (card.right - clock.right).abs(),
+      lessThan(2),
+      reason: 'the clock closes the band, at the right corner',
     );
   });
 

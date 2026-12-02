@@ -19,6 +19,7 @@ import 'package:flutter/rendering.dart'
     show RenderParagraph, RenderProxyBox, SelectedContent;
 import 'package:flutter/services.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
+import 'package:mithka/chat/messages/bubble_band_layout.dart';
 import 'package:mithka/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import '../../call/call_elapsed_text.dart';
@@ -2670,11 +2671,12 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     // outside clock and an album's band get. It used to sit in a reserved strip
     // 18dp deep, which on a short message read as a hollow hole.
     //
-    // Its two groups sit on opposite sides: the clock and the counters hug the
-    // bubble's leading edge, the reactions open from the far edge. When the
-    // reactions need more room they wrap inside their own side — their lines
-    // stay flush with the far edge, the marks stay on the lower-left of the
-    // band — and they are never shrunk to fit.
+    // The reactions open from the message's left edge and the clock and the
+    // counters close on its right edge, on every message: the band is laid out
+    // exactly as wide as the bubble, so those marks land on the bubble's own
+    // corner. When the reactions run out of room they take the next line — and
+    // the one after that — at their natural size, never shrunk to fit, and the
+    // marks stay level with the last line.
     final chipsBox = bandChips.isEmpty
         ? null
         : FittedBox(
@@ -2692,54 +2694,25 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     final Widget? reactionsBox = reactions == null
         ? null
         : Flexible(
-            child: Align(
-              alignment: outgoing
-                  ? Alignment.centerLeft
-                  : Alignment.centerRight,
-              child: reactions,
-            ),
+            child: Align(alignment: Alignment.centerLeft, child: reactions),
           );
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: outgoing
-          ? CrossAxisAlignment.end
-          : CrossAxisAlignment.start,
+    final band = Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        child,
-        const SizedBox(height: _bandAir),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          mainAxisAlignment: outgoing
-              ? MainAxisAlignment.end
-              : MainAxisAlignment.start,
-          children: outgoing
-              ? [
-                  ?reactionsBox,
-                  if (chipsBox != null) ...[
-                    const SizedBox(width: _bandChipGap),
-                    Flexible(
-                      child: Align(
-                        alignment: Alignment.centerRight,
-                        child: chipsBox,
-                      ),
-                    ),
-                  ],
-                ]
-              : [
-                  if (chipsBox != null)
-                    Flexible(
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: chipsBox,
-                      ),
-                    ),
-                  if (reactionsBox != null) ...[
-                    const SizedBox(width: _bandChipGap),
-                    reactionsBox,
-                  ],
-                ],
-        ),
+        if (reactionsBox != null) ...[
+          reactionsBox,
+          const SizedBox(width: _bandChipGap),
+        ],
+        if (chipsBox != null)
+          Flexible(
+            child: Align(alignment: Alignment.centerRight, child: chipsBox),
+          ),
       ],
+    );
+    return BubbleBandLayout(
+      air: _bandAir,
+      alignEnd: outgoing,
+      children: [child, band],
     );
   }
 
