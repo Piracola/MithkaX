@@ -86,6 +86,12 @@
             android:name=".PushKeepAliveService"
             android:exported="false"
             android:foregroundServiceType="remoteMessaging" />
+        <!-- Periodic restart for the keep-alive; an alarm cannot start a
+             foreground service from the background on Android 12+. -->
+        <service
+            android:name=".PushKeepAliveJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
         <!-- UnifiedPush distributor callbacks. The connector starts this
              service by explicit intent, including from a cold process. -->
         <service
@@ -109,6 +115,7 @@
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
         <meta-data
