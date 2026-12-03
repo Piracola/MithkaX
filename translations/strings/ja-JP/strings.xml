@@ -4249,4 +4249,17 @@
     <string name="mithkaxPushServiceBattery">バッテリー最適化</string>
     <string name="mithkaxPushServiceBatteryExempt">制限なし</string>
     <string name="mithkaxPushServiceBatteryRestricted">制限あり</string>
+    <string name="archiveSettingsTitle">アーカイブ設定</string>
+    <string name="archiveSettingsOpen">アーカイブ設定</string>
+    <string name="archiveSettingsUnmutedChats">ミュートされていないチャット</string>
+    <string name="archiveSettingsUnmutedChatsAlways">常にアーカイブに保存</string>
+    <string name="archiveSettingsUnmutedChatsInfo">ミュートされていないチャットに新着メッセージが届いても、アーカイブに残します。</string>
+    <string name="archiveSettingsFolderChats">フォルダーのチャット</string>
+    <string name="archiveSettingsFolderChatsAlways">常にアーカイブに保存</string>
+    <string name="archiveSettingsFolderChatsInfo">フォルダーのチャットがミュートされておらず新着メッセージが届いても、アーカイブに残します。</string>
+    <string name="archiveSettingsUnknownChats">不明なユーザーからの新しいチャット</string>
+    <string name="archiveSettingsUnknownChatsAlways">自動的にアーカイブ</string>
+    <string name="archiveSettingsUnknownChatsInfo">連絡先以外からの新しいチャット、グループ、チャンネルを自動的にアーカイブしてミュートします。</string>
+    <string name="archiveSettingsSaveFailed">設定を保存できませんでした。もう一度お試しください。</string>
+    <string name="archiveSettingsLoadFailed">アーカイブ設定を読み込めませんでした。</string>
 </resources>

@@ -4267,4 +4267,17 @@
     <string name="mithkaxPushServiceBattery">Optimización de batería</string>
     <string name="mithkaxPushServiceBatteryExempt">Sin restricciones</string>
     <string name="mithkaxPushServiceBatteryRestricted">Restringido</string>
+    <string name="archiveSettingsTitle">Ajustes del archivo</string>
+    <string name="archiveSettingsOpen">Ajustes del archivo</string>
+    <string name="archiveSettingsUnmutedChats">Chats sin silenciar</string>
+    <string name="archiveSettingsUnmutedChatsAlways">Mantener siempre en el archivo</string>
+    <string name="archiveSettingsUnmutedChatsInfo">Mantener los chats archivados en el archivo aunque no estén silenciados y reciban un mensaje nuevo.</string>
+    <string name="archiveSettingsFolderChats">Chats de carpetas</string>
+    <string name="archiveSettingsFolderChatsAlways">Mantener siempre en el archivo</string>
+    <string name="archiveSettingsFolderChatsInfo">Mantener en el archivo los chats archivados de carpetas aunque no estén silenciados y reciban un mensaje nuevo.</string>
+    <string name="archiveSettingsUnknownChats">Chats nuevos de usuarios desconocidos</string>
+    <string name="archiveSettingsUnknownChatsAlways">Archivar automáticamente</string>
+    <string name="archiveSettingsUnknownChatsInfo">Archivar y silenciar automáticamente los chats, grupos y canales nuevos de personas que no son contactos.</string>
+    <string name="archiveSettingsSaveFailed">No se pudo guardar ese ajuste. Inténtalo de nuevo.</string>
+    <string name="archiveSettingsLoadFailed">No se pudo cargar los ajustes del archivo.</string>
 </resources>

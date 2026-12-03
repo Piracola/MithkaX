@@ -4267,4 +4267,17 @@
     <string name="mithkaxPushServiceBattery">Akku-Optimierung</string>
     <string name="mithkaxPushServiceBatteryExempt">Uneingeschränkt</string>
     <string name="mithkaxPushServiceBatteryRestricted">Eingeschränkt</string>
+    <string name="archiveSettingsTitle">Archiv-Einstellungen</string>
+    <string name="archiveSettingsOpen">Archiv-Einstellungen</string>
+    <string name="archiveSettingsUnmutedChats">Nicht stummgeschaltete Chats</string>
+    <string name="archiveSettingsUnmutedChatsAlways">Immer im Archiv behalten</string>
+    <string name="archiveSettingsUnmutedChatsInfo">Archivierte Chats im Archiv behalten, auch wenn sie nicht stummgeschaltet sind und eine neue Nachricht erhalten.</string>
+    <string name="archiveSettingsFolderChats">Chats aus Ordnern</string>
+    <string name="archiveSettingsFolderChatsAlways">Immer im Archiv behalten</string>
+    <string name="archiveSettingsFolderChatsInfo">Archivierte Chats aus Ordnern im Archiv behalten, auch wenn sie nicht stummgeschaltet sind und eine neue Nachricht erhalten.</string>
+    <string name="archiveSettingsUnknownChats">Neue Chats von unbekannten Nutzern</string>
+    <string name="archiveSettingsUnknownChatsAlways">Automatisch archivieren</string>
+    <string name="archiveSettingsUnknownChatsInfo">Neue Chats, Gruppen und Kanäle von Nicht-Kontakten automatisch archivieren und stummschalten.</string>
+    <string name="archiveSettingsSaveFailed">Einstellung konnte nicht gespeichert werden. Versuche es erneut.</string>
+    <string name="archiveSettingsLoadFailed">Archiv-Einstellungen konnten nicht geladen werden.</string>
 </resources>

@@ -4249,4 +4249,17 @@
     <string name="mithkaxPushServiceBattery">電池優化</string>
     <string name="mithkaxPushServiceBatteryExempt">不受限制</string>
     <string name="mithkaxPushServiceBatteryRestricted">受限制</string>
+    <string name="archiveSettingsTitle">封存設定</string>
+    <string name="archiveSettingsOpen">封存設定</string>
+    <string name="archiveSettingsUnmutedChats">未設為靜音的聊天</string>
+    <string name="archiveSettingsUnmutedChatsAlways">一律保留在封存中</string>
+    <string name="archiveSettingsUnmutedChatsInfo">即使未設為靜音的聊天有新訊息，也將其保留在封存中。</string>
+    <string name="archiveSettingsFolderChats">資料夾中的聊天</string>
+    <string name="archiveSettingsFolderChatsAlways">一律保留在封存中</string>
+    <string name="archiveSettingsFolderChatsInfo">即使資料夾中的聊天未設為靜音並收到新訊息，也將其保留在封存中。</string>
+    <string name="archiveSettingsUnknownChats">來自未知使用者的新聊天</string>
+    <string name="archiveSettingsUnknownChatsAlways">自動封存</string>
+    <string name="archiveSettingsUnknownChatsInfo">自動封存並靜音來自非聯絡人的新聊天、群組和頻道。</string>
+    <string name="archiveSettingsSaveFailed">無法儲存該設定，請重試。</string>
+    <string name="archiveSettingsLoadFailed">無法載入封存設定。</string>
 </resources>

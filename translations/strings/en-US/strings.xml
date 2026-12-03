@@ -4267,4 +4267,17 @@
     <string name="mithkaxPushServiceBattery">Battery optimization</string>
     <string name="mithkaxPushServiceBatteryExempt">Unrestricted</string>
     <string name="mithkaxPushServiceBatteryRestricted">Restricted</string>
+    <string name="archiveSettingsTitle">Archive Settings</string>
+    <string name="archiveSettingsOpen">Archive settings</string>
+    <string name="archiveSettingsUnmutedChats">Unmuted chats</string>
+    <string name="archiveSettingsUnmutedChatsAlways">Always keep archived</string>
+    <string name="archiveSettingsUnmutedChatsInfo">Keep archived chats in the Archive even if they are unmuted and get a new message.</string>
+    <string name="archiveSettingsFolderChats">Chats from folders</string>
+    <string name="archiveSettingsFolderChatsAlways">Always keep archived</string>
+    <string name="archiveSettingsFolderChatsInfo">Keep archived chats from folders in the Archive even if they are unmuted and get a new message.</string>
+    <string name="archiveSettingsUnknownChats">New chats from unknown users</string>
+    <string name="archiveSettingsUnknownChatsAlways">Automatically archive</string>
+    <string name="archiveSettingsUnknownChatsInfo">Automatically archive and mute new chats, groups and channels from non-contacts.</string>
+    <string name="archiveSettingsSaveFailed">Couldn’t save that setting. Try again.</string>
+    <string name="archiveSettingsLoadFailed">Couldn’t load archive settings.</string>
 </resources>

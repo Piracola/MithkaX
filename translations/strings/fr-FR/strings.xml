@@ -4267,4 +4267,17 @@
     <string name="mithkaxPushServiceBattery">Optimisation de la batterie</string>
     <string name="mithkaxPushServiceBatteryExempt">Sans restriction</string>
     <string name="mithkaxPushServiceBatteryRestricted">Restreint</string>
+    <string name="archiveSettingsTitle">Paramètres de l’archive</string>
+    <string name="archiveSettingsOpen">Paramètres de l’archive</string>
+    <string name="archiveSettingsUnmutedChats">Discussions non muettes</string>
+    <string name="archiveSettingsUnmutedChatsAlways">Toujours conserver dans l’archive</string>
+    <string name="archiveSettingsUnmutedChatsInfo">Conserver les discussions archivées dans l’archive même si elles ne sont pas muettes et reçoivent un nouveau message.</string>
+    <string name="archiveSettingsFolderChats">Discussions des dossiers</string>
+    <string name="archiveSettingsFolderChatsAlways">Toujours conserver dans l’archive</string>
+    <string name="archiveSettingsFolderChatsInfo">Conserver dans l’archive les discussions archivées des dossiers même si elles ne sont pas muettes et reçoivent un nouveau message.</string>
+    <string name="archiveSettingsUnknownChats">Nouvelles discussions d’utilisateurs inconnus</string>
+    <string name="archiveSettingsUnknownChatsAlways">Archiver automatiquement</string>
+    <string name="archiveSettingsUnknownChatsInfo">Archiver et masquer automatiquement les nouvelles discussions, groupes et canaux provenant de personnes hors de vos contacts.</string>
+    <string name="archiveSettingsSaveFailed">Impossible d’enregistrer ce paramètre. Réessayez.</string>
+    <string name="archiveSettingsLoadFailed">Impossible de charger les paramètres de l’archive.</string>
 </resources>

@@ -4249,4 +4249,17 @@
     <string name="mithkaxPushServiceBattery">电池优化</string>
     <string name="mithkaxPushServiceBatteryExempt">不受限制</string>
     <string name="mithkaxPushServiceBatteryRestricted">受限制</string>
+    <string name="archiveSettingsTitle">归档设置</string>
+    <string name="archiveSettingsOpen">归档设置</string>
+    <string name="archiveSettingsUnmutedChats">未静音的聊天</string>
+    <string name="archiveSettingsUnmutedChatsAlways">始终保留在归档中</string>
+    <string name="archiveSettingsUnmutedChatsInfo">即使未静音的聊天有新消息，也将它们保留在归档中。</string>
+    <string name="archiveSettingsFolderChats">文件夹中的聊天</string>
+    <string name="archiveSettingsFolderChatsAlways">始终保留在归档中</string>
+    <string name="archiveSettingsFolderChatsInfo">即使文件夹中的聊天未静音并收到新消息，也将它们保留在归档中。</string>
+    <string name="archiveSettingsUnknownChats">来自未知用户的新聊天</string>
+    <string name="archiveSettingsUnknownChatsAlways">自动归档</string>
+    <string name="archiveSettingsUnknownChatsInfo">自动归档并静音来自非联系人的新聊天、群组和频道。</string>
+    <string name="archiveSettingsSaveFailed">无法保存该设置，请重试。</string>
+    <string name="archiveSettingsLoadFailed">无法加载归档设置。</string>
 </resources>
