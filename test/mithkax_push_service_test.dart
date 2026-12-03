@@ -242,6 +242,15 @@ void main() {
         ),
         isNotEmpty,
       );
+      // The server encrypts the payload with the key TDLib generates, so the
+      // token has to be registered as encrypted.
+      final fcmRegistration = requests.firstWhere(
+        (request) =>
+            request['@type'] == 'registerDevice' &&
+            request['device_token']['@type'] ==
+                'deviceTokenFirebaseCloudMessaging',
+      );
+      expect(fcmRegistration['device_token']['encrypt'], isTrue);
     },
   );
 
