@@ -2552,6 +2552,8 @@
     <string name="momentsCommentPlaceholder">무엇이든 남겨보세요...</string>
     <string name="momentsCreatePostTitle">새 게시물</string>
     <string name="momentsDetails">상세</string>
+    <string name="momentsFeedLoadFailed">피드를 불러오지 못했어요</string>
+    <string name="momentsForYou">추천</string>
     <string name="momentsLikeFailed">좋아요 실패: {value1}</string>
     <string name="momentsLiked">좋아요 완료</string>
     <string name="momentsLikedByCount">{value1}명이 좋아합니다</string>
@@ -4200,17 +4202,14 @@
     <string name="mithkaxScheduledDeleteOneMonth">1개월</string>
 
     <string name="channelBottomBar">채널 하단 표시줄</string>
-    <string name="channelBottomBarHidden">완전히 숨기기</string>
     <string name="channelBottomBarMute">기본 (음소거 / 해제)</string>
+    <string name="channelBottomBarActions">토론 및 다이렉트 메시지</string>
+    <string name="channelBottomBarHidden">완전히 숨기기</string>
     <string name="channelBottomBarNote">게시할 수 없는 구독 중인 채널에만 적용됩니다. '토론 및 다이렉트 메시지'를 선택하면 둘 다 없는 채널은 하단 표시줄을 완전히 숨깁니다.</string>
-    <string name="channelDeleteTopic">주제 삭제</string>
-    <string name="channelMarkAllReadFailed">읽음으로 표시하지 못했습니다</string>
-    <string name="channelPanelDirect">다이렉트 메시지</string>
     <string name="channelPanelDiscussion">토론</string>
-    <string name="channelPostForwards">{value1}회 전달</string>
+    <string name="channelPanelDirect">다이렉트 메시지</string>
     <string name="channelPostStats">채널 게시물에 조회수와 전달 수 표시</string>
     <string name="channelPostViews">{value1}회 조회</string>
-    <string name="channelBottomBarActions">토론 및 다이렉트 메시지</string>
     <string name="mithkaxTopicTabsDone">완료</string>
     <string name="mithkaxTopicTabsReorder">탭 순서 변경</string>
     <string name="mithkaxTopicTabsMoveToBottom">탭 표시줄을 아래로 이동</string>

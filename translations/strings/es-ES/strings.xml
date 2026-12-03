@@ -2561,6 +2561,8 @@
     <string name="momentsCommentPlaceholder">Di algo...</string>
     <string name="momentsCreatePostTitle">Publicar actualización</string>
     <string name="momentsDetails">Detalles</string>
+    <string name="momentsFeedLoadFailed">No se pudo cargar el feed</string>
+    <string name="momentsForYou">Para ti</string>
     <string name="momentsLikeFailed">No se pudo dar Me gusta: {value1}</string>
     <string name="momentsLiked">Te gusta</string>
     <string name="momentsLikedByCount">A {value1} personas les gusta</string>
@@ -4218,17 +4220,14 @@
     <string name="mithkaxScheduledDeleteOneMonth">1 mes</string>
 
     <string name="channelBottomBar">Barra inferior del canal</string>
-    <string name="channelBottomBarHidden">Ocultar por completo</string>
     <string name="channelBottomBarMute">Predeterminada (silenciar / activar)</string>
+    <string name="channelBottomBarActions">Debate y mensajes directos</string>
+    <string name="channelBottomBarHidden">Ocultar por completo</string>
     <string name="channelBottomBarNote">Solo afecta a los canales a los que estás suscrito pero no puedes publicar. Con «Debate y mensajes directos», un canal que no tenga ninguno de los dos oculta la barra por completo.</string>
-    <string name="channelDeleteTopic">Eliminar tema</string>
-    <string name="channelMarkAllReadFailed">No se pudo marcar como leído</string>
-    <string name="channelPanelDirect">Mensajes directos</string>
     <string name="channelPanelDiscussion">Debatir</string>
-    <string name="channelPostForwards">{value1} reenvíos</string>
+    <string name="channelPanelDirect">Mensajes directos</string>
     <string name="channelPostStats">Mostrar visualizaciones y reenvíos en las publicaciones del canal</string>
     <string name="channelPostViews">{value1} visualizaciones</string>
-    <string name="channelBottomBarActions">Debate y mensajes directos</string>
     <string name="mithkaxTopicTabsDone">Listo</string>
     <string name="mithkaxTopicTabsReorder">Reordenar pestañas</string>
     <string name="mithkaxTopicTabsMoveToBottom">Mover la barra de pestañas abajo</string>

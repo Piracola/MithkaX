@@ -2561,6 +2561,8 @@
     <string name="momentsCommentPlaceholder">Say something...</string>
     <string name="momentsCreatePostTitle">Create post</string>
     <string name="momentsDetails">Details</string>
+    <string name="momentsFeedLoadFailed">Couldn’t load the feed</string>
+    <string name="momentsForYou">For You</string>
     <string name="momentsLikeFailed">Like failed: {value1}</string>
     <string name="momentsLiked">Liked</string>
     <string name="momentsLikedByCount">Liked by {value1}</string>
@@ -4218,17 +4220,14 @@
     <string name="mithkaxScheduledDeleteOneMonth">1 month</string>
 
     <string name="channelBottomBar">Channel bottom bar</string>
-    <string name="channelBottomBarHidden">Hide completely</string>
     <string name="channelBottomBarMute">Default (mute / unmute)</string>
+    <string name="channelBottomBarActions">Discussion and direct messages</string>
+    <string name="channelBottomBarHidden">Hide completely</string>
     <string name="channelBottomBarNote">Only affects channels you subscribe to but cannot post in. With Discussion and direct messages, a channel that has neither hides the bar entirely.</string>
-    <string name="channelDeleteTopic">Delete topic</string>
-    <string name="channelMarkAllReadFailed">Failed to mark as read</string>
-    <string name="channelPanelDirect">Direct messages</string>
     <string name="channelPanelDiscussion">Discuss</string>
-    <string name="channelPostForwards">{value1} forwards</string>
+    <string name="channelPanelDirect">Direct messages</string>
     <string name="channelPostStats">Show views and forwards on channel posts</string>
     <string name="channelPostViews">{value1} views</string>
-    <string name="channelBottomBarActions">Discussion and direct messages</string>
     <string name="mithkaxTopicTabsDone">Done</string>
     <string name="mithkaxTopicTabsReorder">Reorder tabs</string>
     <string name="mithkaxTopicTabsMoveToBottom">Move tab bar to the bottom</string>

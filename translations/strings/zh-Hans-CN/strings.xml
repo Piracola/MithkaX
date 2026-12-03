@@ -2552,6 +2552,8 @@
     <string name="momentsCommentPlaceholder">说点什么吧...</string>
     <string name="momentsCreatePostTitle">发布动态</string>
     <string name="momentsDetails">详情</string>
+    <string name="momentsFeedLoadFailed">动态加载失败</string>
+    <string name="momentsForYou">空友爱看</string>
     <string name="momentsLikeFailed">点赞失败：{value1}</string>
     <string name="momentsLiked">已赞</string>
     <string name="momentsLikedByCount">{value1} 人赞了</string>
@@ -4200,17 +4202,14 @@
     <string name="mithkaxScheduledDeleteOneMonth">1 个月</string>
 
     <string name="channelBottomBar">频道底栏</string>
-    <string name="channelBottomBarHidden">彻底隐藏</string>
     <string name="channelBottomBarMute">默认（静音 / 取消静音）</string>
+    <string name="channelBottomBarActions">讨论与私聊</string>
+    <string name="channelBottomBarHidden">彻底隐藏</string>
     <string name="channelBottomBarNote">只影响已订阅但不能发言的频道。选择「讨论与私聊」时，频道既没有讨论组也没有私聊就完全隐藏底栏。</string>
-    <string name="channelDeleteTopic">删除话题</string>
-    <string name="channelMarkAllReadFailed">标为已读失败</string>
-    <string name="channelPanelDirect">私聊</string>
     <string name="channelPanelDiscussion">讨论</string>
-    <string name="channelPostForwards">{value1} 次转发</string>
+    <string name="channelPanelDirect">私聊</string>
     <string name="channelPostStats">频道帖子显示阅读量和转发次数</string>
     <string name="channelPostViews">{value1} 次阅读</string>
-    <string name="channelBottomBarActions">讨论与私聊</string>
     <string name="mithkaxTopicTabsDone">完成</string>
     <string name="mithkaxTopicTabsReorder">重排标签页</string>
     <string name="mithkaxTopicTabsMoveToBottom">标签栏移到底部</string>
