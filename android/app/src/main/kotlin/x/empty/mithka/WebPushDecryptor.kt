@@ -1,4 +1,4 @@
-package ad.neko.mithka
+package x.empty.mithka
 
 import android.util.Base64
 import java.nio.charset.StandardCharsets
