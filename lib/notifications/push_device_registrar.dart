@@ -143,6 +143,12 @@ class PushDeviceRegistrar {
   bool _running = false;
   bool _fcmStarted = false;
   bool _fcmBootstrapPending = false;
+
+  /// Why the last FCM bootstrap returned nothing, in the platform's own words.
+  /// "unavailable" alone cannot tell a missing Firebase config from a token
+  /// that never arrived, and this is the only text a device without logcat
+  /// can report.
+  String? _fcmFailure;
   Timer? _fcmRetryTimer;
   int _fcmRetryCount = 0;
   bool _fallbackKeepAlive = false;
@@ -346,7 +352,10 @@ class PushDeviceRegistrar {
     if (bootstrap == null) {
       _fcmStarted = false;
       debugPrint('FCM registration skipped: no usable token');
-      _pushStatus.update(error: 'fcm_unavailable');
+      _pushStatus.update(
+        error: 'fcm_unavailable',
+        detail: _fcmFailure ?? 'no FCM token',
+      );
       await _setFallbackKeepAlive(true);
       unawaited(_registerIfPossible());
       _scheduleFCMRetry();
@@ -405,6 +414,7 @@ class PushDeviceRegistrar {
       }
       if (Firebase.apps.isEmpty) {
         debugPrint('FCM registration skipped: Firebase has no default app');
+        _fcmFailure = 'Firebase has no default app';
         return null;
       }
       // Token retrieval is independent of the POST_NOTIFICATIONS dialog; the
@@ -415,8 +425,10 @@ class PushDeviceRegistrar {
       );
       if (token == null || token.trim().isEmpty) {
         debugPrint('FCM registration skipped: empty device token');
+        _fcmFailure = 'empty FCM token';
         return null;
       }
+      _fcmFailure = null;
       return FCMBootstrap(
         initialToken: token,
         tokenRefresh: FirebaseMessaging.instance.onTokenRefresh,
@@ -424,9 +436,11 @@ class PushDeviceRegistrar {
       );
     } on TimeoutException catch (error) {
       debugPrint('FCM registration timed out: $error');
+      _fcmFailure = 'getToken timed out';
       return null;
     } catch (error) {
       debugPrint('FCM registration failed: $error');
+      _fcmFailure = error.toString();
       return null;
     }
   }
