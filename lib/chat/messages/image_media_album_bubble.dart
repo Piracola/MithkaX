@@ -23,6 +23,7 @@ import 'media_album_layout.dart';
 import 'media_preview_geometry.dart';
 import 'media_spoiler.dart';
 import 'message_action_menu.dart';
+import 'message_band_flow.dart';
 import 'message_channel_stats.dart';
 import 'message_direction.dart';
 import 'message_reaction_chips.dart';
@@ -38,6 +39,13 @@ typedef MediaAlbumImageBuilder =
       double width,
       double height,
     );
+
+/// The air between an album's card and the band hanging under it: a bare
+/// artwork keeps its clock 2px away, not the 4dp a bubbled message's band uses.
+const double _albumBandAir = 2;
+
+/// One 4px gap between the band's neighbours.
+const double _albumBandChipGap = 4;
 
 /// The production visual-media album row shared by chats and appearance
 /// previews. Keeping the preview on this renderer ensures album geometry,
@@ -448,6 +456,15 @@ class ImageMediaAlbumBubble extends StatelessWidget {
     final themedMessageColors = showsSurface && !bubbleBackground.isDecorative
         ? messageColors
         : null;
+    // A caption is a surface the clock can sit in, so it takes the clock the
+    // way a text bubble does: pinned to the card's bottom-right corner. Without
+    // a caption the card is pure artwork and the clock hangs in the band.
+    final showsInsideClock =
+        theme.alwaysShowMessageTime && showsSurface && captionMessage != null;
+    final showsBandTime = showsTime && !showsInsideClock;
+    final insideClockColor = outgoing
+        ? outgoingText.withValues(alpha: 0.65)
+        : themedMessageColors?.incomingTime ?? colors.textTertiary;
     final visible = messages.take(9).toList(growable: false);
     const padding = 4.0;
     final layout = _albumLayout(visible, math.max(1, maxWidth - padding * 2));
@@ -615,86 +632,96 @@ class ImageMediaAlbumBubble extends StatelessWidget {
                             },
                       child: Padding(
                         padding: const EdgeInsets.fromLTRB(6, 7, 6, 3),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Builder(
-                              builder: (context) {
-                                final selectionContent = Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    DesktopMessageQuoteSource(
-                                      key: ValueKey((
-                                        captionMessage.id,
-                                        captionText,
-                                      )),
-                                      message: captionMessage,
-                                      displayedText: replacesOriginal
-                                          ? ''
-                                          : captionText,
-                                      onChanged: onDesktopQuoteChanged,
-                                      child: _captionText(
-                                        captionText,
-                                        captionEntities,
-                                        displayedTextColor,
-                                        displayedLinkColor,
-                                        replacesOriginal: replacesOriginal,
+                        // A captioned album keeps the clock in the card's
+                        // bottom-right corner, exactly where a text bubble's
+                        // sits — the band below never carries it.
+                        child: _withCaptionClock(
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Builder(
+                                builder: (context) {
+                                  final selectionContent = Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      DesktopMessageQuoteSource(
+                                        key: ValueKey((
+                                          captionMessage.id,
+                                          captionText,
+                                        )),
+                                        message: captionMessage,
+                                        displayedText: replacesOriginal
+                                            ? ''
+                                            : captionText,
+                                        onChanged: onDesktopQuoteChanged,
+                                        child: _captionText(
+                                          captionText,
+                                          captionEntities,
+                                          displayedTextColor,
+                                          displayedLinkColor,
+                                          replacesOriginal: replacesOriginal,
+                                        ),
                                       ),
-                                    ),
-                                    if (showsTranslationBlock) ...[
-                                      const SizedBox(height: 7),
-                                      _translationBlock(
-                                        context,
-                                        captionMessage,
-                                        outgoing: outgoing,
-                                        baseTextColor: baseTextColor,
-                                        linkColor: baseLinkColor,
-                                      ),
-                                    ],
-                                  ],
-                                );
-                                if (!selecting &&
-                                    isDesktopTargetPlatform(
-                                      Theme.of(context).platform,
-                                    )) {
-                                  return Listener(
-                                    onPointerDown: (event) {
-                                      if (event.buttons ==
-                                          kSecondaryMouseButton) {
-                                        onLongPress?.call(
+                                      if (showsTranslationBlock) ...[
+                                        const SizedBox(height: 7),
+                                        _translationBlock(
+                                          context,
                                           captionMessage,
-                                          Rect.fromLTWH(
-                                            event.position.dx,
-                                            event.position.dy,
-                                            0,
-                                            0,
-                                          ),
-                                          MessageActionSource.normal,
-                                        );
-                                      }
-                                    },
-                                    child: DesktopMessageTextSelectionArea(
-                                      child: selectionContent,
-                                    ),
+                                          outgoing: outgoing,
+                                          baseTextColor: baseTextColor,
+                                          linkColor: baseLinkColor,
+                                        ),
+                                      ],
+                                    ],
                                   );
-                                }
-                                final selectionKey = mobileTextSelectionAreaKey;
-                                if (selectionKey == null) {
-                                  return selectionContent;
-                                }
-                                return MobileMessageTextSelectionArea(
-                                  selectionAreaKey: selectionKey,
-                                  onSelectionChanged:
-                                      onMobileTextSelectionChanged,
-                                  onDisposed:
-                                      onMobileTextSelectionDisposed ?? () {},
-                                  child: selectionContent,
-                                );
-                              },
-                            ),
-                          ],
+                                  if (!selecting &&
+                                      isDesktopTargetPlatform(
+                                        Theme.of(context).platform,
+                                      )) {
+                                    return Listener(
+                                      onPointerDown: (event) {
+                                        if (event.buttons ==
+                                            kSecondaryMouseButton) {
+                                          onLongPress?.call(
+                                            captionMessage,
+                                            Rect.fromLTWH(
+                                              event.position.dx,
+                                              event.position.dy,
+                                              0,
+                                              0,
+                                            ),
+                                            MessageActionSource.normal,
+                                          );
+                                        }
+                                      },
+                                      child: DesktopMessageTextSelectionArea(
+                                        child: selectionContent,
+                                      ),
+                                    );
+                                  }
+                                  final selectionKey =
+                                      mobileTextSelectionAreaKey;
+                                  if (selectionKey == null) {
+                                    return selectionContent;
+                                  }
+                                  return MobileMessageTextSelectionArea(
+                                    selectionAreaKey: selectionKey,
+                                    onSelectionChanged:
+                                        onMobileTextSelectionChanged,
+                                    onDisposed:
+                                        onMobileTextSelectionDisposed ?? () {},
+                                    child: selectionContent,
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                          show: showsInsideClock,
+                          color: insideClockColor,
+                          owner: captionMessage,
                         ),
                       ),
                     ),
@@ -726,7 +753,10 @@ class ImageMediaAlbumBubble extends StatelessWidget {
         !interactionOwner.isService &&
         !interactionOwner.isContentRestricted;
     final bandChips = <Widget>[
-      if (showsTime) _albumMetaRow(context, interactionOwner),
+      // A captioned album keeps its clock inside the caption, the way a text
+      // bubble does; the band only carries it when there is no caption to
+      // hold it.
+      if (showsBandTime) _albumMetaRow(context, interactionOwner),
       if (stats && interactionOwner.viewCount > 0)
         MessageChannelStatChip(
           key: ValueKey('messageViews-${interactionOwner.id}'),
@@ -761,28 +791,24 @@ class ImageMediaAlbumBubble extends StatelessWidget {
         ),
     ];
     if (bandChips.isEmpty) return card;
-    // The band flows under the card with the same 4dp of air a sticker's
-    // outside clock gets — no reserved strip, the message spacing owns the rest
-    // of the gap — and the clock and counters close on the picture's right edge.
+    // The band hangs 2px under the card — the air a bare artwork's clock gets —
+    // and lays its marks out itself: natural size, closing on the picture's
+    // right edge, or starting at its left edge when the card is narrower than
+    // them. Nothing is scaled down to fit.
     return BubbleBandLayout(
-      air: 4,
+      air: _albumBandAir,
       alignEnd: outgoing,
       children: [
         card,
-        Align(
-          // The clock closes the band on the picture's right edge.
-          alignment: Alignment.centerRight,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                for (var i = 0; i < bandChips.length; i++) ...[
-                  if (i > 0) const SizedBox(width: 4),
-                  bandChips[i],
-                ],
+        MessageBandFlow(
+          marks: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var i = 0; i < bandChips.length; i++) ...[
+                if (i > 0) const SizedBox(width: _albumBandChipGap),
+                bandChips[i],
               ],
-            ),
+            ],
           ),
         ),
       ],
@@ -790,16 +816,49 @@ class ImageMediaAlbumBubble extends StatelessWidget {
   }
 
   /// The album's send time, clock only, floating under the card.
-  Widget _albumMetaRow(BuildContext context, ChatMessage owner) {
-    return Text(
-      DateText.clockLabel(owner.date),
-      key: const ValueKey('messageTappedTimestamp'),
-      maxLines: 1,
-      textScaler: TextScaler.noScaling,
-      style: TextStyle(
-        fontSize: 10,
-        height: 1.2,
-        color: context.colors.textTertiary,
+  Widget _albumMetaRow(BuildContext context, ChatMessage owner) =>
+      _albumClockText(owner, context.colors.textTertiary);
+
+  /// The clock label. One widget so the band's copy and the in-caption copy
+  /// are the same 10pt ink with the same key.
+  Widget _albumClockText(ChatMessage owner, Color color) => Text(
+    DateText.clockLabel(owner.date),
+    key: const ValueKey('messageTappedTimestamp'),
+    maxLines: 1,
+    textScaler: TextScaler.noScaling,
+    style: TextStyle(fontSize: 10, height: 1.2, color: color),
+  );
+
+  /// Pins the album's clock to the card's bottom-right corner.
+  ///
+  /// The caption keeps its own 12dp line above the clock's, so the two can
+  /// never overlap; the insets match a text bubble's clock (7.5dp from the
+  /// edge, 5.5dp from the bottom).
+  Widget _withCaptionClock(
+    Widget child, {
+    required bool show,
+    required Color color,
+    required ChatMessage owner,
+  }) {
+    if (!show) return child;
+    // `double.infinity`: the caption sits in a start-aligned column, so without
+    // it the stack would hug the text and the clock would land beside the last
+    // word instead of on the card's corner.
+    return SizedBox(
+      width: double.infinity,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Padding(padding: const EdgeInsets.only(bottom: 16), child: child),
+          // The album's card keeps its own 4dp padding around the caption,
+          // so the corner insets subtract it: the clock lands 7dp in from the
+          // CARD's edge and 5dp up from its bottom, where a text bubble's sits.
+          Positioned(
+            right: -3,
+            bottom: -2,
+            child: IgnorePointer(child: _albumClockText(owner, color)),
+          ),
+        ],
       ),
     );
   }

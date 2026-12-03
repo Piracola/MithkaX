@@ -104,6 +104,65 @@ void main() {
     );
   });
 
+  testWidgets('a caption-less album hangs its clock 2px under the card', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      ImageMediaAlbumBubble(
+        messages: [_photo(1), _photo(2)],
+        peerTitle: 'Chat',
+        isGroup: false,
+        meId: 42,
+        imageBuilder: (_, message, _, _) =>
+            const ColoredBox(color: Colors.blue),
+      ),
+      prefs: const {'alwaysShowMessageTime': true},
+    );
+
+    final clock = tester.getRect(
+      find.byKey(const ValueKey('messageTappedTimestamp')),
+    );
+    final card = tester.getRect(
+      find.byKey(const ValueKey('messageImageAlbumCard-1')),
+    );
+    // The bare album keeps its time in the band, 2px below the artwork — not
+    // the 4dp a bubbled message's band keeps.
+    expect(clock.top - card.bottom, closeTo(2, 1));
+    expect((card.right - clock.right).abs(), lessThan(2));
+  });
+
+  testWidgets('a captioned album keeps its clock inside the card corner', (
+    tester,
+  ) async {
+    final captioned = _photo(1)..text = 'a caption';
+    await _pump(
+      tester,
+      ImageMediaAlbumBubble(
+        messages: [captioned, _photo(2)],
+        peerTitle: 'Chat',
+        isGroup: false,
+        meId: 42,
+        imageBuilder: (_, message, _, _) =>
+            const ColoredBox(color: Colors.blue),
+      ),
+      prefs: const {'alwaysShowMessageTime': true},
+    );
+
+    final clock = tester.getRect(
+      find.byKey(const ValueKey('messageTappedTimestamp')),
+    );
+    final card = tester.getRect(
+      find.byKey(const ValueKey('messageImageAlbumCard-1')),
+    );
+    // A caption is a surface, so the clock sits where a text bubble keeps it:
+    // INSIDE the card, in its bottom-right corner.
+    expect(clock.top, greaterThan(card.center.dy));
+    expect(clock.bottom, lessThanOrEqualTo(card.bottom + 0.5));
+    expect(clock.left, greaterThan(card.center.dx));
+    expect((card.right - clock.right).abs(), lessThan(9));
+  });
+
   testWidgets('a photo album without reactions shows no chips', (tester) async {
     await _pump(
       tester,

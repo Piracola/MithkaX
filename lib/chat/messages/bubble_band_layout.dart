@@ -5,12 +5,12 @@ import 'package:flutter/widgets.dart';
 
 /// A bubble with its outside band laid out as one block.
 ///
-/// The band is exactly as wide as the bubble, so the clock and the counters it
-/// carries close on the message's own right edge instead of the chat's — a
-/// short message used to leave its marks floating a screen away. When the band
-/// needs more room than the bubble gives it (a one-word message with a pile of
-/// reactions) it grows, up to the width available, rather than squeezing its
-/// reactions one to a line.
+/// The band is exactly as wide as the bubble, so whatever it carries closes on
+/// the message's own edge instead of the chat's — a short message used to leave
+/// its marks floating a screen away. The band never widens the block: a marks
+/// block wider than a one-word bubble starts at the bubble's leading edge (see
+/// `MessageBandFlow`) rather than pushing the block into the transcript's
+/// gutter.
 class BubbleBandLayout extends MultiChildRenderObjectWidget {
   const BubbleBandLayout({
     super.key,
@@ -64,36 +64,38 @@ class RenderBubbleBand extends RenderBox
     }
   }
 
+  Size _measure(
+    BoxConstraints constraints,
+    Size Function(RenderBox child, BoxConstraints constraints) layout,
+  ) {
+    final bubble = firstChild;
+    final band = bubble == null ? null : childAfter(bubble);
+    if (bubble == null || band == null) return constraints.smallest;
+    final bubbleSize = layout(bubble, constraints.loosen());
+    // The band is pinned to the bubble's own width: its marks close on the
+    // message's edge, and a wider marks block simply overflows the narrow
+    // bubble from its leading edge instead of stretching the row.
+    final bandSize = layout(
+      band,
+      BoxConstraints.tightFor(width: bubbleSize.width),
+    );
+    return constraints.constrain(
+      Size(bubbleSize.width, bubbleSize.height + air + bandSize.height),
+    );
+  }
+
   @override
   void performLayout() {
     final bubble = firstChild!;
     final band = childAfter(bubble)!;
     bubble.layout(constraints.loosen(), parentUsesSize: true);
-
-    var bandWidth = bubble.size.width;
-    final available = constraints.hasBoundedWidth
-        ? constraints.maxWidth
-        : double.infinity;
-    if (bandWidth < available) {
-      // A band that cannot fit beside the bubble's width takes the room it
-      // needs: its reaction chips stay at their natural size and simply run
-      // onto the next line.
-      final needed = band.getMaxIntrinsicWidth(double.infinity);
-      if (needed.isFinite && needed > bandWidth) {
-        bandWidth = math.min(needed, available);
-      }
-    }
-    band.layout(
-      BoxConstraints(minWidth: bandWidth, maxWidth: bandWidth),
-      parentUsesSize: true,
-    );
-
-    final width = math.max(bubble.size.width, band.size.width);
+    final width = bubble.size.width;
+    band.layout(BoxConstraints.tightFor(width: width), parentUsesSize: true);
     size = constraints.constrain(
       Size(width, bubble.size.height + air + band.size.height),
     );
     (bubble.parentData! as _BandParentData).offset = Offset(
-      alignEnd ? width - bubble.size.width : 0,
+      alignEnd ? size.width - width : 0,
       0,
     );
     (band.parentData! as _BandParentData).offset = Offset(
@@ -137,21 +139,10 @@ class RenderBubbleBand extends RenderBox
   }
 
   @override
-  Size computeDryLayout(BoxConstraints constraints) {
-    final bubble = firstChild;
-    final band = bubble == null ? null : childAfter(bubble);
-    if (bubble == null || band == null) return constraints.smallest;
-    final bubbleSize = bubble.getDryLayout(constraints.loosen());
-    final bandSize = band.getDryLayout(
-      BoxConstraints(maxWidth: bubbleSize.width),
-    );
-    return constraints.constrain(
-      Size(
-        math.max(bubbleSize.width, bandSize.width),
-        bubbleSize.height + air + bandSize.height,
-      ),
-    );
-  }
+  Size computeDryLayout(BoxConstraints constraints) => _measure(
+    constraints,
+    (child, childConstraints) => child.getDryLayout(childConstraints),
+  );
 
   @override
   bool hitTestChildren(BoxHitTestResult result, {required Offset position}) =>
