@@ -335,6 +335,52 @@ void main() {
     },
   );
 
+  test('a folder pin is sent to its own account, never the front one', () async {
+    // Two accounts are signed in and the first one is in front. The list below
+    // belongs to the second: a folder is account-scoped, so its pin has to
+    // reach that account's client even though another account owns the app's
+    // foreground.
+    final listSlot = TdClient.shared.addSlot();
+    final listClient = TdClient.shared.clientId(listSlot) ?? 0;
+    final frontSlot = TdClient.shared.addSlot();
+    final frontClient = TdClient.shared.clientId(frontSlot) ?? 0;
+    expect(listClient, isNot(frontClient));
+    TdClient.shared.debugSetActiveAccountForTesting(frontSlot, frontClient);
+
+    final served = <(String, int)>[];
+    TdClient.shared.debugSetQueryRecorder(
+      (request, clientId) =>
+          served.add((request['@type'] as String? ?? '', clientId)),
+    );
+    addTearDown(() => TdClient.shared.debugSetQueryRecorder(null));
+
+    final model = ChatListViewModel(accountSlot: listSlot);
+    addTearDown(model.dispose);
+    model.meId = _accountUserId;
+    // Rows land through the same ingestion the update stream uses; the pin
+    // request itself must go out over this list's account.
+    await model.ingestRawChatForTesting(_chat(1));
+    await model.ingestRawChatForTesting(_chat(2));
+    await Future<void>.delayed(const Duration(milliseconds: 80));
+    final target = model.chats.first;
+    model.debugSelectFolderForTest(7);
+    model.togglePin(target);
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+
+    final pins = served.where((r) => r.$1 == 'toggleChatIsPinned').toList();
+    expect(pins, hasLength(1));
+    expect(
+      pins.single.$2,
+      listClient,
+      reason: 'the folder pin belongs to the list\'s own account',
+    );
+    expect(
+      served.where((r) => r.$2 == frontClient && r.$1 == 'toggleChatIsPinned'),
+      isEmpty,
+      reason: 'the foreground account must not receive it',
+    );
+  });
+
   test('disposal stops the pin pass before its next write', () async {
     final prefs = await _openStorePrefs();
     final store = LocalPinStore.shared;
