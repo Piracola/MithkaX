@@ -471,10 +471,9 @@ void main() {
   testWidgets('a replied sticker keeps the outside clock on its own edge', (
     tester,
   ) async {
-    // The reply marker above a sticker used to be floored at 150dp, so a 120dp
-    // sticker sat inside a 150dp block: the marker hung past the artwork and,
-    // for an incoming message, the outside clock closed on the MARKER's right
-    // edge instead of the artwork's.
+    // The reply marker keeps a readable 150dp floor, so a 120dp sticker sits
+    // inside a 150dp block. The clock must still close on the ARTWORK: the band
+    // under a background-less message is told the picture's own width.
     for (final outgoing in [true, false]) {
       final sticker = message(outgoing: outgoing)
         ..contentType = 'messageSticker'
@@ -499,13 +498,13 @@ void main() {
       expect(art.width, 120);
       expect(
         marker.width,
-        moreOrLessEquals(art.width, epsilon: 1),
-        reason: 'the reply marker never outgrows the sticker (out=$outgoing)',
+        moreOrLessEquals(150, epsilon: 1),
+        reason: 'the reply marker keeps its readable floor (out=$outgoing)',
       );
       expect(
-        marker.left,
-        moreOrLessEquals(art.left, epsilon: 1),
-        reason: 'the marker sits over the artwork (out=$outgoing)',
+        outgoing ? marker.right : marker.left,
+        moreOrLessEquals(outgoing ? art.right : art.left, epsilon: 1),
+        reason: 'the marker shares the artwork\'s own edge (out=$outgoing)',
       );
       expect(
         clock.right,

@@ -17,6 +17,7 @@ class BubbleBandLayout extends MultiChildRenderObjectWidget {
     required this.air,
     required this.alignEnd,
     required super.children,
+    this.bandWidth,
   });
 
   /// The gap between the bubble and the band.
@@ -25,10 +26,20 @@ class BubbleBandLayout extends MultiChildRenderObjectWidget {
   /// Whether the bubble hugs the block's trailing edge (outgoing messages).
   final bool alignEnd;
 
+  /// A band narrower than its bubble, pinned to the same edge.
+  ///
+  /// A sticker that answers another message stacks its reply marker over the
+  /// artwork; the marker keeps a readable floor width, so for a narrow sticker
+  /// the block is wider than the picture. The band must still close on the
+  /// PICTURE's edge, not on the marker's, so it is laid out at this width and
+  /// pinned to the edge the artwork hugs.
+  final double? bandWidth;
+
   @override
   RenderObject createRenderObject(BuildContext context) => RenderBubbleBand(
     air: air,
     alignEnd: alignEnd,
+    bandWidth: bandWidth,
     textDirection: Directionality.maybeOf(context),
   );
 
@@ -37,6 +48,7 @@ class BubbleBandLayout extends MultiChildRenderObjectWidget {
     renderObject
       ..air = air
       ..alignEnd = alignEnd
+      ..bandWidth = bandWidth
       ..textDirection = Directionality.maybeOf(context);
   }
 }
@@ -50,12 +62,18 @@ class RenderBubbleBand extends RenderBox
   RenderBubbleBand({
     required this.air,
     required this.alignEnd,
+    this.bandWidth,
     this.textDirection,
   });
 
   double air;
   bool alignEnd;
+  double? bandWidth;
   TextDirection? textDirection;
+
+  /// The band's own width: never wider than the bubble it hangs under.
+  double _bandWidthFor(double bubbleWidth) =>
+      math.min(bandWidth ?? bubbleWidth, bubbleWidth);
 
   @override
   void setupParentData(RenderBox child) {
@@ -77,7 +95,7 @@ class RenderBubbleBand extends RenderBox
     // bubble from its leading edge instead of stretching the row.
     final bandSize = layout(
       band,
-      BoxConstraints.tightFor(width: bubbleSize.width),
+      BoxConstraints.tightFor(width: _bandWidthFor(bubbleSize.width)),
     );
     return constraints.constrain(
       Size(bubbleSize.width, bubbleSize.height + air + bandSize.height),
@@ -90,7 +108,11 @@ class RenderBubbleBand extends RenderBox
     final band = childAfter(bubble)!;
     bubble.layout(constraints.loosen(), parentUsesSize: true);
     final width = bubble.size.width;
-    band.layout(BoxConstraints.tightFor(width: width), parentUsesSize: true);
+    final bandWidth = _bandWidthFor(width);
+    band.layout(
+      BoxConstraints.tightFor(width: bandWidth),
+      parentUsesSize: true,
+    );
     size = constraints.constrain(
       Size(width, bubble.size.height + air + band.size.height),
     );
@@ -99,7 +121,7 @@ class RenderBubbleBand extends RenderBox
       0,
     );
     (band.parentData! as _BandParentData).offset = Offset(
-      0,
+      alignEnd ? width - bandWidth : 0,
       bubble.size.height + air,
     );
   }

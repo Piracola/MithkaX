@@ -1727,6 +1727,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
         ? BubbleBandLayout(
             air: _outsideBandAir,
             alignEnd: outgoing,
+            bandWidth: _canvasBandWidth,
             children: [
               contentWidget,
               // The flow keeps the label at its own 10pt size and closes it on
@@ -2557,6 +2558,19 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
   /// surface bubble gets [_bandAir], a bare artwork [_artworkBandAir].
   double get _outsideBandAir => _drawsOnCanvas ? _artworkBandAir : _bandAir;
 
+  /// A background-less message's band closes on the ARTWORK, not on the reply
+  /// marker stacked above it: the marker keeps a readable floor width, so for a
+  /// narrow sticker the block is wider than the picture and the outside clock
+  /// would otherwise hang under the marker's edge.
+  double? get _canvasBandWidth {
+    if (message.replyPreviewText == null) return null;
+    final isSticker =
+        message.animatedSticker != null ||
+        message.videoSticker != null ||
+        (message.stickerFileId != null && message.image != null);
+    return isSticker ? _stickerSize().width : null;
+  }
+
   Widget _withFloatingBand(Widget child, bool outgoing, {bool meta = true}) {
     final showReplies = _showsCompactReplyCount;
     // One chip language for the whole band: reply count, edited mark and
@@ -2712,6 +2726,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     return BubbleBandLayout(
       air: _outsideBandAir,
       alignEnd: outgoing,
+      bandWidth: _canvasBandWidth,
       children: [child, band],
     );
   }
@@ -5355,6 +5370,10 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     );
   }
 
+  /// The floor width of a background-less message's reply marker. The marker is
+  /// a thin rule + author + one-line preview; below this it stops being legible.
+  static const double _stickerReplyMinWidth = 150;
+
   /// A background-less message (sticker, round video) that answers another
   /// message carries its reply marker ABOVE the content, where exteraless
   /// draws the sticker reply over the empty bubble. A sticker is not a card,
@@ -5368,13 +5387,15 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     double contentWidth,
   ) {
     if (message.replyPreviewText == null) return content;
-    // A sticker has no bubble, so the reply marker above it is the only thing
-    // that could be wider than the artwork. It must never outgrow the sticker:
-    // the marker used to be floored at 150dp, so a 120dp sticker sat inside a
-    // 150dp block — the marker hung past the artwork and the outside clock,
-    // pinned to the block, closed on the marker's edge instead of the
-    // sticker's.
-    final width = math.min(_bubbleMaxWidth(), contentWidth);
+    // A 120dp sticker would make a 120dp quote unreadable, so the marker keeps
+    // a readable floor instead of hugging the artwork. The band under the
+    // sticker is therefore told the artwork's own width (see
+    // [_canvasBandWidth]): the outside clock still closes on the PICTURE's
+    // right edge, not on the marker's.
+    final width = math.min(
+      _bubbleMaxWidth(),
+      math.max(contentWidth, _stickerReplyMinWidth),
+    );
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: outgoing
