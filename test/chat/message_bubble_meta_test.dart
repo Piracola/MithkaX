@@ -466,6 +466,60 @@ void main() {
     },
   );
 
+  testWidgets('a replied sticker keeps the outside clock on its own edge', (
+    tester,
+  ) async {
+    // The reply marker above a sticker used to be floored at 150dp, so a 120dp
+    // sticker sat inside a 150dp block: the marker hung past the artwork and,
+    // for an incoming message, the outside clock closed on the MARKER's right
+    // edge instead of the artwork's.
+    for (final outgoing in [true, false]) {
+      final sticker = message(outgoing: outgoing)
+        ..contentType = 'messageSticker'
+        ..stickerFileId = 4242
+        ..image = TdFileRef(id: 42, localPath: 'assets/app_icon.png')
+        ..imageWidth = 200
+        ..imageHeight = 200
+        ..replyToPreview = 'the quoted line'
+        ..replyToSender = 'Alice'
+        ..replyToMessageId = 4;
+      await pumpBubble(tester, sticker, outgoing: outgoing);
+
+      final art = tester.getRect(
+        find.byKey(const ValueKey('messageStaticStickerPaint-9')),
+      );
+      final marker = tester.getRect(
+        find.byKey(const ValueKey('messageReplyQuote')),
+      );
+      final clock = tester.getRect(
+        find.byKey(const ValueKey('messageTappedTimestamp')),
+      );
+      expect(art.width, 120);
+      expect(
+        marker.width,
+        moreOrLessEquals(art.width, epsilon: 1),
+        reason: 'the reply marker never outgrows the sticker (out=$outgoing)',
+      );
+      expect(
+        marker.left,
+        moreOrLessEquals(art.left, epsilon: 1),
+        reason: 'the marker sits over the artwork (out=$outgoing)',
+      );
+      expect(
+        clock.right,
+        moreOrLessEquals(art.right, epsilon: 1),
+        reason:
+            'the clock closes on the artwork, not the marker '
+            '(out=$outgoing)',
+      );
+      expect(
+        clock.top,
+        greaterThanOrEqualTo(art.bottom),
+        reason: 'the clock hangs under the artwork (out=$outgoing)',
+      );
+    }
+  });
+
   testWidgets('an inline keyboard hangs outside the post card, above the band', (
     tester,
   ) async {

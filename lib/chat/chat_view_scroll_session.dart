@@ -61,7 +61,16 @@ extension _ChatViewScrollSession on _ChatViewState {
     final show =
         !_isAtLoadedBottom() &&
         (_vm.anchoredHistory || distanceToLatest(pos) > 120);
-    if (show != _showJumpDown) _updateState(() => _showJumpDown = show);
+    if (show != _showJumpDown) {
+      if (!show) {
+        // exteraless zeroes the recorded return target whenever the page-down
+        // button hides (`updatePagedownButtonVisibility`), so an origin never
+        // outlives the arrow that offered it — a later tap aims at the newest
+        // message instead of a jump the reader made long ago.
+        _forgetJumpOrigin();
+      }
+      _updateState(() => _showJumpDown = show);
+    }
   }
 
   bool _onTranscriptUserScroll(UserScrollNotification notification) {
@@ -702,9 +711,22 @@ extension _ChatViewScrollSession on _ChatViewState {
     if (_showJumpDown) {
       _showJumpDown = false;
       changed = true;
+      // The arrow is gone, so the return target it offered goes with it —
+      // exteraless clears `returnToMessageId` in the same place.
+      _forgetJumpOrigin();
     }
     if (_liveNewMessageCount > 0) {
       _unreadProgress.clearLiveMessages();
+      changed = true;
+    }
+    // Reaching the newest message spends the range captured at chat open:
+    // exteraless zeroes `newUnreadMessageCount` there, so the counter can never
+    // resurface as the count the chat opened with. While that range still sits
+    // ABOVE the reader (the up-pointing pill) or the opening position has not
+    // been chosen yet, it is not spent.
+    if (_didInitialScroll &&
+        !_showEntryUnreadBanner &&
+        _unreadProgress.clearEntryRemainder()) {
       changed = true;
     }
     if (!_bannerDismissed) {
@@ -886,8 +908,15 @@ extension _ChatViewScrollSession on _ChatViewState {
   }
 
   void _onReturnToLatestTapped() {
+    // exteraless's `onPageDownClicked`: the recorded return target wins over
+    // the newest message, but only while the arrow that offered it is on
+    // screen.
+    final target = chatPageDownTarget(
+      buttonVisible: _showJumpDown,
+      hasReturnTarget: _jumpOrigin != null,
+    );
     final origin = _jumpOrigin;
-    if (origin != null) {
+    if (target == ChatPageDownTarget.returnTarget && origin != null) {
       // A tap always consumes the origin, even when its row can no longer be
       // reached: a stale origin must never outlive the tap that asked for it.
       _jumpOrigin = null;

@@ -44,6 +44,12 @@ typedef MediaAlbumImageBuilder =
 /// artwork keeps its clock 2px away, not the 4dp a bubbled message's band uses.
 const double _albumBandAir = 2;
 
+/// The clock's inline reservation inside a caption: the ink's own height and
+/// the air it keeps from the last word, the way a text bubble reserves the
+/// space the clock lands in.
+const double _albumClockHeight = 12;
+const double _albumClockGap = 6;
+
 /// One 4px gap between the band's neighbours.
 const double _albumBandChipGap = 4;
 
@@ -510,6 +516,19 @@ class ImageMediaAlbumBubble extends StatelessWidget {
                 translationDisplayStyle !=
                     TranslationDisplayStyle.translatedOnly));
 
+    // A captioned card keeps the clock on its caption's last line whenever the
+    // line can hold it, exactly like a text bubble: the caption's paragraph
+    // reserves the clock's box at its end, so the words never run under it and
+    // the card grows by nothing. A line that cannot hold the box wraps one
+    // under it instead — the strip a long caption has always had. A translation
+    // block below the caption, an RTL paragraph (the box would land at the
+    // wrong end of the line) and an empty caption keep the plain strip.
+    final captionInlineClock =
+        showsInsideClock &&
+        captionText.trim().isNotEmpty &&
+        Directionality.of(context) == TextDirection.ltr &&
+        !showsTranslationBlock;
+
     final card = Container(
       key: ValueKey('messageImageAlbumCard-${messages.first.id}'),
       constraints: BoxConstraints(maxWidth: width),
@@ -658,11 +677,14 @@ class ImageMediaAlbumBubble extends StatelessWidget {
                                             : captionText,
                                         onChanged: onDesktopQuoteChanged,
                                         child: _captionText(
+                                          captionContext,
                                           captionText,
                                           captionEntities,
                                           displayedTextColor,
                                           displayedLinkColor,
                                           replacesOriginal: replacesOriginal,
+                                          reserveClock: captionInlineClock,
+                                          clockOwner: captionMessage,
                                         ),
                                       ),
                                       if (showsTranslationBlock) ...[
@@ -722,6 +744,7 @@ class ImageMediaAlbumBubble extends StatelessWidget {
                           show: showsInsideClock,
                           color: insideClockColor,
                           owner: captionMessage,
+                          reserved: captionInlineClock,
                         ),
                       ),
                     ),
@@ -831,14 +854,17 @@ class ImageMediaAlbumBubble extends StatelessWidget {
 
   /// Pins the album's clock to the card's bottom-right corner.
   ///
-  /// The caption keeps its own 12dp line above the clock's, so the two can
-  /// never overlap; the insets match a text bubble's clock (7.5dp from the
-  /// edge, 5.5dp from the bottom).
+  /// [reserved] says the caption already keeps a slot for the clock at the end
+  /// of its last line ([_albumClockReservation]), so the card does not grow:
+  /// this is a text bubble's `clockReserved`. Without it the caption keeps its
+  /// own 12dp line above the clock's, and the two can never overlap. The insets
+  /// match a text bubble's clock (7.5dp from the edge, 5.5dp from the bottom).
   Widget _withCaptionClock(
     Widget child, {
     required bool show,
     required Color color,
     required ChatMessage owner,
+    required bool reserved,
   }) {
     if (!show) return child;
     // `double.infinity`: the caption sits in a start-aligned column, so without
@@ -849,7 +875,10 @@ class ImageMediaAlbumBubble extends StatelessWidget {
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          Padding(padding: const EdgeInsets.only(bottom: 16), child: child),
+          if (reserved)
+            child
+          else
+            Padding(padding: const EdgeInsets.only(bottom: 16), child: child),
           // The album's card keeps its own 4dp padding around the caption,
           // so the corner insets subtract it: the clock lands 7dp in from the
           // CARD's edge and 5dp up from its bottom, where a text bubble's sits.
@@ -864,11 +893,14 @@ class ImageMediaAlbumBubble extends StatelessWidget {
   }
 
   Widget _captionText(
+    BuildContext context,
     String text,
     List<MessageTextEntity> entities,
     Color textColor,
     Color linkColor, {
     required bool replacesOriginal,
+    required bool reserveClock,
+    required ChatMessage? clockOwner,
   }) => TelegramRichText(
     key: replacesOriginal ? const ValueKey('messageTranslatedOnlyText') : null,
     text: text,
@@ -879,7 +911,40 @@ class ImageMediaAlbumBubble extends StatelessWidget {
     onBotCommandTap: onBotCommandTap,
     onHashtagTap: onHashtagTap,
     onMentionTap: onMentionTap,
+    trailingSpan: reserveClock && clockOwner != null
+        ? _albumClockReservation(context, clockOwner)
+        : null,
   );
+
+  /// The clock's ink width, measured the way its `Text` is drawn: the ambient
+  /// default style merged under the clock's own, the label at no scaling.
+  double _albumClockWidth(BuildContext context, ChatMessage owner) {
+    final style = DefaultTextStyle.of(
+      context,
+    ).style.merge(const TextStyle(fontSize: 10, height: 1.2));
+    final painter = TextPainter(
+      text: TextSpan(text: DateText.clockLabel(owner.date), style: style),
+      textScaler: TextScaler.noScaling,
+      textDirection: Directionality.of(context),
+    )..layout();
+    final width = painter.width;
+    painter.dispose();
+    return width;
+  }
+
+  /// Leaves room for the clock at the end of the caption's last line.
+  ///
+  /// This is a text bubble's `_clockReservationSpan`: an inline box the
+  /// paragraph has to fit, so the last line stops where the clock's ink starts.
+  /// When the line is already full the box wraps onto a line of its own, which
+  /// is the strip a caption with no room has always had.
+  InlineSpan _albumClockReservation(BuildContext context, ChatMessage owner) =>
+      WidgetSpan(
+        child: SizedBox(
+          width: _albumClockWidth(context, owner) + _albumClockGap,
+          height: _albumClockHeight,
+        ),
+      );
 
   Widget _forwardHeader(BuildContext context, ChatMessage message) {
     final colors = context.colors;

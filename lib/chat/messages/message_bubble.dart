@@ -1476,10 +1476,14 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
   /// A picture bubble is as wide as its media, so a clock that follows the
   /// last caption word sat at the card's bottom-LEFT and read as a different
   /// position from every text message's. This pins it where a text bubble's
-  /// clock lands — 7dp in from the card's edge, 5dp up from its bottom — and
-  /// reserves its own 12dp line under the caption so it can never sit on the
-  /// words.
-  Widget _withMediaInsideClock(Widget child, bool outgoing) {
+  /// clock lands — 7dp in from the card's edge, 5dp up from its bottom — and,
+  /// when the caption could not reserve room for it ([reserved] false), keeps
+  /// its own 12dp line under the words.
+  Widget _withMediaInsideClock(
+    Widget child,
+    bool outgoing, {
+    bool reserved = false,
+  }) {
     if (!_showsClockInside) return child;
     // `double.infinity`: the caption sits in a start-aligned column, so without
     // it the stack would hug the text and the clock would land beside the last
@@ -1489,10 +1493,13 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          Padding(
-            padding: const EdgeInsets.only(bottom: _insideClockHeight + 4),
-            child: child,
-          ),
+          if (reserved)
+            child
+          else
+            Padding(
+              padding: const EdgeInsets.only(bottom: _insideClockHeight + 4),
+              child: child,
+            ),
           Positioned(
             right: 1.5,
             bottom: 2.5,
@@ -5360,7 +5367,13 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     double contentWidth,
   ) {
     if (message.replyPreviewText == null) return content;
-    final width = math.min(_bubbleMaxWidth(), math.max(contentWidth, 150.0));
+    // A sticker has no bubble, so the reply marker above it is the only thing
+    // that could be wider than the artwork. It must never outgrow the sticker:
+    // the marker used to be floored at 150dp, so a 120dp sticker sat inside a
+    // 150dp block — the marker hung past the artwork and the outside clock,
+    // pinned to the block, closed on the marker's edge instead of the
+    // sticker's.
+    final width = math.min(_bubbleMaxWidth(), contentWidth);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: outgoing
@@ -6196,6 +6209,29 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
     final captionEntities = replacesOriginal
         ? message.translationEntities
         : _activeTextEntities;
+    // The caption's last line carries the clock whenever it can hold it, the
+    // way a text bubble's does: the paragraph reserves the clock's box at its
+    // end, so the card does not grow. A line that cannot hold the box wraps one
+    // under it — the strip a long caption has always had. A translation block
+    // below the caption and an RTL paragraph (the box would land at the wrong
+    // end of the line) keep the plain strip.
+    final translationBelowCaption =
+        _showsTranslationBlockFor(message) && !replacesOriginal;
+    final inlineCaptionClock =
+        _showsClockInside &&
+        displayCaption.trim().isNotEmpty &&
+        Directionality.of(context) == TextDirection.ltr &&
+        !translationBelowCaption &&
+        _clockFitsLastLine(
+          displayCaption,
+          captionEntities,
+          baseColor,
+          linkColor,
+          15,
+          math.max(0, mediaWidth - 12),
+          _insideClockWidth(outgoing) + _insideClockGap,
+          outgoing,
+        );
     return Container(
       // The media owns the attached bubble's width. Letting the caption (or
       // its translation/attribution) size this column leaves an empty strip
@@ -6263,7 +6299,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                             baseColor,
                             linkColor,
                             outgoing,
-                            false,
+                            inlineCaptionClock,
                             captionEntities,
                           ),
                         ),
@@ -6280,7 +6316,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                             baseColor,
                             linkColor,
                             outgoing,
-                            false,
+                            inlineCaptionClock,
                             captionEntities,
                           ),
                         ),
@@ -6294,6 +6330,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                 ),
               ),
               outgoing,
+              reserved: inlineCaptionClock,
             ),
           ),
         ],

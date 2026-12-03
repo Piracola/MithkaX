@@ -163,6 +163,84 @@ void main() {
     expect((card.right - clock.right).abs(), lessThan(9));
   });
 
+  testWidgets('a short caption keeps the album clock on the caption line', (
+    tester,
+  ) async {
+    Widget album() => ImageMediaAlbumBubble(
+      messages: [_photo(1)..text = 'a caption', _photo(2)],
+      peerTitle: 'Chat',
+      isGroup: false,
+      meId: 42,
+      imageBuilder: (_, message, _, _) => const ColoredBox(color: Colors.blue),
+    );
+    const cardKey = ValueKey('messageImageAlbumCard-1');
+
+    await _pump(tester, album());
+    final plain = tester.getRect(find.byKey(cardKey));
+
+    await _pump(tester, album(), prefs: const {'alwaysShowMessageTime': true});
+    final card = tester.getRect(find.byKey(cardKey));
+    final clock = tester.getRect(
+      find.byKey(const ValueKey('messageTappedTimestamp')),
+    );
+    final text = tester.getRect(
+      find
+          .descendant(
+            of: find.byKey(const ValueKey('messageImageAlbumCaption-1')),
+            matching: find.byType(RichText),
+          )
+          .first,
+    );
+
+    // A text bubble's clock rides the last line; a caption whose line has room
+    // does the same, so the card grows by nothing.
+    expect(
+      card.height - plain.height,
+      lessThan(1.5),
+      reason: 'the clock shares the caption line instead of taking a strip',
+    );
+    expect(
+      clock.center.dy,
+      moreOrLessEquals(text.center.dy, epsilon: 9),
+      reason: 'the clock sits on the caption line',
+    );
+    expect((card.right - clock.right).abs(), lessThan(9));
+    expect(clock.bottom, lessThanOrEqualTo(card.bottom + 0.5));
+  });
+
+  testWidgets('a caption with a full last line costs at most one strip', (
+    tester,
+  ) async {
+    const long =
+        'This caption is long enough to wrap over several lines so its last '
+        'line runs out of room at the end, which is exactly when the clock '
+        'cannot share that line and has to break onto one of its own instead.';
+    Widget album() => ImageMediaAlbumBubble(
+      messages: [_photo(1)..text = long, _photo(2)],
+      peerTitle: 'Chat',
+      isGroup: false,
+      meId: 42,
+      imageBuilder: (_, message, _, _) => const ColoredBox(color: Colors.blue),
+    );
+    const cardKey = ValueKey('messageImageAlbumCard-1');
+
+    await _pump(tester, album());
+    final plain = tester.getRect(find.byKey(cardKey));
+
+    await _pump(tester, album(), prefs: const {'alwaysShowMessageTime': true});
+    final card = tester.getRect(find.byKey(cardKey));
+    final clock = tester.getRect(
+      find.byKey(const ValueKey('messageTappedTimestamp')),
+    );
+    expect(
+      card.height - plain.height,
+      inInclusiveRange(0, 20),
+      reason: 'the clock never costs a caption more than one line',
+    );
+    expect(clock.bottom, lessThanOrEqualTo(card.bottom + 0.5));
+    expect((card.right - clock.right).abs(), lessThan(9));
+  });
+
   testWidgets('a photo album without reactions shows no chips', (tester) async {
     await _pump(
       tester,
