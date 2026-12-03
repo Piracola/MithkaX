@@ -101,6 +101,7 @@ class ImageMediaAlbumBubble extends StatelessWidget {
     this.showCommentAttachment = false,
     this.channelHasLinkedDiscussion = false,
     this.showChannelPostStats = false,
+    this.isChannelPost = false,
     this.selecting = false,
     this.selectedMessageIds = const <int>{},
     this.outgoingBubbleColor,
@@ -158,6 +159,12 @@ class ImageMediaAlbumBubble extends StatelessWidget {
   /// Whether this channel album carries its interaction owner's view and
   /// forward counts in the band under the card.
   final bool showChannelPostStats;
+
+  /// Whether this album is a channel post. A channel post's card bottom belongs
+  /// to its band (views, forwards, comments), so the clock lives there too
+  /// instead of sitting in the caption's corner — the same rule a channel text
+  /// bubble follows.
+  final bool isChannelPost;
   final bool selecting;
   final Set<int> selectedMessageIds;
   final Color? outgoingBubbleColor;
@@ -257,6 +264,7 @@ class ImageMediaAlbumBubble extends StatelessWidget {
           showsTime: showsAlbumTime,
           outgoing: outgoing,
           captionMessage: captionMessage,
+          isChannelPost: isChannelPost,
           // An album is chat media like any other: a wide transcript must not
           // stretch it past the box a single photo would get.
           maxWidth: math.max(
@@ -308,7 +316,11 @@ class ImageMediaAlbumBubble extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
+            // The avatar hangs beside the FIRST line of the post — the sender
+            // name, or the artwork when there is none — exactly as it does next
+            // to a text bubble. Bottom-aligning it parked the face beside the
+            // caption's last line on a long captioned album.
+            crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: outgoing
                 ? MainAxisAlignment.end
                 : MainAxisAlignment.start,
@@ -430,6 +442,7 @@ class ImageMediaAlbumBubble extends StatelessWidget {
     required bool outgoing,
     required bool showsTime,
     required ChatMessage? captionMessage,
+    required bool isChannelPost,
     required double maxWidth,
   }) {
     final colors = context.colors;
@@ -463,15 +476,6 @@ class ImageMediaAlbumBubble extends StatelessWidget {
     final themedMessageColors = showsSurface && !bubbleBackground.isDecorative
         ? messageColors
         : null;
-    // A caption is a surface the clock can sit in, so it takes the clock the
-    // way a text bubble does: pinned to the card's bottom-right corner. Without
-    // a caption the card is pure artwork and the clock hangs in the band.
-    final showsInsideClock =
-        theme.alwaysShowMessageTime && showsSurface && captionMessage != null;
-    final showsBandTime = showsTime && !showsInsideClock;
-    final insideClockColor = outgoing
-        ? outgoingText.withValues(alpha: 0.65)
-        : themedMessageColors?.incomingTime ?? colors.textTertiary;
     final visible = messages.take(9).toList(growable: false);
     const padding = 4.0;
     final layout = _albumLayout(visible, math.max(1, maxWidth - padding * 2));
@@ -483,6 +487,25 @@ class ImageMediaAlbumBubble extends StatelessWidget {
         (interactionOwner.hasCommentThread ||
             interactionOwner.commentCount > 0 ||
             (channelHasLinkedDiscussion && !interactionOwner.isService));
+    // A caption is a surface the clock can sit in, so it takes the clock the
+    // way a text bubble does: pinned to the card's bottom-right corner. Without
+    // a caption the card is pure artwork and the clock hangs in the band.
+    //
+    // A channel post is the exception, exactly like a text bubble: its card
+    // bottom belongs to the band (views, forwards) and, when the post has one,
+    // to the comment row — a clock tucked into the caption reads as a second,
+    // competing footer. exteraless keeps one footer per post, so the clock
+    // moves into that band.
+    final showsInsideClock =
+        theme.alwaysShowMessageTime &&
+        showsSurface &&
+        captionMessage != null &&
+        !isChannelPost &&
+        !showComments;
+    final showsBandTime = showsTime && !showsInsideClock;
+    final insideClockColor = outgoing
+        ? outgoingText.withValues(alpha: 0.65)
+        : themedMessageColors?.incomingTime ?? colors.textTertiary;
     final showCompactReplies =
         isGroup &&
         !showCommentAttachment &&
@@ -840,8 +863,10 @@ class ImageMediaAlbumBubble extends StatelessWidget {
   }
 
   /// The album's send time, clock only, floating under the card.
-  Widget _albumMetaRow(BuildContext context, ChatMessage owner) =>
-      _albumClockText(owner, context.colors.textTertiary);
+  Widget _albumMetaRow(BuildContext context, ChatMessage owner) => KeyedSubtree(
+    key: const ValueKey('messageAlbumBandClock'),
+    child: _albumClockText(owner, context.colors.textTertiary),
+  );
 
   /// The clock label. One widget so the band's copy and the in-caption copy
   /// are the same 10pt ink with the same key.
@@ -886,7 +911,12 @@ class ImageMediaAlbumBubble extends StatelessWidget {
           Positioned(
             right: -3,
             bottom: -2,
-            child: IgnorePointer(child: _albumClockText(owner, color)),
+            child: IgnorePointer(
+              child: KeyedSubtree(
+                key: const ValueKey('messageAlbumCaptionClock'),
+                child: _albumClockText(owner, color),
+              ),
+            ),
           ),
         ],
       ),

@@ -5161,6 +5161,7 @@ class _ChatViewState extends State<ChatView> {
         showChannelPostStats:
             _vm.isChannel &&
             context.read<ThemeController>().showChannelPostStats,
+        isChannelPost: _vm.isChannel,
         selecting: _isSelecting,
         selectedMessageIds: _selectedMessageIds,
         outgoingBubbleColor: _effectiveOutgoingColor(),
