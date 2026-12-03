@@ -239,7 +239,16 @@ class PushDeviceRegistrar {
       'gateway': _pushSettings.gateway,
       'resident': _pushSettings.residentNotification,
     });
-    if (status != null) _pushStatus.updateFromNative(status);
+    if (status != null) {
+      _pushStatus.updateFromNative(status);
+      // The service state survives the process; the mirror does not. Adopt the
+      // native answer so the next _setFallbackKeepAlive(false) actually clears
+      // a fallback an earlier run left on, instead of being skipped as a no-op.
+      final nativeKeepAlive = _pushStatus.keepAlive;
+      _keepAliveApplied = nativeKeepAlive;
+      _fallbackKeepAlive =
+          nativeKeepAlive && _pushSettings.kind != PushServiceKind.inApp;
+    }
     if (_pushSettings.kind == PushServiceKind.unifiedPush) {
       final registration = await _nativeCall('getUnifiedPushRegistration');
       unawaited(_applyUnifiedPushRegistration(registration));
@@ -782,14 +791,23 @@ class PushDeviceRegistrar {
       _retryTimer?.cancel();
       _retryTimer = null;
       await _setFallbackKeepAlive(false);
-      _pushStatus.update(registered: true, keepAlive: false, clearError: true);
+      _pushStatus.update(
+        registered: true,
+        keepAlive: false,
+        clearError: true,
+        clearDetail: true,
+      );
       // The service extension stamps the slot onto a delivered push, so it
       // needs the mapping before the next one arrives rather than at tap time.
       await _publishAccountSlots(usersByClient);
       debugPrint('Registered $kind push device token with TDLib');
     } catch (error) {
       debugPrint('TDLib push device registration failed: $error');
-      _pushStatus.update(error: 'registration_failed', registered: false);
+      _pushStatus.update(
+        error: 'registration_failed',
+        registered: false,
+        detail: error.toString(),
+      );
       // Nothing is delivering through this transport, so fall back to holding
       // the connection open rather than leaving the device silent.
       await _setFallbackKeepAlive(true);
@@ -862,10 +880,12 @@ class PushDeviceRegistrar {
   Future<void> _setFallbackKeepAlive(bool enabled) async {
     if (debugPlatformName() != 'android') return;
     if (_pushSettings.kind == PushServiceKind.inApp) return;
-    // The mirror is process-local and starts false, while the service state
-    // survives in native prefs: a fallback a previous run left on could never
-    // be turned off, and the foreground service would keep running.
-    if (_fallbackKeepAlive == enabled && _keepAliveApplied == enabled) return;
+    // The mirror is process-local while the service state survives in native
+    // prefs. Turning the fallback OFF is therefore always sent: a stale "on"
+    // from an earlier run is exactly what keeps a notification alive in a
+    // transport that never asked for it. Only the "on" direction may be
+    // skipped.
+    if (enabled && _fallbackKeepAlive && _keepAliveApplied) return;
     _keepAliveApplied = enabled;
     _fallbackKeepAlive = enabled;
     await _nativeCall('setKeepAlive', {'enabled': enabled});
