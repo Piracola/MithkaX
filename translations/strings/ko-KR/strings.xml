@@ -4242,6 +4242,10 @@
     <string name="autoDownloadChatChannels">채널</string>
     <string name="settingsResetDatabaseDone">데이터베이스를 초기화했습니다</string>
     <string name="settingsResetDatabaseFailed">일부 계정은 초기화하지 못했으며 해당 데이터베이스는 그대로 남아 있습니다.</string>
+    <string name="mithkaxPushServiceBatterySection">배터리 최적화</string>
+    <string name="mithkaxPushServiceBatteryNote">이 예외가 없으면 화면이 꺼지는 순간 Doze와 제조사 절전 기능이 연결을 끊습니다.</string>
+    <string name="mithkaxPushServiceErrorDetail">오류 세부 정보</string>
+    <string name="mithkaxPushServiceErrorCopied">복사됨</string>
     <string name="mithkaxPushServiceBattery">배터리 최적화</string>
     <string name="mithkaxPushServiceBatteryExempt">제한 없음</string>
     <string name="mithkaxPushServiceBatteryRestricted">제한됨</string>

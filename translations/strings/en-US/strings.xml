@@ -4260,6 +4260,10 @@
     <string name="autoDownloadChatChannels">Channels</string>
     <string name="settingsResetDatabaseDone">Database reset</string>
     <string name="settingsResetDatabaseFailed">Some accounts could not be reset; their databases were left untouched.</string>
+    <string name="mithkaxPushServiceBatterySection">Battery optimization</string>
+    <string name="mithkaxPushServiceBatteryNote">Without this exemption, Doze and the manufacturer power savers end the connection once the screen goes off.</string>
+    <string name="mithkaxPushServiceErrorDetail">Error details</string>
+    <string name="mithkaxPushServiceErrorCopied">Copied</string>
     <string name="mithkaxPushServiceBattery">Battery optimization</string>
     <string name="mithkaxPushServiceBatteryExempt">Unrestricted</string>
     <string name="mithkaxPushServiceBatteryRestricted">Restricted</string>

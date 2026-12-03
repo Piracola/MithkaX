@@ -4260,6 +4260,10 @@
     <string name="autoDownloadChatChannels">Canales</string>
     <string name="settingsResetDatabaseDone">Base de datos restablecida</string>
     <string name="settingsResetDatabaseFailed">Algunas cuentas no se pudieron restablecer; sus bases de datos quedaron intactas.</string>
+    <string name="mithkaxPushServiceBatterySection">Optimización de batería</string>
+    <string name="mithkaxPushServiceBatteryNote">Sin esta excepción, Doze y los ahorros de energía del fabricante cortan la conexión al apagar la pantalla.</string>
+    <string name="mithkaxPushServiceErrorDetail">Detalles del error</string>
+    <string name="mithkaxPushServiceErrorCopied">Copiado</string>
     <string name="mithkaxPushServiceBattery">Optimización de batería</string>
     <string name="mithkaxPushServiceBatteryExempt">Sin restricciones</string>
     <string name="mithkaxPushServiceBatteryRestricted">Restringido</string>

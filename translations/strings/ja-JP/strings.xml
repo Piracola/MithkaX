@@ -4242,6 +4242,10 @@
     <string name="autoDownloadChatChannels">チャンネル</string>
     <string name="settingsResetDatabaseDone">データベースをリセットしました</string>
     <string name="settingsResetDatabaseFailed">一部のアカウントをリセットできませんでした。そのデータベースは変更されていません。</string>
+    <string name="mithkaxPushServiceBatterySection">バッテリー最適化</string>
+    <string name="mithkaxPushServiceBatteryNote">この除外がないと、画面を消した時点で Doze とメーカーの省電力機能が接続を切ります。</string>
+    <string name="mithkaxPushServiceErrorDetail">エラーの詳細</string>
+    <string name="mithkaxPushServiceErrorCopied">コピーしました</string>
     <string name="mithkaxPushServiceBattery">バッテリー最適化</string>
     <string name="mithkaxPushServiceBatteryExempt">制限なし</string>
     <string name="mithkaxPushServiceBatteryRestricted">制限あり</string>
