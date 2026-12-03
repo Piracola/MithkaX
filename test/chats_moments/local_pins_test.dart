@@ -339,22 +339,34 @@ void main() {
     // Two accounts are signed in and the first one is in front. The list below
     // belongs to the second: a folder is account-scoped, so its pin has to
     // reach that account's client even though another account owns the app's
-    // foreground.
-    final listSlot = TdClient.shared.addSlot();
-    final listClient = TdClient.shared.clientId(listSlot) ?? 0;
-    final frontSlot = TdClient.shared.addSlot();
-    final frontClient = TdClient.shared.clientId(frontSlot) ?? 0;
+    // foreground. A private client instance keeps the routing independent of
+    // every other test's slots in this file.
+    final prefs = await SharedPreferences.getInstance();
+    final client = TdClient.forTesting();
+    client.prepareForTesting(
+      prefs: prefs,
+      supportDir: supportDir.path,
+      bindings: _FakeBindings(),
+      queryOverride: (request, clientId) async => {'@type': 'ok'},
+    );
+    final listSlot = client.addSlot();
+    final listClient = client.clientId(listSlot) ?? 0;
+    final frontSlot = client.addSlot();
+    final frontClient = client.clientId(frontSlot) ?? 0;
+    expect(listClient, isNot(0));
     expect(listClient, isNot(frontClient));
-    TdClient.shared.debugSetActiveAccountForTesting(frontSlot, frontClient);
+    client.debugSetActiveAccountForTesting(frontSlot, frontClient);
 
     final served = <(String, int)>[];
-    TdClient.shared.debugSetQueryRecorder(
+    client.debugSetQueryRecorder(
       (request, clientId) =>
           served.add((request['@type'] as String? ?? '', clientId)),
     );
-    addTearDown(() => TdClient.shared.debugSetQueryRecorder(null));
 
-    final model = ChatListViewModel(accountSlot: listSlot);
+    final model = ChatListViewModel(
+      clientForTesting: client,
+      accountSlot: listSlot,
+    );
     addTearDown(model.dispose);
     model.meId = _accountUserId;
     // Rows land through the same ingestion the update stream uses; the pin

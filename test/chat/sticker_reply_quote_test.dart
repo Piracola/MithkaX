@@ -128,10 +128,15 @@ void main() {
     final stickerRect = tester.getRect(find.byType(TDImage).first);
     expect(quoteRect.bottom, lessThanOrEqualTo(stickerRect.top));
 
-    // A 120pt sticker would make a 120pt quote unreadable; the marker keeps a
-    // readable floor while never growing past the bubble lane. It is a thin
-    // rule + author/preview, not the filled reply card.
-    expect(quoteRect.width, greaterThanOrEqualTo(148));
+    // The marker is exactly as wide as the artwork: a wider floor hung the
+    // plate past the sticker's edge, and an incoming sticker's outside clock
+    // then closed on the plate instead of the sticker. It is a thin rule +
+    // author/preview, not the filled reply card.
+    expect(
+      quoteRect.width,
+      moreOrLessEquals(stickerRect.width, epsilon: 1),
+      reason: 'the reply marker never outgrows the sticker',
+    );
     // The sticker marker carries the same reply-header emoji scatter as the
     // filled quote panel: seven glyphs for a plain reply, clipped to the
     // panel and never changing its size.
