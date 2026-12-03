@@ -725,12 +725,14 @@ class _ChatJumpOrigin {
     required this.viewportOffset,
   });
 
-  /// Topmost fully visible row (or the closest partially visible one above it)
-  /// at the moment the jump was requested.
+  /// The message the reader jumped FROM — the row carrying the reply marker,
+  /// the replies pill or the link. exteraless calls it `returnToMessageId`.
   final int messageId;
 
-  /// That row's top in viewport-local pixels, restored as-is on return.
-  final double viewportOffset;
+  /// That row's top in viewport-local pixels, restored as-is on return. Null
+  /// when the row was not mounted (a page load may be about to replace it); the
+  /// return then lets the jump settle the row itself.
+  final double? viewportOffset;
 }
 
 class _ChatScrollSnapshot {
@@ -930,8 +932,6 @@ class _ChatViewState extends State<ChatView> {
   // Unlike the target generation, this survives a successful target clear so
 
   // post-layout corrections can still be cancelled by a newer user intent.
-
-  int _jumpOriginReturnGeneration = 0;
 
   /// Scroll offset when the drag that may abandon [_jumpOrigin] began. Null
 

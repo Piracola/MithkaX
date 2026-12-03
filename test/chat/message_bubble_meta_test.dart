@@ -83,7 +83,9 @@ void main() {
                 showChannelPostStats: true,
                 showSenderName: showSenderName,
                 showAvatar: showAvatar,
-                onOpenReply: onOpenReply,
+                onOpenReply: onOpenReply == null
+                    ? null
+                    : (messageId, _) => onOpenReply(messageId),
                 onOpenReplyInChat: onOpenReplyInChat,
               ),
             ),
@@ -390,7 +392,7 @@ void main() {
                 isGroup: true,
                 meId: 1,
                 onOpenImage: (message) {},
-                onOpenReply: (id) {},
+                onOpenReply: (id, _) {},
               ),
             ),
           ),

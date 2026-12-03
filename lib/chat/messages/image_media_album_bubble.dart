@@ -28,6 +28,7 @@ import 'message_channel_stats.dart';
 import 'message_direction.dart';
 import 'message_reaction_chips.dart';
 import 'message_reply_count_badge.dart';
+import 'message_reply_jump.dart';
 import 'mobile_message_text_selection.dart';
 import 'reply_quote_bar.dart';
 import 'telegram_rich_text.dart';
@@ -173,7 +174,7 @@ class ImageMediaAlbumBubble extends StatelessWidget {
   final ValueChanged<ChatMessage>? onOpenImage;
   final ValueChanged<ChatMessage>? onPlayVideo;
   final ValueChanged<ChatMessage>? onEditCaption;
-  final ValueChanged<int>? onOpenReply;
+  final MessageReplyJump? onOpenReply;
 
   /// Opens a quoted message that lives in another chat (see MessageBubble).
   final void Function(int chatId, int messageId, String? title)?
@@ -592,7 +593,7 @@ class ImageMediaAlbumBubble extends StatelessWidget {
                           );
                           return;
                         }
-                        onOpenReply?.call(_first.replyToMessageId!);
+                        onOpenReply?.call(_first.replyToMessageId!, _first.id);
                       },
               ),
             ),

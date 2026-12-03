@@ -79,6 +79,7 @@ import 'message_gram_envelope.dart';
 import 'message_link_menu.dart';
 import 'message_reaction_chips.dart';
 import 'message_reply_count_badge.dart';
+import 'message_reply_jump.dart';
 import 'message_special_content.dart';
 import 'message_swipe_reply.dart';
 import 'message_text_entity_runs.dart';
@@ -281,7 +282,7 @@ class MessageBubble extends StatelessWidget {
   final ValueChanged<ChatMessage>? onReply;
   final ValueChanged<ChatMessage>? onAvatarTap;
   final ValueChanged<ChatMessage>? onAvatarLongPress;
-  final ValueChanged<int>? onOpenReply;
+  final MessageReplyJump? onOpenReply;
 
   /// Opens a quoted message that lives in ANOTHER chat. TDLib's reply header
   /// carries `chat_id`; a channel post can quote a post elsewhere (or a
@@ -5426,7 +5427,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
               );
               return;
             }
-            bubble.onOpenReply?.call(targetId);
+            bubble.onOpenReply?.call(targetId, message.id);
           };
     final preview = (message.replyPreviewText ?? '').trim();
     final emojiId = _replySenderBackgroundEmojiId;
@@ -5564,7 +5565,7 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
               );
               return;
             }
-            bubble.onOpenReply?.call(targetId);
+            bubble.onOpenReply?.call(targetId, message.id);
           };
     final emojiId = _replySenderBackgroundEmojiId;
     final hasThumb = message.replyToImage != null;
