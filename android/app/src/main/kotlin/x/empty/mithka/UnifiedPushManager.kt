@@ -256,7 +256,9 @@ object UnifiedPushManager {
 
     private fun deliver(context: Context, payload: String) {
         if (PushServiceBridge.isEngineAttached()) {
-            PushServiceBridge.deliverPayload(payload)
+            PushServiceBridge.deliverPayload(payload) {
+                PushFallbackNotifier.post(context, payload)
+            }
         } else {
             PushFallbackNotifier.post(context, payload)
         }

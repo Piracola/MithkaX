@@ -48,6 +48,15 @@ class MithkaMessagingReceiver : BroadcastReceiver() {
         // its fields at the top level.
         val payload = data["p"]?.takeIf { it.isNotBlank() }
             ?: JSONObject(data as Map<*, *>).toString()
+        // With an engine attached TDLib fetches the message and posts the real
+        // notification, contents included. Posting the generic fallback as
+        // well is what produced two entries — one with text, one without.
+        if (PushServiceBridge.isEngineAttached()) {
+            PushServiceBridge.deliverPayload(payload) {
+                PushFallbackNotifier.post(app, payload)
+            }
+            return
+        }
         PushFallbackNotifier.post(app, payload)
     }
 

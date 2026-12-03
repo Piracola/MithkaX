@@ -205,14 +205,31 @@ class PushServiceBridge(
             }
         }
 
-        fun deliverPayload(payload: String) {
+        /**
+         * Hands a payload to the running engine. [onUndelivered] runs when no
+         * engine is attached or Dart has not installed its handler yet (a cold
+         * start still has a bridge but no listener): the caller then falls back
+         * to the native notification instead of losing the message.
+         */
+        fun deliverPayload(payload: String, onUndelivered: (() -> Unit)? = null) {
             onMain {
                 val bridge = current
                 if (bridge == null) {
                     Log.d(TAG, "Dropping push payload: Flutter engine is not attached")
+                    onUndelivered?.invoke()
                     return@onMain
                 }
-                bridge.channel.invokeMethod("pushPayload", payload)
+                bridge.channel.invokeMethod("pushPayload", payload, object : MethodChannel.Result {
+                    override fun success(result: Any?) = Unit
+
+                    override fun error(code: String, message: String?, details: Any?) {
+                        onUndelivered?.invoke()
+                    }
+
+                    override fun notImplemented() {
+                        onUndelivered?.invoke()
+                    }
+                })
             }
         }
 
