@@ -2464,31 +2464,28 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
   /// A channel post's comment row is part of the bubble, so the band wraps
   /// the composed bubble - comment row included - and therefore always hangs
   /// BELOW that row, never between the post body and it.
+  ///
+  /// The inline keyboard is NOT part of the bubble: it hangs under it (and
+  /// outside the combined comment card) with the highest priority — it keeps
+  /// its own full width, so nothing below it squeezes it — and the reaction
+  /// band hangs under it.
   Widget _withFloatingMeta(Widget body, bool outgoing, {bool meta = true}) {
     final withTick = _withDeliveryTick(body, outgoing, meta: meta);
-    // Order under the bubble: the inline keyboard hugs it, then reactions,
-    // then the counter band. The band is built last, so views/forwards and
-    // the edited pen always sit at the very bottom of a post.
-    final withButtons = message.buttonRows.isEmpty
-        ? withTick
-        : Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: outgoing
-                ? CrossAxisAlignment.end
-                : CrossAxisAlignment.start,
-            children: [
-              withTick,
-              const SizedBox(height: 6),
-              _buttonRows(outgoing),
-            ],
-          );
-    // Reactions ride the outside band now, with the counters and the edited
+    // Order under the bubble: the comment row (attached to the bubble), the
+    // inline keyboard, then reactions and the counter band.
+    var composed = _withCommentsOnly(withTick, outgoing);
+    if (message.buttonRows.isNotEmpty) {
+      composed = Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: outgoing
+            ? CrossAxisAlignment.end
+            : CrossAxisAlignment.start,
+        children: [composed, const SizedBox(height: 6), _buttonRows(outgoing)],
+      );
+    }
+    // Reactions ride the outside band, with the counters and the edited
     // pen: the bubble carries content, the band carries state.
-    return _withFloatingBand(
-      _withCommentsOnly(withButtons, outgoing),
-      outgoing,
-      meta: meta,
-    );
+    return _withFloatingBand(composed, outgoing, meta: meta);
   }
 
   /// The delivery tick of an own message, in the bubble's corner. The edited

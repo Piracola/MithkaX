@@ -466,6 +466,71 @@ void main() {
     },
   );
 
+  testWidgets('an inline keyboard hangs outside the post card, above the band', (
+    tester,
+  ) async {
+    final preferences = await SharedPreferences.getInstance();
+    final theme = ThemeController(preferences);
+    addTearDown(theme.dispose);
+    final post = message(viewCount: 12)
+      ..commentCount = 3
+      ..reactions = const [
+        MessageReaction(emoji: '👍', count: 1, chosen: false),
+      ]
+      ..buttonRows = const [
+        [
+          MessageButton(
+            text: 'Open',
+            type: 'inlineKeyboardButtonTypeCallback',
+            data: 'open',
+          ),
+        ],
+      ];
+    await tester.pumpWidget(
+      ChangeNotifierProvider<ThemeController>.value(
+        value: theme,
+        child: MaterialApp(
+          home: Scaffold(
+            body: Center(
+              child: MessageBubble(
+                message: post,
+                peerTitle: 'Channel',
+                isGroup: false,
+                meId: 1,
+                showChannelPostStats: true,
+                showCommentAttachment: true,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+
+    // The comment row turns the post into a combined card; the inline keyboard
+    // must hang UNDER that card, never inside it.
+    final card = tester.getRect(
+      find.byKey(const ValueKey('messageCombinedBubble-9')),
+    );
+    final button = tester.getRect(
+      find.byKey(const ValueKey('message-button-Open')),
+    );
+    final reactions = tester.getRect(
+      find.byKey(const ValueKey('reactionChip-9-emoji:👍')),
+    );
+    expect(
+      card.contains(button.center),
+      isFalse,
+      reason: 'the keyboard is outside the bubble and its comment card',
+    );
+    expect(button.top, greaterThanOrEqualTo(card.bottom - 0.5));
+    expect(
+      reactions.top,
+      greaterThanOrEqualTo(button.bottom - 0.5),
+      reason: 'reactions and the counter band hang under the keyboard',
+    );
+  });
+
   testWidgets('an incoming post keeps its reactions in the outside band', (
     tester,
   ) async {
