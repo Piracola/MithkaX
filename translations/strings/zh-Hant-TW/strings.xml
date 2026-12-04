@@ -3215,6 +3215,7 @@
     <string name="secretChatStartFailed">無法建立私密聊天：{value1}</string>
     <string name="secretChatStartMessage">私密聊天中的訊息經過端對端加密，只能在建立該聊天的裝置上閱讀。</string>
     <string name="secretChatStartTitle">開始私密聊天？</string>
+    <string name="secretChatSelfDestructTitle">閱後即焚</string>
     <string name="secretChatWaiting">正在等待私密聊天準備就緒…</string>
     <string name="sensitiveContentChoiceEnable">開啟</string>
     <string name="sensitiveContentChoiceKeepOff">保持關閉</string>

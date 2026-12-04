@@ -3226,6 +3226,7 @@
     <string name="secretChatStartFailed">Geheimer Chat konnte nicht erstellt werden: {value1}</string>
     <string name="secretChatStartMessage">Nachrichten in geheimen Chats sind Ende-zu-Ende-verschlüsselt und können nur auf den Geräten gelesen werden, auf denen sie erstellt wurden.</string>
     <string name="secretChatStartTitle">Geheimen Chat starten?</string>
+    <string name="secretChatSelfDestructTitle">Selbstzerstörungs-Timer</string>
     <string name="secretChatWaiting">Warten, bis der geheime Chat bereit ist…</string>
     <string name="sensitiveContentChoiceEnable">Einschalten</string>
     <string name="sensitiveContentChoiceKeepOff">Ausgeschaltet lassen</string>

@@ -3226,6 +3226,7 @@
     <string name="secretChatStartFailed">No se pudo crear el chat secreto: {value1}</string>
     <string name="secretChatStartMessage">Los mensajes de los chats secretos están cifrados de extremo a extremo y solo se pueden leer en los dispositivos donde se crearon.</string>
     <string name="secretChatStartTitle">¿Iniciar un chat secreto?</string>
+    <string name="secretChatSelfDestructTitle">Temporizador de autodestrucción</string>
     <string name="secretChatWaiting">Esperando a que el chat secreto esté listo…</string>
     <string name="sensitiveContentChoiceEnable">Activar</string>
     <string name="sensitiveContentChoiceKeepOff">Mantener desactivado</string>

@@ -3226,6 +3226,7 @@
     <string name="secretChatStartFailed">Impossible de créer la discussion secrète : {value1}</string>
     <string name="secretChatStartMessage">Les messages des discussions secrètes sont chiffrés de bout en bout et ne peuvent être lus que sur les appareils qui les ont créées.</string>
     <string name="secretChatStartTitle">Démarrer une discussion secrète ?</string>
+    <string name="secretChatSelfDestructTitle">Minuterie d’autodestruction</string>
     <string name="secretChatWaiting">En attente de la disponibilité de la discussion secrète…</string>
     <string name="sensitiveContentChoiceEnable">Activer</string>
     <string name="sensitiveContentChoiceKeepOff">Garder désactivé</string>

@@ -3226,6 +3226,7 @@
     <string name="secretChatStartFailed">Could not create secret chat: {value1}</string>
     <string name="secretChatStartMessage">Messages in secret chats are end-to-end encrypted and can only be read on the devices that created them.</string>
     <string name="secretChatStartTitle">Start a Secret Chat?</string>
+    <string name="secretChatSelfDestructTitle">Self-destruct timer</string>
     <string name="secretChatWaiting">Waiting for the secret chat to become ready…</string>
     <string name="sensitiveContentChoiceEnable">Turn On</string>
     <string name="sensitiveContentChoiceKeepOff">Keep Off</string>

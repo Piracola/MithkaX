@@ -536,6 +536,13 @@ class _ChatInfoViewState extends State<ChatInfoView> {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
               children: [
                 _topCard(),
+                // Telegram keeps a secret chat's lifetime in the chat profile,
+                // right below the peer card (nagram's settingsTimerRow), not
+                // buried in the ⋮ overflow: put it where the user looks first.
+                if (_vm.isSecretChat) ...[
+                  const SizedBox(height: 14),
+                  _secretChatTimerCard(),
+                ],
                 if (_vm.isGroup && !_vm.isChannel) ...[
                   const SizedBox(height: 14),
                   ChatInfoGroupDetailsCard(
@@ -1188,6 +1195,26 @@ class _ChatInfoViewState extends State<ChatInfoView> {
   int _gridColumnsForWidth(double width) =>
       (width / 70).floor().clamp(5, 12).toInt();
 
+  /// The secret-chat counterpart of Telegram's profile "Self-Destruct Timer"
+  /// row. The value is the encrypted message lifetime, so it uses the
+  /// seconds-to-a-week presets instead of the cloud chats' day presets.
+  Widget _secretChatTimerCard() {
+    return SettingsCard(
+      children: [
+        SettingsRow(
+          key: const ValueKey('chatInfoSecretSelfDestruct'),
+          title: AppStrings.t(AppStringKeys.secretChatSelfDestructTitle),
+          value: TDParse.formatDuration(_vm.autoDeleteTime),
+          leading: const SettingsLeadingIcon(icon: HeroAppIcons.clock),
+          onTap: _vm.canChangeAutoDelete ? _chooseAutoDelete : null,
+          showChevron: _vm.canChangeAutoDelete,
+          height: 52,
+          leadingInset: 14,
+        ),
+      ],
+    );
+  }
+
   Widget _togglesCard() {
     return SettingsCard(
       children: [
@@ -1214,15 +1241,19 @@ class _ChatInfoViewState extends State<ChatInfoView> {
           height: 52,
           leadingInset: 14,
         ),
-        const InsetDivider(leadingInset: 14),
-        SettingsRow(
-          title: AppStrings.t(AppStringKeys.chatInfoAutoDeleteMessages),
-          value: TDParse.formatDuration(_vm.autoDeleteTime),
-          onTap: _vm.canChangeAutoDelete ? _chooseAutoDelete : null,
-          showChevron: _vm.canChangeAutoDelete,
-          height: 52,
-          leadingInset: 14,
-        ),
+        // A secret chat carries its own dedicated timer card above the
+        // profile rows; the cloud auto-delete row must not duplicate it.
+        if (!_vm.isSecretChat) ...[
+          const InsetDivider(leadingInset: 14),
+          SettingsRow(
+            title: AppStrings.t(AppStringKeys.chatInfoAutoDeleteMessages),
+            value: TDParse.formatDuration(_vm.autoDeleteTime),
+            onTap: _vm.canChangeAutoDelete ? _chooseAutoDelete : null,
+            showChevron: _vm.canChangeAutoDelete,
+            height: 52,
+            leadingInset: 14,
+          ),
+        ],
         // Telegram §1.4 feature: the kept-message mirror ships only in
         // opted-in self-builds, and only while the master switch is on — with
         // recording off there is nothing to browse, so the entry and its
@@ -1334,7 +1365,11 @@ class _ChatInfoViewState extends State<ChatInfoView> {
                 child: Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    AppStrings.t(AppStringKeys.chatInfoAutoDeleteMessages),
+                    AppStrings.t(
+                      _vm.isSecretChat
+                          ? AppStringKeys.secretChatSelfDestructTitle
+                          : AppStringKeys.chatInfoAutoDeleteMessages,
+                    ),
                     style: AppTextStyle.callout(
                       context.colors.textSecondary,
                     ).copyWith(fontWeight: AppTextWeight.semibold),
@@ -1342,20 +1377,35 @@ class _ChatInfoViewState extends State<ChatInfoView> {
                 ),
               ),
               const SettingsDivider(),
-              for (final option in options)
-                SettingsRow(
-                  key: ValueKey('chatInfoAutoDeleteOption-${option.$2}'),
-                  title: option.$1,
-                  showChevron: false,
-                  trailing: _vm.autoDeleteTime == option.$2
-                      ? AppIcon(
-                          HeroAppIcons.check,
-                          size: AppIconSize.lg,
-                          color: AppTheme.brand,
-                        )
-                      : null,
-                  onTap: () => Navigator.of(sheetContext).pop(option.$2),
+              // Nine lifetimes do not fit every phone (and the sheet is also
+              // used on short desktop windows): scroll the rows instead of
+              // letting the panel overflow below the screen.
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (final option in options)
+                        SettingsRow(
+                          key: ValueKey(
+                            'chatInfoAutoDeleteOption-${option.$2}',
+                          ),
+                          title: option.$1,
+                          showChevron: false,
+                          trailing: _vm.autoDeleteTime == option.$2
+                              ? AppIcon(
+                                  HeroAppIcons.check,
+                                  size: AppIconSize.lg,
+                                  color: AppTheme.brand,
+                                )
+                              : null,
+                          onTap: () =>
+                              Navigator.of(sheetContext).pop(option.$2),
+                        ),
+                    ],
+                  ),
                 ),
+              ),
             ],
           ),
         ),

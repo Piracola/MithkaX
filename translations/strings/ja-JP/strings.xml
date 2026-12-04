@@ -3215,6 +3215,7 @@
     <string name="secretChatStartFailed">シークレットチャットを作成できませんでした: {value1}</string>
     <string name="secretChatStartMessage">シークレットチャットのメッセージはエンドツーエンドで暗号化され、作成した端末でのみ読むことができます。</string>
     <string name="secretChatStartTitle">シークレットチャットを開始しますか？</string>
+    <string name="secretChatSelfDestructTitle">自壊タイマー</string>
     <string name="secretChatWaiting">シークレットチャットの準備ができるまで待機しています…</string>
     <string name="sensitiveContentChoiceEnable">オンにする</string>
     <string name="sensitiveContentChoiceKeepOff">オフのまま</string>

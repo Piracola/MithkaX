@@ -3140,6 +3140,7 @@ abstract final class AppStringKeys {
       'savedMessagesClearFinalQuestion';
   static const savedMessagesClearQuestion = 'savedMessagesClearQuestion';
   static const secretChatClosed = 'secretChatClosed';
+  static const secretChatSelfDestructTitle = 'secretChatSelfDestructTitle';
   static const secretChatStart = 'secretChatStart';
   static const secretChatStartFailed = 'secretChatStartFailed';
   static const secretChatStartMessage = 'secretChatStartMessage';

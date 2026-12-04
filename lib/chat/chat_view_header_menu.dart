@@ -254,8 +254,12 @@ extension _ChatViewHeaderMenu on _ChatViewState {
       if (canChangeAutoDelete)
         AppMenuAction(
           key: 'auto-delete',
-          label: AppStrings.t(AppStringKeys.chatInfoAutoDeleteMessages),
-          icon: HeroAppIcons.clock,
+          label: AppStrings.t(
+            _vm.isSecretChat
+                ? AppStringKeys.secretChatSelfDestructTitle
+                : AppStringKeys.chatInfoAutoDeleteMessages,
+          ),
+          icon: _vm.isSecretChat ? HeroAppIcons.lock : HeroAppIcons.clock,
           // Same split as mute: the lengths are a page of this card, not a
           // sheet over it.
           children: [
