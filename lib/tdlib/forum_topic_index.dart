@@ -492,6 +492,11 @@ class ForumTopicIndex extends ChangeNotifier {
     switch (object.type) {
       case 'updateNewMessage':
         _observeNewMessage(slot, object.obj('message'));
+      case 'updateMessageSendSucceeded':
+        // A settled send is a new newest message too. TDLib may deliver the
+        // positive id only through this update, so the topic's cached anchor,
+        // preview ordering and persistence have to follow it.
+        _observeNewMessage(slot, object.obj('message'));
       case 'updateForumTopic':
         _observeForumTopic(
           slot,

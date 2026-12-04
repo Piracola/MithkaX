@@ -1103,6 +1103,69 @@ extension ChatViewModelHeaderTopics on ChatViewModel {
     notifyListeners();
   }
 
+  /// Folds a single message into the topic rows.
+  ///
+  /// Both a live arrival and a settled send move the same fields; the update
+  /// type only decides which stream carried the message.
+  void _foldTopicMessageRow(Map<String, dynamic>? raw) {
+    if (raw == null || raw.int64('chat_id') != chatId) return;
+    final message = _parseMessage(raw);
+    if (message == null) return;
+    final topicRef = raw.obj('topic_id');
+    // A message outside any topic belongs to General (id 1) — but only
+    // in a real forum. A bot topic chat has no General topic and every
+    // one of its messages carries an explicit topic reference, so a
+    // missing one is unattributable traffic, not General.
+    final topicId = topicRef?.type == 'messageTopicForum'
+        ? topicRef?.integer('forum_topic_id')
+        : isForum
+        ? 1
+        : null;
+    if (topicId == null) return;
+    final index = forumTopics.indexWhere((topic) => topic.id == topicId);
+    if (index < 0) {
+      // Traffic in a topic the page predates: ask TDLib for its identity
+      // so the tab strip and topic list gain it without a reload.
+      _requestForumTopicInfo(topicId);
+      return;
+    }
+    final topic = forumTopics[index];
+    if (topic.lastMessageId != 0 &&
+        (message.date < topic.lastMessageDate ||
+            message.id < topic.lastMessageId)) {
+      return;
+    }
+    forumTopics[index] = ForumTopicOption(
+      id: topic.id,
+      name: topic.name,
+      iconCustomEmojiId: topic.iconCustomEmojiId,
+      iconColor: topic.iconColor,
+      unreadCount: topic.unreadCount,
+      isMuted: topic.isMuted,
+      isPinned: topic.isPinned,
+      isGeneral: topic.isGeneral,
+      isClosed: topic.isClosed,
+      creatorId: topic.creatorId,
+      lastPreview: message.text.trim(),
+      lastSender: _topicPreviewSender(topic.id, message),
+      lastMessageDate: message.date,
+      lastMessageId: message.id,
+    );
+    // The strip orders by newest activity: move the topic now instead of
+    // waiting for the index notification, so a live update that reaches
+    // this pane first cannot paint the old order.
+    forumTopics = orderForumTopics(
+      forumTopics,
+      isPinned: (option) => option.isPinned,
+      lastMessageId: (option) => option.lastMessageId,
+    );
+    notifyListeners();
+    unawaited(_resolveTopicPreviewSenders([message]));
+    // New traffic can cross the 12-message or other-user boundary of the
+    // creator deletion carve-out.
+    _invalidateCreatorDeletionForTopic(topicId);
+  }
+
   /// Folds live updates into the topic rows so previews, pins, closes and
   /// renames move without a full getForumTopics round-trip. Runs for every
   /// update of this chat — including topics other than the open transcript.
@@ -1110,63 +1173,14 @@ extension ChatViewModelHeaderTopics on ChatViewModel {
     if (!supportsTopics) return;
     switch (update.type) {
       case 'updateNewMessage':
-        final raw = update.obj('message');
-        if (raw?.int64('chat_id') != chatId) return;
-        final message = _parseMessage(raw!);
-        if (message == null) return;
-        final topicRef = raw.obj('topic_id');
-        // A message outside any topic belongs to General (id 1) — but only
-        // in a real forum. A bot topic chat has no General topic and every
-        // one of its messages carries an explicit topic reference, so a
-        // missing one is unattributable traffic, not General.
-        final topicId = topicRef?.type == 'messageTopicForum'
-            ? topicRef?.integer('forum_topic_id')
-            : isForum
-            ? 1
-            : null;
-        if (topicId == null) return;
-        final index = forumTopics.indexWhere((topic) => topic.id == topicId);
-        if (index < 0) {
-          // Traffic in a topic the page predates: ask TDLib for its identity
-          // so the tab strip and topic list gain it without a reload.
-          _requestForumTopicInfo(topicId);
-          return;
-        }
-        final topic = forumTopics[index];
-        if (topic.lastMessageId != 0 &&
-            (message.date < topic.lastMessageDate ||
-                message.id < topic.lastMessageId)) {
-          return;
-        }
-        forumTopics[index] = ForumTopicOption(
-          id: topic.id,
-          name: topic.name,
-          iconCustomEmojiId: topic.iconCustomEmojiId,
-          iconColor: topic.iconColor,
-          unreadCount: topic.unreadCount,
-          isMuted: topic.isMuted,
-          isPinned: topic.isPinned,
-          isGeneral: topic.isGeneral,
-          isClosed: topic.isClosed,
-          creatorId: topic.creatorId,
-          lastPreview: message.text.trim(),
-          lastSender: _topicPreviewSender(topic.id, message),
-          lastMessageDate: message.date,
-          lastMessageId: message.id,
-        );
-        // The strip orders by newest activity: move the topic now instead of
-        // waiting for the index notification, so a live update that reaches
-        // this pane first cannot paint the old order.
-        forumTopics = orderForumTopics(
-          forumTopics,
-          isPinned: (option) => option.isPinned,
-          lastMessageId: (option) => option.lastMessageId,
-        );
-        notifyListeners();
-        unawaited(_resolveTopicPreviewSenders([message]));
-        // New traffic can cross the 12-message or other-user boundary of the
-        // creator deletion carve-out.
-        _invalidateCreatorDeletionForTopic(topicId);
+        _foldTopicMessageRow(update.obj('message'));
+
+      case 'updateMessageSendSucceeded':
+        // A send that TDLib settles after the send request returns only
+        // arrives as this update; without folding it the topic's row keeps
+        // the old preview and order even though the transcript shows the
+        // message.
+        _foldTopicMessageRow(update.obj('message'));
 
       case 'updateForumTopic':
         if (update.int64('chat_id') != chatId) return;
