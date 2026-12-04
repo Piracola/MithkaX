@@ -213,8 +213,9 @@ class _ChatListViewState extends State<ChatListView>
   OverlayEntry? _desktopChatMenuEntry;
   OverlayEntry? _desktopPlusMenuEntry;
 
-  // Tapping a row's trailing metadata starts multi-select. Rows toggle
-  // membership, and the header becomes a command bar over the selected set.
+  // Tapping or holding a row's trailing metadata starts multi-select. Rows
+  // toggle membership, and the header becomes a command bar over the selected
+  // set.
   final Set<int> _selectedChatIds = {};
   bool _selectionMode = false;
 

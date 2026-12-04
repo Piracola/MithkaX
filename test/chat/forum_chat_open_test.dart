@@ -104,6 +104,13 @@ void main() {
         updates: updates.stream,
       ),
     );
+    // These fixtures exercise the server topic snapshot; declare the
+    // connection ready so the header may read it (an unknown state is treated
+    // as offline and the cached topic page wins instead).
+    updates.add({
+      '@type': 'updateConnectionState',
+      'state': {'@type': 'connectionStateReady'},
+    });
   });
   tearDownAll(() async {
     await TdClient.shared.closeProxy();

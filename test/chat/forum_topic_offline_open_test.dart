@@ -91,6 +91,14 @@ void main() {
             case 'getForumTopicHistory':
             case 'getMessageThreadHistory':
               topicRequests.add(type);
+              if (type == 'getForumTopicHistory') {
+                return {
+                  '@type': 'messages',
+                  'messages': [
+                    _rawMessage(500, _topicId, 'server newest in topic'),
+                  ],
+                };
+              }
               throw Exception('offline');
             case 'getChatHistory':
               if (request['only_local'] == true) {
@@ -195,4 +203,26 @@ void main() {
       expect(localFromMessageIds, isNotEmpty);
     },
   );
+
+  test('an online latest page still uses the server topic history', () async {
+    updates.add({
+      '@type': 'updateConnectionState',
+      'state': {'@type': 'connectionStateReady'},
+    });
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    final model = ChatViewModel(
+      chatId: _chatId,
+      title: 'Topic bot',
+      markReadOnOpen: false,
+      forumTopicId: _topicId,
+    );
+    addTearDown(model.dispose);
+    model.isForum = false;
+
+    final loaded = await model.loadLatestHistory();
+    expect(loaded, isTrue);
+    expect(topicRequests, contains('getForumTopicHistory'));
+    expect(model.messages.map((message) => message.id), [500]);
+  });
 }

@@ -254,7 +254,7 @@ class ChatRowView extends StatelessWidget {
     if (onSelect == null) return row;
 
     // Keep an edge target even with no metadata. The widgets above also
-    // handle taps wherever the visible text and badges actually end up.
+    // handle taps and holds wherever the visible text and badges land.
     final trailingWidth = math.max(
       48.0,
       metrics.timeBelow
