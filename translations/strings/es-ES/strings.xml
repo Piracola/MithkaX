@@ -4005,6 +4005,7 @@
     <string name="updateNewVersionFound">Nueva versión disponible</string>
     <string name="updateOpenReleasePage">Abrir versiones</string>
     <string name="updateProgressOfTotal">{value1} de {value2}</string>
+    <string name="updateDownloadRetrying">Conexión interrumpida: reintentando ({value1})…</string>
     <string name="updateStageDownloading">Descargando…</string>
     <string name="updateStageExtracting">Descomprimiendo…</string>
     <string name="updateStageStaging">Preparando el reinicio…</string>

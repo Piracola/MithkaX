@@ -3740,6 +3740,7 @@ abstract final class AppStringKeys {
   static const translationTelegram = 'translationTelegram';
   static const updateAction = 'updateAction';
   static const updateDownloadingTitle = 'updateDownloadingTitle';
+  static const updateDownloadRetrying = 'updateDownloadRetrying';
   static const updateInstallAction = 'updateInstallAction';
   static const updateLater = 'updateLater';
   static const updateManagedInstall = 'updateManagedInstall';

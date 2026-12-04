@@ -2133,6 +2133,18 @@ class ChatListViewModel extends ChangeNotifier {
     ChatSummary chat, {
     ChatDeleteScope scope = ChatDeleteScope.self,
   }) async {
+    // A secret chat has no "delete for me" history operation: TDLib's
+    // deleteChatHistory(revoke: true) only flushes the encrypted messages and
+    // leaves the dialog in the list, which is why deleting one looked dead.
+    // deleteChat discards the encryption (messages.discardEncryption) and
+    // removes the conversation from both sides.
+    if (chat.kind == ChatKind.secret) {
+      await _client.query({'@type': 'deleteChat', 'chat_id': chat.id});
+      // Secret chat cancellation happens inside TDLib; removing the row here
+      // keeps the list honest even if the closing update arrives late.
+      _client.emitLocalUpdate(chatLeftLocalUpdate(chat.id));
+      return;
+    }
     final leavesChat = shouldLeaveBeforeDeletingChat(chat.kind, scope);
     if (leavesChat) {
       await leaveChatAndRemoveFromList(

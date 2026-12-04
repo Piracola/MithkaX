@@ -1500,10 +1500,9 @@ extension ChatViewModelHeaderTopics on ChatViewModel {
       await _client.query({
         '@type': 'setChatMessageAutoDeleteTime',
         'chat_id': chatId,
-        'message_auto_delete_time': {
-          '@type': 'messageAutoDeleteTime',
-          'time': seconds,
-        },
+        // The per-chat field is a plain int32 in TDLib; only the account-wide
+        // default (setDefaultMessageAutoDeleteTime) takes the object form.
+        'message_auto_delete_time': seconds,
       });
     } catch (_) {
       messageAutoDeleteTime = previous;

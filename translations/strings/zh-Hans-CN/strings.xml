@@ -3992,6 +3992,7 @@
     <string name="updateNewVersionFound">发现新版本</string>
     <string name="updateOpenReleasePage">打开发布页</string>
     <string name="updateProgressOfTotal">{value1} / {value2}</string>
+    <string name="updateDownloadRetrying">网络中断，正在重试（{value1}）…</string>
     <string name="updateStageDownloading">正在下载…</string>
     <string name="updateStageExtracting">正在解压…</string>
     <string name="updateStageStaging">准备重启…</string>

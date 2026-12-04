@@ -4005,6 +4005,7 @@
     <string name="updateNewVersionFound">New Version Available</string>
     <string name="updateOpenReleasePage">Open Releases</string>
     <string name="updateProgressOfTotal">{value1} of {value2}</string>
+    <string name="updateDownloadRetrying">Connection lost — retrying ({value1})…</string>
     <string name="updateStageDownloading">Downloading…</string>
     <string name="updateStageExtracting">Unpacking…</string>
     <string name="updateStageStaging">Preparing to restart…</string>
