@@ -2116,35 +2116,36 @@ class _ChatListViewState extends State<ChatListView>
 
   Widget _chatFolderRail() => AnimatedBuilder(
     animation: _folderDrag,
-    builder: (context, _) => ChatFolderRail(
-      filters: _model.filters,
-      showUnreadBadges: context.watch<ThemeController>().showFolderUnreadBadges,
-      badgeOverflowMode: context
-          .watch<ThemeController>()
-          .unreadBadgeOverflowMode,
-      roundUnreadCounts: context.watch<ThemeController>().roundUnreadCounts,
-      selectedFolderId: _model.selectedFilter.folderId,
-      highlights: {
-        for (final filter in _model.filters)
-          filter.folderId: _folderTabHighlight(
-            selected: filter.folderId == _model.selectedFilter.folderId,
-            peeked: filter.folderId == _folderPeek?.folderId,
-          ),
-      },
-      onSelect: _selectFilter,
-      onMenu: (filter) => unawaited(
-        _showFolderMenu(
-          filter,
-          _folderTabRect(
-            (_foldersInSideRail
-                    ? _sideFolderKeys
-                    : _folderTabKeys)[filter.folderId] ??
-                GlobalKey(),
+    builder: (context, _) {
+      final theme = context.watch<ThemeController>();
+      return ChatFolderRail(
+        filters: _model.filters,
+        showUnreadBadges: theme.showFolderUnreadBadges,
+        badgeOverflowMode: theme.unreadBadgeOverflowMode,
+        roundUnreadCounts: theme.roundUnreadCounts,
+        selectedFolderId: _model.selectedFilter.folderId,
+        highlights: {
+          for (final filter in _model.filters)
+            filter.folderId: _folderTabHighlight(
+              selected: filter.folderId == _model.selectedFilter.folderId,
+              peeked: filter.folderId == _folderPeek?.folderId,
+            ),
+        },
+        onSelect: _selectFilter,
+        onMenu: (filter) => unawaited(
+          _showFolderMenu(
+            filter,
+            _folderTabRect(
+              (_foldersInSideRail
+                      ? _sideFolderKeys
+                      : _folderTabKeys)[filter.folderId] ??
+                  GlobalKey(),
+            ),
           ),
         ),
-      ),
-      keyForFolder: (id) => _sideFolderKeys.putIfAbsent(id, GlobalKey.new),
-    ),
+        keyForFolder: (id) => _sideFolderKeys.putIfAbsent(id, GlobalKey.new),
+      );
+    },
   );
 
   /// The edit-mode header (exteraless's dialog action mode bar): close button,
