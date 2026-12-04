@@ -13,7 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../support/l10n_fixtures.dart';
 
 /// Regression for the missing self-destruct entry: a secret chat's profile
-/// must lead with the timer row (nagram's settingsTimerRow), not bury it in
+/// must lead with the timer row directly below the peer card, not bury it in
 /// the generic auto-delete toggle card.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

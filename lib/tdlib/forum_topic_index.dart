@@ -547,6 +547,7 @@ class ForumTopicIndex extends ChangeNotifier {
     // is what [topicsFor] orders by.
     final orderChanged = next.lastMessageId > previous.lastMessageId;
     topics[topicId] = next;
+    _persistFromMemory(slot, chatId);
     if (displayChanged || orderChanged) notifyListeners();
   }
 
@@ -586,6 +587,7 @@ class ForumTopicIndex extends ChangeNotifier {
     // over-counts.
     final displayChanged = next != previous;
     topics[topicId] = next;
+    _persistFromMemory(slot, chatId);
     if (displayChanged) notifyListeners();
   }
 
@@ -669,6 +671,7 @@ class ForumTopicIndex extends ChangeNotifier {
     // keeps a later stale page from regressing the read position.
     final displayChanged = next != previous;
     topics[topicId] = next;
+    _persistFromMemory(slot, chatId);
     if (displayChanged) notifyListeners();
   }
 
@@ -709,6 +712,7 @@ class ForumTopicIndex extends ChangeNotifier {
     }
     if (entry.unreadCount == restoreCount) return true;
     topics![topicId] = entry.copyWith(unreadCount: _nonNegative(restoreCount));
+    _persistFromMemory(slot, chatId);
     notifyListeners();
     return true;
   }
@@ -728,7 +732,10 @@ class ForumTopicIndex extends ChangeNotifier {
       );
       changed = true;
     }
-    if (changed) notifyListeners();
+    if (changed) {
+      _persistFromMemory(slot, chatId);
+      notifyListeners();
+    }
     return changed;
   }
 

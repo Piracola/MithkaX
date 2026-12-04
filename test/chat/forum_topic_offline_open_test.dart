@@ -106,12 +106,18 @@ void main() {
                   (request['from_message_id'] as num?)?.toInt() ?? 0,
                 );
                 final from = (request['from_message_id'] as num?)?.toInt() ?? 0;
+                final offset = (request['offset'] as num?)?.toInt() ?? 0;
+                final limit = (request['limit'] as num?)?.toInt() ?? 100;
+                // TDLib returns newest-first. A negative offset asks for the
+                // anchor plus newer rows; zero asks for the anchor and older.
+                final page = offset < 0
+                    ? history.where((raw) => (raw['id'] as int) >= from)
+                    : history.where(
+                        (raw) => from == 0 || (raw['id'] as int) <= from,
+                      );
                 return {
                   '@type': 'messages',
-                  'messages': [
-                    for (final raw in history)
-                      if (from == 0 || (raw['id'] as int) <= from) raw,
-                  ],
+                  'messages': page.take(limit).toList(),
                 };
               }
               throw Exception('offline');
@@ -203,6 +209,61 @@ void main() {
       expect(localFromMessageIds, isNotEmpty);
     },
   );
+
+  test('an offline page around a message walks toward newer rows', () async {
+    final model = ChatViewModel(
+      chatId: _chatId,
+      title: 'Topic bot',
+      markReadOnOpen: false,
+      forumTopicId: _topicId,
+    );
+    addTearDown(model.dispose);
+    model.isForum = false;
+
+    final loaded = await model.loadAroundMessage(
+      200,
+      onlyLocal: true,
+      scrollToTarget: false,
+    );
+    expect(loaded, isTrue);
+    final ids = model.messages.map((message) => message.id).toList();
+    expect(
+      ids,
+      containsAll([200, 300]),
+      reason: 'a negative offset asks for the anchor and newer rows',
+    );
+    expect(
+      ids,
+      isNot(contains(100)),
+      reason: 'a newer-page request must not walk back past the anchor',
+    );
+  });
+
+  test('live topic state lands on disk for the next offline launch', () async {
+    updates.add({
+      '@type': 'updateNewMessage',
+      'message': _rawMessage(350, _topicId, 'live in topic'),
+    });
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+
+    final live = ForumTopicIndex.shared.entryFor(0, _chatId, _topicId);
+    expect(live?.lastMessageId, 350);
+    expect(live?.unreadCount, 1);
+
+    // Simulate a restart: drop memory, reload only from SharedPreferences.
+    final prefs = await SharedPreferences.getInstance();
+    ForumTopicIndex.shared.clear();
+    ForumTopicIndex.shared.initialize(prefs);
+    // Opening a chat hydrates its page from disk; entryFor reads that page.
+    ForumTopicIndex.shared.topicsFor(0, _chatId);
+    final restored = ForumTopicIndex.shared.entryFor(0, _chatId, _topicId);
+    expect(
+      restored?.lastMessageId,
+      350,
+      reason: 'a live arrival must not wait for the next topic page to persist',
+    );
+    expect(restored?.unreadCount, 1);
+  });
 
   test('an online latest page still uses the server topic history', () async {
     updates.add({

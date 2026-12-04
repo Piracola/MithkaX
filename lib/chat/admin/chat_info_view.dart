@@ -537,8 +537,8 @@ class _ChatInfoViewState extends State<ChatInfoView> {
               children: [
                 _topCard(),
                 // Telegram keeps a secret chat's lifetime in the chat profile,
-                // right below the peer card (nagram's settingsTimerRow), not
-                // buried in the ⋮ overflow: put it where the user looks first.
+                // right below the peer card, not buried in the ⋮ overflow:
+                // put it where the user looks first.
                 if (_vm.isSecretChat) ...[
                   const SizedBox(height: 14),
                   _secretChatTimerCard(),

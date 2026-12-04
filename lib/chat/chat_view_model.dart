@@ -245,16 +245,14 @@ class ChatViewModel extends ChangeNotifier {
     } catch (_) {
       // Keep the thread form for builds that answer it, then fall back to the
       // local database so an offline topic still shows its cached messages.
+      // A successful thread page is authoritative even when it is empty: an
+      // empty topic or the end of history must not be re-read from stale local
+      // rows (which would duplicate messages and never clear `_hasOlderHistory`).
       try {
-        final thread = await _client.query(
-          forumTopicThreadHistoryRequest(scoped),
-        );
-        if ((thread.objects('messages') ?? const <Map<String, dynamic>>[])
-            .isNotEmpty) {
-          return thread;
-        }
-      } catch (_) {}
-      return _localTopicHistory(scoped);
+        return await _client.query(forumTopicThreadHistoryRequest(scoped));
+      } catch (_) {
+        return _localTopicHistory(scoped);
+      }
     }
   }
 
@@ -295,6 +293,8 @@ class ChatViewModel extends ChangeNotifier {
       if (anchor > 0) from = anchor;
     }
 
+    final requestedOffset = (request['offset'] as num?)?.toInt() ?? 0;
+
     Future<Map<String, dynamic>> walk(int start) async {
       var cursor = start;
       final collected = <int, Map<String, dynamic>>{};
@@ -333,6 +333,54 @@ class ChatViewModel extends ChangeNotifier {
         'messages': messages,
       };
     }
+
+    /// Walks toward newer messages.
+    ///
+    /// `loadNewer` and `loadAroundMessage` ask with a negative offset, which
+    /// TDLib answers with the anchor plus that many newer rows. A local page
+    /// must walk in the same direction; the backward [walk] would return the
+    /// read boundary and older rows, and `loadNewer` would never reach cached
+    /// messages above the window.
+    Future<Map<String, dynamic>> walkForward(int start) async {
+      var cursor = start;
+      final collected = <int, Map<String, dynamic>>{};
+      for (var page = 0; page < 12 && collected.length < limit; page++) {
+        final response = await _client.query({
+          '@type': 'getChatHistory',
+          'chat_id': request['chat_id'],
+          'from_message_id': cursor,
+          // The anchor plus up to 100 newer rows; -offset must be <= limit.
+          'offset': -100,
+          'limit': 100,
+          'only_local': true,
+        });
+        final raws =
+            response.objects('messages') ?? const <Map<String, dynamic>>[];
+        if (raws.isEmpty) break;
+        for (final raw in topicMessagesInHistoryPage(
+          raws,
+          forumTopicId: topicId,
+          isForum: isForum,
+        )) {
+          final id = raw.int64('id') ?? raw.integer('id') ?? 0;
+          if (id != 0) collected.putIfAbsent(id, () => raw);
+          if (collected.length >= limit) break;
+        }
+        final newest = raws.first;
+        final newestId = newest.int64('id') ?? newest.integer('id') ?? 0;
+        // No newer row means the window reached the latest local message.
+        if (newestId == 0 || newestId <= cursor) break;
+        cursor = newestId;
+      }
+      final messages = collected.values.toList();
+      return {
+        '@type': 'messages',
+        'total_count': messages.length,
+        'messages': messages,
+      };
+    }
+
+    if (requestedOffset < 0 && from != 0) return walkForward(from);
 
     if (from != 0) {
       try {
