@@ -464,6 +464,10 @@
     <string name="appearanceCacheFiles">Cache Files</string>
     <string name="appearanceCacheRefreshed">Refreshed</string>
     <string name="appearanceCapUnreadCountAt99">Cap unread count at 99+</string>
+    <string name="appearanceOpenLastFolder">Open Last Folder on Launch</string>
+    <string name="appearanceOpenLastFolderHint">Return to the folder you left instead of the first folder</string>
+    <string name="appearanceRoundUnreadCounts">Round Unread Numbers</string>
+    <string name="appearanceRoundUnreadCountsHint">Show 4777 as 4.7K</string>
     <string name="appearanceChatFolders">Chat Folders</string>
     <string name="appearanceChatFoldersHidden">Do Not Display</string>
     <string name="appearanceChatFoldersMenu">Top-right Folder</string>

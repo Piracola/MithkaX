@@ -464,6 +464,10 @@
     <string name="appearanceCacheFiles">Cache-Dateien</string>
     <string name="appearanceCacheRefreshed">Aktualisiert</string>
     <string name="appearanceCapUnreadCountAt99">Ungelesen bei 99+ begrenzen</string>
+    <string name="appearanceOpenLastFolder">Letzten Ordner beim Start öffnen</string>
+    <string name="appearanceOpenLastFolderHint">Beim Start zum zuletzt verwendeten Ordner statt zum ersten zurückkehren</string>
+    <string name="appearanceRoundUnreadCounts">Ungelesen-Zahlen runden</string>
+    <string name="appearanceRoundUnreadCountsHint">4777 als 4.7K anzeigen</string>
     <string name="appearanceChatFolders">Chatordner</string>
     <string name="appearanceChatFoldersHidden">Nicht anzeigen</string>
     <string name="appearanceChatFoldersMenu">Ordner oben rechts</string>

@@ -709,6 +709,11 @@ abstract final class AppStringKeys {
   static const appearanceCacheFiles = 'appearanceCacheFiles';
   static const appearanceCacheRefreshed = 'appearanceCacheRefreshed';
   static const appearanceCapUnreadCountAt99 = 'appearanceCapUnreadCountAt99';
+  static const appearanceOpenLastFolder = 'appearanceOpenLastFolder';
+  static const appearanceOpenLastFolderHint = 'appearanceOpenLastFolderHint';
+  static const appearanceRoundUnreadCounts = 'appearanceRoundUnreadCounts';
+  static const appearanceRoundUnreadCountsHint =
+      'appearanceRoundUnreadCountsHint';
   static const appearanceChatFolders = 'appearanceChatFolders';
   static const appearanceChatFoldersHidden = 'appearanceChatFoldersHidden';
   static const appearanceChatFoldersMenu = 'appearanceChatFoldersMenu';

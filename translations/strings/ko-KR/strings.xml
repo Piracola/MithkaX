@@ -464,6 +464,10 @@
     <string name="appearanceCacheFiles">캐시 파일</string>
     <string name="appearanceCacheRefreshed">새로 고침됨</string>
     <string name="appearanceCapUnreadCountAt99">읽지 않음 수 99+ 제한</string>
+    <string name="appearanceOpenLastFolder">시작 시 마지막 폴더 열기</string>
+    <string name="appearanceOpenLastFolderHint">첫 번째 폴더 대신 마지막으로 있던 폴더로 돌아갑니다</string>
+    <string name="appearanceRoundUnreadCounts">읽지 않음 숫자 반올림</string>
+    <string name="appearanceRoundUnreadCountsHint">4777을 4.7K로 표시</string>
     <string name="appearanceChatFolders">채팅 폴더</string>
     <string name="appearanceChatFoldersHidden">표시 안 함</string>
     <string name="appearanceChatFoldersMenu">오른쪽 위 폴더</string>

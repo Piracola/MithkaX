@@ -464,6 +464,10 @@
     <string name="appearanceCacheFiles">缓存文件</string>
     <string name="appearanceCacheRefreshed">已刷新</string>
     <string name="appearanceCapUnreadCountAt99">未读数上限 99+</string>
+    <string name="appearanceOpenLastFolder">启动时打开上次的分组</string>
+    <string name="appearanceOpenLastFolderHint">回到上次离开时所在的分组，而不是第一个分组</string>
+    <string name="appearanceRoundUnreadCounts">未读数字舍入</string>
+    <string name="appearanceRoundUnreadCountsHint">将 4777 显示为 4.7K</string>
     <string name="appearanceChatFolders">聊天分组</string>
     <string name="appearanceChatFoldersHidden">不显示</string>
     <string name="appearanceChatFoldersMenu">右上角文件夹</string>

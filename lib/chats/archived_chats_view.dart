@@ -299,7 +299,9 @@ class _ArchivedChatsViewState extends State<ArchivedChatsView> {
   /// its local dialog query and its server search to the folder the screen was
   /// opened from — so the archive carries its own field to find them.
   void _openSearch() {
-    unawaited(AppHaptics.tap());
+    // The archive's search and settings are plain navigation surfaces; the
+    // reference client fires no haptic for them. The pull-down reveal keeps
+    // its tick, the entries behind it do not.
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => const SearchView(scope: ChatSearchScope.archive),
@@ -320,7 +322,6 @@ class _ArchivedChatsViewState extends State<ArchivedChatsView> {
 
   /// exteraless's ArchiveSettingsActivity, reached from the archive's action bar.
   void _openArchiveSettings() {
-    unawaited(AppHaptics.tap());
     final hasFolders = widget.model.filters.any(
       (filter) => !filter.isAll && filter.folderId != null,
     );

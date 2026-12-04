@@ -2121,6 +2121,7 @@ class _ChatListViewState extends State<ChatListView>
       badgeOverflowMode: context
           .watch<ThemeController>()
           .unreadBadgeOverflowMode,
+      roundUnreadCounts: context.watch<ThemeController>().roundUnreadCounts,
       selectedFolderId: _model.selectedFilter.folderId,
       highlights: {
         for (final filter in _model.filters)
@@ -2287,7 +2288,7 @@ class _ChatListViewState extends State<ChatListView>
     final c = context.colors;
     final theme = context.watch<ThemeController>();
     final showBadges = theme.showFolderUnreadBadges;
-    final badgeOverflow = theme.unreadBadgeOverflowMode;
+    final formatBadge = theme.formatUnreadCount;
     final selectedFolderId = _model.selectedFilter.folderId;
     // The strip scrolls horizontally, so its height is fixed; grow it with the
     // label that sits above the selection indicator.
@@ -2322,7 +2323,7 @@ class _ChatListViewState extends State<ChatListView>
                 tabHeight: tabHeight,
                 selectedFolderId: selectedFolderId,
                 showBadges: showBadges,
-                badgeOverflow: badgeOverflow,
+                formatBadge: formatBadge,
                 c: c,
               ),
             ],
@@ -2337,7 +2338,7 @@ class _ChatListViewState extends State<ChatListView>
     required double tabHeight,
     required int? selectedFolderId,
     required bool showBadges,
-    required UnreadBadgeOverflowMode badgeOverflow,
+    required String Function(int count) formatBadge,
     required AppColors c,
   }) {
     final selected = filter.folderId == selectedFolderId;
@@ -2394,7 +2395,7 @@ class _ChatListViewState extends State<ChatListView>
                         filter.unreadChatCount > 0) ...[
                       const SizedBox(width: 5),
                       FolderUnreadBadge(
-                        label: badgeOverflow.format(filter.unreadChatCount),
+                        label: formatBadge(filter.unreadChatCount),
                         accent: filter.hasUnmutedUnread,
                       ),
                     ],

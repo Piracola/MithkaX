@@ -15,9 +15,13 @@ extension ChatViewModelHeaderTopics on ChatViewModel {
     }
     if (_chatOpenWorkIsStale) return;
     if (isForumTopicTranscript) {
-      final topic = await _loadForumTopic();
+      // getForumTopic is a server read. Offline it never answers, and awaiting
+      // it used to hold the whole transcript at its loading state; paint from
+      // the cached topic page instead and keep the locally cached messages.
+      final topic = _accountIsOnline ? await _loadForumTopic() : null;
       if (_chatOpenWorkIsStale) return;
       chat = forumTopicChatSnapshot(chat, topic);
+      if (topic == null) _applyIndexedTopicReadState(chat);
     }
     peerTitle = chat.str('title') ?? peerTitle;
     _messageSenderFromChat = chat.obj('message_sender_id');
