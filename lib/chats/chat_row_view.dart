@@ -138,10 +138,10 @@ class ChatRowView extends StatelessWidget {
         : GestureDetector(
             behavior: HitTestBehavior.opaque,
             excludeFromSemantics: true,
-            // Tap and long press both start edit mode: the trailing column is
-            // where the reader reaches for time/pin/mute, and holding it must
-            // not fall through to the row's peek preview.
-            onTap: onSelect,
+            // Holding the trailing column starts edit mode: it is where the
+            // reader reaches for time/pin/mute, and a hold must not fall
+            // through to the row's peek preview. A plain tap is left to the
+            // row, which opens the chat.
             onLongPress: onSelect,
             child: child,
           );
@@ -279,7 +279,6 @@ class ChatRowView extends StatelessWidget {
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               excludeFromSemantics: true,
-              onTap: onSelect,
               onLongPress: onSelect,
             ),
           ),

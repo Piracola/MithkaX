@@ -105,20 +105,35 @@ void main() {
   }, variant: _mobilePlatforms);
 
   testWidgets(
-    'tapping the timestamp selects the chat; ordinary taps toggle membership',
+    'tapping the timestamp opens the chat; holding it selects',
     (tester) async {
-      await pumpChatList(tester, updates);
+      final opened = <int>[];
+      await pumpChatList(
+        tester,
+        updates,
+        onChatSelected: (selection) => opened.add(selection.chatId),
+      );
       final timestamp = find.text(DateText.listLabel(10));
       await tester.tapAt(tester.getCenter(timestamp));
       await tester.pumpAndSettle();
+      expect(opened, [101], reason: 'a plain tap must still open the chat');
       expect(
         find.byKey(const ValueKey('chat-list-preview-card')),
         findsNothing,
       );
       expect(
         find.byKey(const ValueKey('chat-list-selection-header')),
+        findsNothing,
+        reason: 'a plain tap must not enter edit mode',
+      );
+
+      // A hold on the same time starts edit mode instead.
+      await tester.longPressAt(tester.getCenter(timestamp));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('chat-list-selection-header')),
         findsOneWidget,
-        reason: 'tapping the timestamp must enter edit mode',
+        reason: 'holding the timestamp must enter edit mode',
       );
       expect(find.text('1'), findsWidgets);
       expect(
@@ -181,7 +196,7 @@ void main() {
   }, variant: _mobilePlatforms);
 
   testWidgets(
-    'a body tap opens the chat; the empty trailing edge still selects it',
+    'a body or trailing tap opens the chat; only a hold selects',
     (tester) async {
       final opened = <int>[];
       await pumpChatList(
@@ -192,22 +207,36 @@ void main() {
       await tester.tapAt(rowBodyCenter(tester, 'Chat 2'));
       await tester.pumpAndSettle();
       expect(opened, [102]);
+      await tester.tapAt(rowTrailingCenter(tester, 'Chat 2'));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('chat-list-selection-header')),
+        findsNothing,
+        reason: 'a trailing tap opens the chat instead of selecting it',
+      );
+      expect(opened, [102, 102]);
       await _selectFromTrailing(tester, 'Chat 2');
       expect(
         find.byKey(const ValueKey('chat-list-selection-header')),
         findsOneWidget,
       );
       expect(find.text('1'), findsWidgets);
-      expect(opened, [102], reason: 'a trailing tap must not open the chat');
+      expect(opened, [102, 102], reason: 'a trailing hold selects');
       await _dispose(tester);
     },
     variant: _mobilePlatforms,
   );
 
   testWidgets(
-    'the leftmost trailing counter selects an undated row',
+    'a tap on the leftmost trailing counter opens the undated chat',
     (tester) async {
-      await pumpChatList(tester, updates, withUnreadActivity: true);
+      final opened = <int>[];
+      await pumpChatList(
+        tester,
+        updates,
+        withUnreadActivity: true,
+        onChatSelected: (selection) => opened.add(selection.chatId),
+      );
       final counter = tester.getCenter(
         find.byKey(const ValueKey('chat-row-unread-mention')),
       );
@@ -221,7 +250,16 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         find.byKey(const ValueKey('chat-list-selection-header')),
+        findsNothing,
+        reason: 'a tap on the counter opens the chat',
+      );
+      expect(opened, [102]);
+      await tester.longPressAt(counter);
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('chat-list-selection-header')),
         findsOneWidget,
+        reason: 'a hold on the counter still enters edit mode',
       );
       await _dispose(tester);
     },
@@ -229,12 +267,26 @@ void main() {
   );
 
   testWidgets(
-    'a timestamp moved below the preview remains tappable',
+    'a timestamp moved below the preview opens the chat on tap',
     (tester) async {
-      await pumpChatList(tester, updates, width: 300);
+      final opened = <int>[];
+      await pumpChatList(
+        tester,
+        updates,
+        width: 300,
+        onChatSelected: (selection) => opened.add(selection.chatId),
+      );
       final timestamp = tester.getCenter(find.text(DateText.listLabel(10)));
       expect(timestamp.dx, lessThan(170), reason: 'the date moved to the body');
       await tester.tapAt(timestamp);
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('chat-list-selection-header')),
+        findsNothing,
+        reason: 'a plain tap opens the chat even when the time moved',
+      );
+      expect(opened, [101]);
+      await tester.longPressAt(timestamp);
       await tester.pumpAndSettle();
       expect(
         find.byKey(const ValueKey('chat-list-selection-header')),
@@ -590,7 +642,7 @@ void main() {
 }
 
 Future<void> _selectFromTrailing(WidgetTester tester, String title) async {
-  await tester.tapAt(rowTrailingCenter(tester, title));
+  await tester.longPressAt(rowTrailingCenter(tester, title));
   await tester.pumpAndSettle();
 }
 
