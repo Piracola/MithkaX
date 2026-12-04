@@ -47,7 +47,6 @@ import '../components/toast.dart';
 import '../components/ui_components.dart';
 import '../contacts/add_people_view.dart';
 import '../contacts/create_group_view.dart';
-import '../platform/adaptive_platform.dart' show isTouchTargetPlatform;
 import '../profile/emoji_status_picker.dart';
 import '../security/local_app_lock_controller.dart';
 import '../settings/chat_folder_management_view.dart';
@@ -66,6 +65,7 @@ import 'chat_delete_policy.dart';
 import 'chat_folder_tab_menu.dart';
 import 'chat_folder_tag_controller.dart';
 import 'chat_list_preview.dart';
+import 'chat_list_search_pill.dart';
 import 'chat_list_view_model.dart';
 import 'chat_removal_actions.dart';
 import 'chat_row_metrics.dart';
@@ -108,8 +108,7 @@ class ChatListView extends StatefulWidget {
 
 class _ChatListViewState extends State<ChatListView>
     with TickerProviderStateMixin {
-  static const _searchPillExtent =
-      AppSpacing.md + AppMetric.searchHeight + AppSpacing.sm;
+  static const _searchPillExtent = ChatListSearchMetrics.pillExtent;
 
   final ChatListViewModel _model = ChatListViewModel(
     selectFirstFilterOnLoad: true,
@@ -2430,127 +2429,22 @@ class _ChatListViewState extends State<ChatListView>
 
   // MARK: - Search
 
-  // Measure the same inherited font, locale and OS scaler as the visible
-  // placeholder. The default remains 33pt; accessibility and tall custom fonts
-  // grow the visual and its scroll allocation together instead of clipping.
-  double _touchSearchVisualHeight() {
-    final style = AppTextStyle.forSystemBoldTextMeasurement(
-      DefaultTextStyle.of(context).style.merge(const TextStyle(fontSize: 16)),
-      boldText: MediaQuery.boldTextOf(context),
-    );
-    final painter = TextPainter(
-      text: TextSpan(
-        text: AppStringKeys.topicChatSearch.l10n(context),
-        style: style,
-      ),
-      textDirection: Directionality.of(context),
-      textScaler: MediaQuery.textScalerOf(context),
-      locale: Localizations.maybeLocaleOf(context),
-      maxLines: 1,
-    )..layout();
-    final height = math.max(AppMetric.chatSearchHeight(), painter.height + 8);
-    painter.dispose();
-    return height;
-  }
-
-  double _searchSlotExtent() =>
-      isTouchTargetPlatform() && !widget.desktopSidebar
-      ? math.max(_searchPillExtent, _touchSearchVisualHeight() + 17)
-      : _searchPillExtent;
+  // The pill's geometry lives with the pill: the archive draws the same one,
+  // so measuring here would let the two screens drift.
+  double _searchSlotExtent() => ChatListSearchMetrics.slotExtent(
+    context,
+    desktopSidebar: widget.desktopSidebar,
+  );
 
   Widget _searchPill() {
-    final c = context.colors;
-    if (isTouchTargetPlatform() && !widget.desktopSidebar) {
-      return Container(
-        key: const ValueKey('chat-list-inline-search'),
-        color: c.listHeaderTint,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: GestureDetector(
-          key: const ValueKey('chat-list-search-hit'),
-          behavior: HitTestBehavior.opaque,
-          onTap: () => Navigator.of(
-            context,
-          ).push(MaterialPageRoute(builder: (_) => const SearchView())),
-          child: SizedBox(
-            height: _searchSlotExtent(),
-            child: Center(
-              child: Container(
-                key: const ValueKey('chat-list-search-visual'),
-                height: _touchSearchVisualHeight(),
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-                decoration: BoxDecoration(
-                  color: c.searchFill,
-                  borderRadius: BorderRadius.circular(AppRadius.card),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    AppIcon(
-                      HeroAppIcons.magnifyingGlass,
-                      size: AppMetric.chatSearchIcon(),
-                      color: c.textTertiary,
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Flexible(
-                      child: Text(
-                        AppStringKeys.topicChatSearch.l10n(context),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontSize: 16, color: c.textTertiary),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      );
-    }
-    final search = GestureDetector(
-      onTap: () => Navigator.of(
-        context,
-      ).push(MaterialPageRoute(builder: (_) => const SearchView())),
-      child: Container(
-        height: AppMetric.searchHeight,
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
-        decoration: BoxDecoration(
-          color: c.searchFill,
-          borderRadius: BorderRadius.circular(AppRadius.control),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            AppIcon(
-              HeroAppIcons.magnifyingGlass,
-              size: AppMetric.searchIcon,
-              color: c.textTertiary,
-            ),
-            const SizedBox(width: AppSpacing.sm),
-            Text(
-              AppStringKeys.topicChatSearch.l10n(context),
-              style: TextStyle(
-                fontSize: isTouchTargetPlatform() ? 16 : AppTextSize.callout,
-                color: c.textTertiary,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
     if (!widget.desktopSidebar) {
-      return Container(
-        key: const ValueKey('chat-list-inline-search'),
-        color: c.listHeaderTint,
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.lg,
-          AppSpacing.md,
-          AppSpacing.lg,
-          AppSpacing.sm,
-        ),
-        child: search,
+      return ChatListSearchPill(
+        onTap: () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const SearchView())),
       );
     }
+    final c = context.colors;
     final theme = context.watch<ThemeController>();
     final showFolder =
         theme.chatFolderDisplayMode == ChatFolderDisplayMode.menu &&

@@ -4249,6 +4249,8 @@
     <string name="mithkaxPushServiceBatteryExempt">不受限制</string>
     <string name="mithkaxPushServiceBatteryRestricted">受限制</string>
     <string name="archiveSettingsTitle">封存設定</string>
+    <string name="archiveSearchPlaceholder">在封存中搜尋</string>
+    <string name="archiveSettingsRetry">重試</string>
     <string name="archiveSettingsOpen">封存設定</string>
     <string name="archiveSettingsUnmutedChats">未設為靜音的聊天</string>
     <string name="archiveSettingsUnmutedChatsAlways">一律保留在封存中</string>

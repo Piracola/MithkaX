@@ -1628,6 +1628,35 @@ class _SearchViewState extends State<SearchView> {
 
   bool get _archiveScope => widget.scope == ChatSearchScope.archive;
 
+  /// The scope tag beside the field: it names the search as the archive's
+  /// instead of offering public discovery, which the archive scope excludes.
+  Widget _archiveTag() {
+    return Container(
+      key: const ValueKey('search-archive-tag'),
+      height: 24,
+      padding: const EdgeInsets.symmetric(horizontal: 9),
+      decoration: BoxDecoration(
+        color: AppTheme.brand.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AppIcon(HeroAppIcons.archiveBox, size: 12, color: AppTheme.brand),
+          const SizedBox(width: 5),
+          Text(
+            AppStringKeys.chatListArchive.l10n(context),
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: AppTextWeight.medium,
+              color: AppTheme.brand,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<ChatSummary?> _fetchRecentChat(int id) async {
     try {
       return TDParse.chat(
@@ -1798,7 +1827,9 @@ class _SearchViewState extends State<SearchView> {
                                 color: c.textPrimary,
                               ),
                               placeholder: AppStrings.t(
-                                AppStringKeys.topicChatSearch,
+                                _archiveScope
+                                    ? AppStringKeys.archiveSearchPlaceholder
+                                    : AppStringKeys.topicChatSearch,
                               ),
                               placeholderStyle: TextStyle(
                                 fontSize: isTouchTargetPlatform() ? 16 : 15,
@@ -1830,29 +1861,32 @@ class _SearchViewState extends State<SearchView> {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () {
-                      _focus.unfocus();
-                      Navigator.of(context).push(
-                        CupertinoPageRoute(
-                          builder: (_) =>
-                              PublicDiscoveryView(initialQuery: _query),
-                        ),
-                      );
-                    },
-                    child: SizedBox(
-                      width: 34,
-                      height: 34,
-                      child: Center(
-                        child: AppIcon(
-                          HeroAppIcons.globe,
-                          size: 21,
-                          color: AppTheme.brand,
+                  if (_archiveScope)
+                    _archiveTag()
+                  else
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () {
+                        _focus.unfocus();
+                        Navigator.of(context).push(
+                          CupertinoPageRoute(
+                            builder: (_) =>
+                                PublicDiscoveryView(initialQuery: _query),
+                          ),
+                        );
+                      },
+                      child: SizedBox(
+                        width: 34,
+                        height: 34,
+                        child: Center(
+                          child: AppIcon(
+                            HeroAppIcons.globe,
+                            size: 21,
+                            color: AppTheme.brand,
+                          ),
                         ),
                       ),
                     ),
-                  ),
                 ],
               ),
             ),
@@ -2092,6 +2126,9 @@ class _SearchViewState extends State<SearchView> {
   }
 
   Widget _tabBar() {
+    // The archive lists dialogs only: exteraless's archive search has no
+    // message, media or people sections to switch to.
+    if (_archiveScope) return const SizedBox.shrink();
     final c = context.colors;
     return Container(
       height: 44,

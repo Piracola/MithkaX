@@ -23,6 +23,7 @@ import '../platform/system_ui.dart';
 import '../tdlib/td_models.dart';
 import '../theme/app_theme.dart';
 import 'archive_settings_view.dart';
+import 'chat_list_search_pill.dart';
 import 'chat_list_view.dart' show ChatListSelectionHighlight;
 import 'chat_list_view_model.dart';
 import 'chat_row_view.dart';
@@ -261,6 +262,7 @@ class _ArchivedChatsViewState extends State<ArchivedChatsView> {
         body: Column(
           children: [
             if (selectionMode) _selectionHeader(context) else _normalHeader(),
+            if (!selectionMode) _archiveSearchPill(),
             Expanded(child: _chatsList(context, selectionMode: selectionMode)),
           ],
         ),
@@ -305,6 +307,17 @@ class _ArchivedChatsViewState extends State<ArchivedChatsView> {
     );
   }
 
+  /// The search entry above the archive's rows.
+  ///
+  /// The main list draws the same pill; this one names the archive as its scope
+  /// so the field says what it searches before it is opened.
+  Widget _archiveSearchPill() => ChatListSearchPill(
+    key: const ValueKey('archived-chats-search'),
+    keyPrefix: 'archived-chats',
+    placeholderKey: AppStringKeys.archiveSearchPlaceholder,
+    onTap: _openSearch,
+  );
+
   /// exteraless's ArchiveSettingsActivity, reached from the archive's action bar.
   void _openArchiveSettings() {
     unawaited(AppHaptics.tap());
@@ -313,7 +326,10 @@ class _ArchivedChatsViewState extends State<ArchivedChatsView> {
     );
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => ArchiveSettingsView(showFolderChats: hasFolders),
+        builder: (_) => ArchiveSettingsView(
+          showFolderChats: hasFolders,
+          accountSlot: widget.model.accountSlot,
+        ),
       ),
     );
   }
@@ -403,13 +419,6 @@ class _ArchivedChatsViewState extends State<ArchivedChatsView> {
                         : AppTextStyle.title(c.textPrimary),
                   ),
                 ),
-                _headerAction(
-                  key: const ValueKey('archived-chats-search'),
-                  icon: HeroAppIcons.magnifyingGlass,
-                  semanticLabel: AppStringKeys.topicChatSearch,
-                  onTap: _openSearch,
-                ),
-                const SizedBox(width: AppSpacing.xs),
                 _headerAction(
                   key: const ValueKey('archived-chats-settings'),
                   icon: HeroAppIcons.gear,

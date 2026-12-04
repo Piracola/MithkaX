@@ -145,4 +145,26 @@ void main() {
       reason: 'the archive scope lists archived chats, not the main list',
     );
   });
+
+  testWidgets('the archive search names its scope and drops the other tabs', (
+    tester,
+  ) async {
+    await pumpSearch(tester, scope: ChatSearchScope.archive);
+
+    expect(find.byKey(const ValueKey('search-archive-tag')), findsOneWidget);
+    expect(
+      find.text('Mini Apps'),
+      findsNothing,
+      reason: 'the archive searches dialogs only, so the tab bar is gone',
+    );
+  });
+
+  testWidgets('the main list search keeps the discovery button and tabs', (
+    tester,
+  ) async {
+    await pumpSearch(tester, scope: ChatSearchScope.main);
+
+    expect(find.byKey(const ValueKey('search-archive-tag')), findsNothing);
+    expect(find.text('Mini Apps'), findsOneWidget);
+  });
 }

@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:mithka/l10n/app_localizations.dart';
 
 import '../components/app_icons.dart';
+import '../components/app_interactive_surface.dart';
 import '../components/toast.dart';
 import '../components/ui_components.dart';
 import '../tdlib/json_helpers.dart';
@@ -24,6 +25,7 @@ class ArchiveSettingsView extends StatefulWidget {
     super.key,
     this.showBackButton = true,
     this.showFolderChats = true,
+    this.accountSlot,
   });
 
   final bool showBackButton;
@@ -31,6 +33,11 @@ class ArchiveSettingsView extends StatefulWidget {
   /// exteraless hides the folder switch when the account has no folders beyond
   /// All: there is nothing for it to keep archived.
   final bool showFolderChats;
+
+  /// The account whose archive this page was opened from. Settings are
+  /// per-account, so the read must not follow the app's active account when the
+  /// user switched away with the archive still open.
+  final int? accountSlot;
 
   @override
   State<ArchiveSettingsView> createState() => _ArchiveSettingsViewState();
@@ -45,6 +52,7 @@ class _ArchiveSettingsViewState extends State<ArchiveSettingsView> {
   /// this page does not own.
   Map<String, dynamic>? _settings;
   bool _loading = true;
+  bool _failed = false;
 
   @override
   void initState() {
@@ -52,20 +60,51 @@ class _ArchiveSettingsViewState extends State<ArchiveSettingsView> {
     _load();
   }
 
+  Future<Map<String, dynamic>> _read() {
+    final request = {'@type': 'getGlobalPrivacySettings'};
+    final slot = widget.accountSlot;
+    return slot == null
+        ? TdClient.shared.query(request)
+        : TdClient.shared.queryForSlot(request, slot);
+  }
+
   Future<void> _load() async {
-    try {
-      final response = await TdClient.shared.query({
-        '@type': 'getGlobalPrivacySettings',
-      });
-      if (!mounted) return;
+    if (mounted) {
       setState(() {
-        _settings = Map<String, dynamic>.from(response);
-        _loading = false;
+        _loading = true;
+        _failed = false;
       });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() => _loading = false);
-      showToast(context, AppStringKeys.archiveSettingsLoadFailed);
+    }
+    // Reading the switches is one network round trip to Telegram. A client
+    // that just woke up, or a single transient error, should not tell the user
+    // their archive settings are unreadable — but a page that renders the
+    // server's switches as all-off would be lying, so a second failure gets an
+    // explicit error state instead.
+    for (var attempt = 0; attempt < 2; attempt++) {
+      try {
+        final response = await _read();
+        if (!mounted) return;
+        setState(() {
+          _settings = Map<String, dynamic>.from(response);
+          _loading = false;
+        });
+        return;
+      } catch (error) {
+        debugPrint(
+          'ArchiveSettingsView: read failed '
+          '(attempt ${attempt + 1}): $error',
+        );
+        if (!mounted) return;
+        if (attempt == 0) {
+          await Future<void>.delayed(const Duration(milliseconds: 400));
+          if (!mounted) return;
+          continue;
+        }
+        setState(() {
+          _loading = false;
+          _failed = true;
+        });
+      }
     }
   }
 
@@ -100,6 +139,8 @@ class _ArchiveSettingsViewState extends State<ArchiveSettingsView> {
               padding: EdgeInsets.only(top: AppSpacing.xxl),
               child: Center(child: CircularProgressIndicator()),
             )
+          : _failed
+          ? _error()
           : SettingsListView(
               children: [
                 _section(
@@ -129,6 +170,56 @@ class _ArchiveSettingsViewState extends State<ArchiveSettingsView> {
                 ),
               ],
             ),
+    );
+  }
+
+  /// The read failed twice: say so instead of drawing three switches that
+  /// would read as "off" for a server state nobody looked at.
+  Widget _error() {
+    final c = context.colors;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.xxl,
+        AppSpacing.section * 2,
+        AppSpacing.xxl,
+        AppSpacing.xxl,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          AppIcon(
+            HeroAppIcons.exclamationCircle,
+            size: AppIconSize.xl,
+            color: c.textTertiary,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Text(
+            AppStringKeys.archiveSettingsLoadFailed.l10n(context),
+            textAlign: TextAlign.center,
+            style: AppTextStyle.callout(c.textSecondary),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          AppInteractiveSurface(
+            key: const ValueKey('archive-settings-retry'),
+            semanticLabel: AppStringKeys.archiveSettingsRetry.l10n(context),
+            onTap: _load,
+            borderRadius: BorderRadius.circular(AppRadius.control),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.lg,
+                vertical: AppSpacing.sm,
+              ),
+              child: Text(
+                AppStringKeys.archiveSettingsRetry.l10n(context),
+                style: AppTextStyle.callout(
+                  AppTheme.brand,
+                  weight: AppTextWeight.medium,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 

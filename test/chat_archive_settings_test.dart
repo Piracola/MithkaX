@@ -40,6 +40,7 @@ void main() {
   final writes = <Map<String, dynamic>>[];
   var serverSettings = _privacySettings();
   var refuseWrites = false;
+  var readFailures = 0;
 
   setUpAll(() {
     L10nFixtures.load().install();
@@ -55,6 +56,10 @@ void main() {
             case 'getMe':
               return {'@type': 'user', 'id': 1, 'first_name': 'Me'};
             case 'getGlobalPrivacySettings':
+              if (readFailures > 0) {
+                readFailures--;
+                throw StateError('privacy settings unavailable');
+              }
               return serverSettings;
             case 'setGlobalPrivacySettings':
               if (refuseWrites) throw StateError('refused');
@@ -78,6 +83,7 @@ void main() {
   setUp(() {
     writes.clear();
     refuseWrites = false;
+    readFailures = 0;
     serverSettings = _privacySettings();
   });
 
@@ -186,6 +192,40 @@ void main() {
     );
   });
 
+  testWidgets('a transient read failure is retried, not reported', (
+    tester,
+  ) async {
+    // One failed round trip is the engine waking up, not a broken account.
+    readFailures = 1;
+    await pumpSettings(tester);
+
+    expect(find.byKey(const ValueKey('archive-settings-retry')), findsNothing);
+    expect(
+      switchValue(tester, 'archive-settings-unmuted'),
+      isTrue,
+      reason: 'the retry read the server after the first attempt failed',
+    );
+  });
+
+  testWidgets('an unreadable server state never renders as all-off switches', (
+    tester,
+  ) async {
+    readFailures = 2;
+    await pumpSettings(tester);
+
+    expect(find.byKey(const ValueKey('archive-settings-unmuted')), findsNothing);
+    expect(find.byKey(const ValueKey('archive-settings-retry')), findsOneWidget);
+
+    // The retry button reads again; this time the server answers.
+    await tester.tap(find.byKey(const ValueKey('archive-settings-retry')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pumpAndSettle();
+
+    expect(switchValue(tester, 'archive-settings-unmuted'), isTrue);
+    expect(find.byKey(const ValueKey('archive-settings-retry')), findsNothing);
+  });
+
   testWidgets('the archive header opens its own search and settings', (
     tester,
   ) async {
@@ -215,17 +255,27 @@ void main() {
 
     expect(find.byKey(const ValueKey('archived-chats-search')), findsOneWidget);
     expect(
+      find.byKey(const ValueKey('archived-chats-inline-search')),
+      findsOneWidget,
+      reason: 'the archive carries the same search pill the main list does',
+    );
+    expect(
       find.byKey(const ValueKey('archived-chats-settings')),
       findsOneWidget,
     );
 
-    await tester.tap(find.byKey(const ValueKey('archived-chats-search')));
+    await tester.tap(find.byKey(const ValueKey('archived-chats-search-hit')));
     await tester.pumpAndSettle();
     final search = tester.widget<SearchView>(find.byType(SearchView));
     expect(
       search.scope,
       ChatSearchScope.archive,
       reason: 'the archive opens its own scoped search',
+    );
+    expect(
+      find.byKey(const ValueKey('search-archive-tag')),
+      findsOneWidget,
+      reason: 'the opened search names itself as the archive search',
     );
 
     tester.state<NavigatorState>(find.byType(Navigator).first).pop();

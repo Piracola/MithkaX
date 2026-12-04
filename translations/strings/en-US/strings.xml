@@ -4267,6 +4267,8 @@
     <string name="mithkaxPushServiceBatteryExempt">Unrestricted</string>
     <string name="mithkaxPushServiceBatteryRestricted">Restricted</string>
     <string name="archiveSettingsTitle">Archive Settings</string>
+    <string name="archiveSearchPlaceholder">Search archive</string>
+    <string name="archiveSettingsRetry">Retry</string>
     <string name="archiveSettingsOpen">Archive settings</string>
     <string name="archiveSettingsUnmutedChats">Unmuted chats</string>
     <string name="archiveSettingsUnmutedChatsAlways">Always keep archived</string>

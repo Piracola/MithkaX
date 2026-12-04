@@ -4267,6 +4267,8 @@
     <string name="mithkaxPushServiceBatteryExempt">Sans restriction</string>
     <string name="mithkaxPushServiceBatteryRestricted">Restreint</string>
     <string name="archiveSettingsTitle">Paramètres de l’archive</string>
+    <string name="archiveSearchPlaceholder">Rechercher dans l’archive</string>
+    <string name="archiveSettingsRetry">Réessayer</string>
     <string name="archiveSettingsOpen">Paramètres de l’archive</string>
     <string name="archiveSettingsUnmutedChats">Discussions non muettes</string>
     <string name="archiveSettingsUnmutedChatsAlways">Toujours conserver dans l’archive</string>

@@ -4267,6 +4267,8 @@
     <string name="mithkaxPushServiceBatteryExempt">Uneingeschränkt</string>
     <string name="mithkaxPushServiceBatteryRestricted">Eingeschränkt</string>
     <string name="archiveSettingsTitle">Archiv-Einstellungen</string>
+    <string name="archiveSearchPlaceholder">Archiv durchsuchen</string>
+    <string name="archiveSettingsRetry">Wiederholen</string>
     <string name="archiveSettingsOpen">Archiv-Einstellungen</string>
     <string name="archiveSettingsUnmutedChats">Nicht stummgeschaltete Chats</string>
     <string name="archiveSettingsUnmutedChatsAlways">Immer im Archiv behalten</string>
