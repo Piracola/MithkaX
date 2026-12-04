@@ -31,13 +31,6 @@ class PushServiceSection extends StatefulWidget {
 
 class _PushServiceSectionState extends State<PushServiceSection>
     with WidgetsBindingObserver {
-  static const _kindOrder = [
-    PushServiceKind.inApp,
-    PushServiceKind.fcm,
-    PushServiceKind.microG,
-    PushServiceKind.unifiedPush,
-  ];
-
   final PushServiceSettings _settings = PushServiceSettings.shared;
   final PushServiceStatus _status = PushServiceStatus.shared;
   final BatteryOptimizationStatus _battery = BatteryOptimizationStatus.shared;
@@ -120,7 +113,7 @@ class _PushServiceSectionState extends State<PushServiceSection>
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
         child: SettingsCard(
           children: [
-            for (final kind in _kindOrder)
+            for (final kind in availablePushServiceKinds())
               SettingsRow(
                 key: ValueKey('mithkax-push-kind-${kind.name}'),
                 title: _label(kind),
