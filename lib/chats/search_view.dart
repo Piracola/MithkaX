@@ -1626,33 +1626,53 @@ class _SearchViewState extends State<SearchView> {
     });
   }
 
-  bool get _archiveScope => widget.scope == ChatSearchScope.archive;
+  bool get _archiveScope => _vm.scope == ChatSearchScope.archive;
+
+  /// Turns this archive-scoped search into the ordinary one in place.
+  ///
+  /// The archive tag is a label, not a control, so a hold on it is the hidden
+  /// way back to the main list's search: the placeholder, the discovery button
+  /// and every section request (chat list, message search) switch with it.
+  void _switchToMainScope() {
+    if (!_archiveScope) return;
+    _vm.scope = ChatSearchScope.main;
+    // Drop the archive's results and retire their in-flight runs before the
+    // main query starts, so an older page can never land on the new scope.
+    _vm.clearTabs(SearchTab.values);
+    setState(() {});
+    _vm.search(_query, _tab);
+    unawaited(_loadHistory());
+  }
 
   /// The scope tag beside the field: it names the search as the archive's
   /// instead of offering public discovery, which the archive scope excludes.
   Widget _archiveTag() {
-    return Container(
+    return GestureDetector(
       key: const ValueKey('search-archive-tag'),
-      height: 24,
-      padding: const EdgeInsets.symmetric(horizontal: 9),
-      decoration: BoxDecoration(
-        color: AppTheme.brand.withValues(alpha: 0.14),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          AppIcon(HeroAppIcons.archiveBox, size: 12, color: AppTheme.brand),
-          const SizedBox(width: 5),
-          Text(
-            AppStringKeys.chatListArchive.l10n(context),
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: AppTextWeight.medium,
-              color: AppTheme.brand,
+      behavior: HitTestBehavior.opaque,
+      onLongPress: _switchToMainScope,
+      child: Container(
+        height: 24,
+        padding: const EdgeInsets.symmetric(horizontal: 9),
+        decoration: BoxDecoration(
+          color: AppTheme.brand.withValues(alpha: 0.14),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AppIcon(HeroAppIcons.archiveBox, size: 12, color: AppTheme.brand),
+            const SizedBox(width: 5),
+            Text(
+              AppStringKeys.chatListArchive.l10n(context),
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: AppTextWeight.medium,
+                color: AppTheme.brand,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
