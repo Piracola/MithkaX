@@ -146,23 +146,39 @@ void main() {
   );
 
   testWidgets(
-    'holding the trailing area opens peek instead of multi-select',
+    'holding the trailing area starts multi-select, not the peek',
     (tester) async {
       await pumpChatList(tester, updates);
       await tester.longPressAt(rowTrailingCenter(tester, 'Chat 1'));
       await tester.pumpAndSettle();
       expect(
-        find.byKey(const ValueKey('chat-list-preview-card')),
+        find.byKey(const ValueKey('chat-list-selection-header')),
         findsOneWidget,
+        reason: 'the time/pin/mute column is the edit-mode entry',
       );
       expect(
-        find.byKey(const ValueKey('chat-list-selection-header')),
+        find.byKey(const ValueKey('chat-list-preview-card')),
         findsNothing,
       );
       await _dispose(tester);
     },
     variant: _mobilePlatforms,
   );
+
+  testWidgets('holding the timestamp itself starts multi-select', (
+    tester,
+  ) async {
+    await pumpChatList(tester, updates);
+    final timestamp = find.text(DateText.listLabel(10));
+    await tester.longPressAt(tester.getCenter(timestamp));
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey('chat-list-selection-header')),
+      findsOneWidget,
+      reason: 'a hold on the visible time must not fall through to peek',
+    );
+    await _dispose(tester);
+  }, variant: _mobilePlatforms);
 
   testWidgets(
     'a body tap opens the chat; the empty trailing edge still selects it',
@@ -595,7 +611,9 @@ Offset rowAvatarCenter(WidgetTester tester, String title) {
 
 Offset rowBodyCenter(WidgetTester tester, String title) {
   final topLeft = tester.getTopLeft(find.text(title));
-  return Offset(topLeft.dx + 220, topLeft.dy + 6);
+  // Left of the trailing hit strip (a third of the row at most), so this is
+  // the row body rather than the time/pin/mute column.
+  return Offset(topLeft.dx + 160, topLeft.dy + 6);
 }
 
 Future<void> pumpChatList(

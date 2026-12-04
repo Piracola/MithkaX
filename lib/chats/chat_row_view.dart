@@ -138,7 +138,11 @@ class ChatRowView extends StatelessWidget {
         : GestureDetector(
             behavior: HitTestBehavior.opaque,
             excludeFromSemantics: true,
+            // Tap and long press both start edit mode: the trailing column is
+            // where the reader reaches for time/pin/mute, and holding it must
+            // not fall through to the row's peek preview.
             onTap: onSelect,
+            onLongPress: onSelect,
             child: child,
           );
 
@@ -276,6 +280,7 @@ class ChatRowView extends StatelessWidget {
               behavior: HitTestBehavior.opaque,
               excludeFromSemantics: true,
               onTap: onSelect,
+              onLongPress: onSelect,
             ),
           ),
         ),

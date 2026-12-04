@@ -157,10 +157,7 @@ class ChatListViewModel extends ChangeNotifier {
   /// Identifies this app process. A folder written by an earlier session has a
   /// different epoch, which is what lets a cold launch ignore it while a
   /// rebuilt list in the same session still restores it.
-  static int _processEpoch = DateTime.now().microsecondsSinceEpoch;
-
-  @visibleForTesting
-  static set debugProcessEpochForTesting(int value) => _processEpoch = value;
+  static final int _processEpoch = DateTime.now().microsecondsSinceEpoch;
 
   final bool selectFirstFilterOnLoad;
   String? notice;
