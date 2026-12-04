@@ -4269,6 +4269,7 @@
     <string name="archiveSettingsTitle">Ajustes del archivo</string>
     <string name="archiveSearchPlaceholder">Buscar en el archivo</string>
     <string name="archiveSettingsRetry">Reintentar</string>
+    <string name="archiveSettingsStale">Se muestran los últimos ajustes conocidos. No se pudo actualizar desde el servidor.</string>
     <string name="archiveSettingsOpen">Ajustes del archivo</string>
     <string name="archiveSettingsUnmutedChats">Chats sin silenciar</string>
     <string name="archiveSettingsUnmutedChatsAlways">Mantener siempre en el archivo</string>

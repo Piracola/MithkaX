@@ -4269,6 +4269,7 @@
     <string name="archiveSettingsTitle">Archiv-Einstellungen</string>
     <string name="archiveSearchPlaceholder">Archiv durchsuchen</string>
     <string name="archiveSettingsRetry">Wiederholen</string>
+    <string name="archiveSettingsStale">Zeigt die zuletzt bekannten Einstellungen. Aktualisieren vom Server fehlgeschlagen.</string>
     <string name="archiveSettingsOpen">Archiv-Einstellungen</string>
     <string name="archiveSettingsUnmutedChats">Nicht stummgeschaltete Chats</string>
     <string name="archiveSettingsUnmutedChatsAlways">Immer im Archiv behalten</string>

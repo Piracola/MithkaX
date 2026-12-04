@@ -4251,6 +4251,7 @@
     <string name="archiveSettingsTitle">归档设置</string>
     <string name="archiveSearchPlaceholder">在归档中搜索</string>
     <string name="archiveSettingsRetry">重试</string>
+    <string name="archiveSettingsStale">显示的是上次已知的设置，未能从服务器刷新。</string>
     <string name="archiveSettingsOpen">归档设置</string>
     <string name="archiveSettingsUnmutedChats">未静音的聊天</string>
     <string name="archiveSettingsUnmutedChatsAlways">始终保留在归档中</string>

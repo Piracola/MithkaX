@@ -419,6 +419,15 @@ class _ArchivedChatsViewState extends State<ArchivedChatsView> {
                         : AppTextStyle.title(c.textPrimary),
                   ),
                 ),
+                // The pill above the list is the main entry; the action bar
+                // keeps its magnifier too, the way Telegram's archive does.
+                _headerAction(
+                  key: const ValueKey('archived-chats-search-action'),
+                  icon: HeroAppIcons.magnifyingGlass,
+                  semanticLabel: AppStringKeys.topicChatSearch,
+                  onTap: _openSearch,
+                ),
+                const SizedBox(width: AppSpacing.xxs),
                 _headerAction(
                   key: const ValueKey('archived-chats-settings'),
                   icon: HeroAppIcons.gear,

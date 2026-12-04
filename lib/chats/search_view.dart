@@ -2126,9 +2126,10 @@ class _SearchViewState extends State<SearchView> {
   }
 
   Widget _tabBar() {
-    // The archive lists dialogs only: exteraless's archive search has no
-    // message, media or people sections to switch to.
-    if (_archiveScope) return const SizedBox.shrink();
+    // The archive search carries the same sections the main one does: a
+    // reaction to a message in the archive has to be findable from there, and
+    // its message/media sections are scoped to the archive chat list (see
+    // `_runMessages`), so switching sections never leaves the folder.
     final c = context.colors;
     return Container(
       height: 44,
@@ -2581,20 +2582,20 @@ class _SearchViewModel extends ChangeNotifier {
             ),
         ]);
       } else {
-        pages = await Future.wait([
-          _searchMessagesInList(
+        // One folder at a time, like the dialog section: the archive's
+        // message, media, file and link sections read the archive chat list,
+        // the main search reads the main one. `searchMessages` takes exactly
+        // one `chat_list`, so the scope cannot be lost in a merge of results.
+        pages = [
+          await _searchMessagesInList(
             query: trimmed,
             filter: filter,
-            chatList: {'@type': 'chatListMain'},
+            chatList: {
+              '@type': _searchesArchive ? 'chatListArchive' : 'chatListMain',
+            },
             limit: resultLimit,
           ),
-          _searchMessagesInList(
-            query: trimmed,
-            filter: filter,
-            chatList: {'@type': 'chatListArchive'},
-            limit: resultLimit,
-          ),
-        ]);
+        ];
       }
       if (!_isCurrent(tab, runId, trimmed)) return;
       final raw = <Map<String, dynamic>>[for (final page in pages) ...page]

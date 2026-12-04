@@ -134,6 +134,7 @@ abstract final class AppStringKeys {
       'archiveSettingsUnknownChatsInfo';
   static const archiveSettingsSaveFailed = 'archiveSettingsSaveFailed';
   static const archiveSettingsLoadFailed = 'archiveSettingsLoadFailed';
+  static const archiveSettingsStale = 'archiveSettingsStale';
   static const archiveSearchPlaceholder = 'archiveSearchPlaceholder';
   static const archiveSettingsRetry = 'archiveSettingsRetry';
   static const autoDownloadChatTypesTitle = 'autoDownloadChatTypesTitle';

@@ -4269,6 +4269,7 @@
     <string name="archiveSettingsTitle">Archive Settings</string>
     <string name="archiveSearchPlaceholder">Search archive</string>
     <string name="archiveSettingsRetry">Retry</string>
+    <string name="archiveSettingsStale">Showing the last known settings. Couldn’t refresh from the server.</string>
     <string name="archiveSettingsOpen">Archive settings</string>
     <string name="archiveSettingsUnmutedChats">Unmuted chats</string>
     <string name="archiveSettingsUnmutedChatsAlways">Always keep archived</string>

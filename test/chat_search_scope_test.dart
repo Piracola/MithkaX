@@ -48,6 +48,7 @@ Map<String, dynamic> _chat(int id, String title, {required bool archived}) => {
 
 void main() {
   late StreamController<Map<String, dynamic>> updates;
+  final messageSearches = <Map<String, dynamic>>[];
 
   setUpAll(() {
     L10nFixtures.load().install();
@@ -69,6 +70,13 @@ void main() {
               return request['chat_id'] == _archivedChatId
                   ? _chat(_archivedChatId, 'Archived Chat', archived: true)
                   : _chat(_mainChatId, 'Main Chat', archived: false);
+            case 'searchMessages':
+              messageSearches.add(Map<String, dynamic>.from(request));
+              return {
+                '@type': 'foundMessages',
+                'messages': <Map<String, dynamic>>[],
+                'total_count': 0,
+              };
             case 'searchContacts':
               return {'@type': 'users', 'user_ids': <int>[]};
             case 'searchPublicChats':
@@ -87,6 +95,8 @@ void main() {
     await TdClient.shared.closeProxy();
     await updates.close();
   });
+
+  setUp(messageSearches.clear);
 
   Future<void> pumpSearch(
     WidgetTester tester, {
@@ -146,7 +156,7 @@ void main() {
     );
   });
 
-  testWidgets('the archive search names its scope and drops the other tabs', (
+  testWidgets('the archive search names its scope and keeps the same tabs', (
     tester,
   ) async {
     await pumpSearch(tester, scope: ChatSearchScope.archive);
@@ -154,9 +164,10 @@ void main() {
     expect(find.byKey(const ValueKey('search-archive-tag')), findsOneWidget);
     expect(
       find.text('Mini Apps'),
-      findsNothing,
-      reason: 'the archive searches dialogs only, so the tab bar is gone',
+      findsOneWidget,
+      reason: 'the archive search has the same sections the main one does',
     );
+    expect(find.text('Media'), findsOneWidget);
   });
 
   testWidgets('the main list search keeps the discovery button and tabs', (
@@ -166,5 +177,47 @@ void main() {
 
     expect(find.byKey(const ValueKey('search-archive-tag')), findsNothing);
     expect(find.text('Mini Apps'), findsOneWidget);
+  });
+
+  testWidgets('the archive message sections read the archive chat list', (
+    tester,
+  ) async {
+    await pumpSearch(tester, scope: ChatSearchScope.archive);
+
+    await tester.tap(find.text('Media'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pumpAndSettle();
+
+    expect(messageSearches, isNotEmpty);
+    for (final request in messageSearches) {
+      expect(
+        (request['chat_list'] as Map)['@type'],
+        'chatListArchive',
+        reason:
+            'a media section opened from the archive must not leak into '
+            'the main list',
+      );
+      expect(
+        (request['filter'] as Map)['@type'],
+        'searchMessagesFilterPhotoAndVideo',
+      );
+    }
+  });
+
+  testWidgets('the main message sections read the main chat list', (
+    tester,
+  ) async {
+    await pumpSearch(tester, scope: ChatSearchScope.main);
+
+    await tester.tap(find.text('Media'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pumpAndSettle();
+
+    expect(messageSearches, isNotEmpty);
+    for (final request in messageSearches) {
+      expect((request['chat_list'] as Map)['@type'], 'chatListMain');
+    }
   });
 }

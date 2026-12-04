@@ -4251,6 +4251,7 @@
     <string name="archiveSettingsTitle">アーカイブ設定</string>
     <string name="archiveSearchPlaceholder">アーカイブを検索</string>
     <string name="archiveSettingsRetry">再試行</string>
+    <string name="archiveSettingsStale">最後に判明した設定を表示しています。サーバーから更新できませんでした。</string>
     <string name="archiveSettingsOpen">アーカイブ設定</string>
     <string name="archiveSettingsUnmutedChats">ミュートされていないチャット</string>
     <string name="archiveSettingsUnmutedChatsAlways">常にアーカイブに保存</string>
