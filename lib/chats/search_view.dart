@@ -1651,27 +1651,36 @@ class _SearchViewState extends State<SearchView> {
       key: const ValueKey('search-archive-tag'),
       behavior: HitTestBehavior.opaque,
       onLongPress: _switchToMainScope,
-      child: Container(
-        height: 24,
-        padding: const EdgeInsets.symmetric(horizontal: 9),
-        decoration: BoxDecoration(
-          color: AppTheme.brand.withValues(alpha: 0.14),
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            AppIcon(HeroAppIcons.archiveBox, size: 12, color: AppTheme.brand),
-            const SizedBox(width: 5),
-            Text(
-              AppStringKeys.chatListArchive.l10n(context),
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: AppTextWeight.medium,
-                color: AppTheme.brand,
-              ),
+      child: SizedBox(
+        height: 34,
+        child: Center(
+          child: Container(
+            height: 24,
+            padding: const EdgeInsets.symmetric(horizontal: 9),
+            decoration: BoxDecoration(
+              color: AppTheme.brand.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(12),
             ),
-          ],
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AppIcon(
+                  HeroAppIcons.archiveBox,
+                  size: 12,
+                  color: AppTheme.brand,
+                ),
+                const SizedBox(width: 5),
+                Text(
+                  AppStringKeys.chatListArchive.l10n(context),
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: AppTextWeight.medium,
+                    color: AppTheme.brand,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );
