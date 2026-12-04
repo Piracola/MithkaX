@@ -213,8 +213,14 @@ void main() {
     readFailures = 2;
     await pumpSettings(tester);
 
-    expect(find.byKey(const ValueKey('archive-settings-unmuted')), findsNothing);
-    expect(find.byKey(const ValueKey('archive-settings-retry')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('archive-settings-unmuted')),
+      findsNothing,
+    );
+    expect(
+      find.byKey(const ValueKey('archive-settings-retry')),
+      findsOneWidget,
+    );
 
     // The retry button reads again; this time the server answers.
     await tester.tap(find.byKey(const ValueKey('archive-settings-retry')));
