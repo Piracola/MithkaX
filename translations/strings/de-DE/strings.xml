@@ -4272,6 +4272,10 @@
     <string name="mithkaxPushServiceBattery">Akku-Optimierung</string>
     <string name="mithkaxPushServiceBatteryExempt">Uneingeschränkt</string>
     <string name="mithkaxPushServiceBatteryRestricted">Eingeschränkt</string>
+    <string name="mithkaxAutoStartSection">Autostart</string>
+    <string name="mithkaxAutoStartTitle">Autostart erlauben</string>
+    <string name="mithkaxAutoStartValue">Nicht erlaubt</string>
+    <string name="mithkaxAutoStartNote">Einige Systeme (MIUI/HyperOS, EMUI, ColorOS) blockieren den Selbststart von Apps. Erlaube ihn, damit Benachrichtigungen auch nach dem Wegwischen der App oder einem Neustart ankommen.</string>
     <string name="archiveSettingsTitle">Archiv-Einstellungen</string>
     <string name="archiveSearchPlaceholder">Archiv durchsuchen</string>
     <string name="archiveSettingsRetry">Wiederholen</string>

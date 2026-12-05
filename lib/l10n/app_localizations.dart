@@ -458,6 +458,10 @@ abstract final class AppStringKeys {
   static const mithkaxPushServiceStatusUnavailable =
       'mithkaxPushServiceStatusUnavailable';
   static const mithkaxPushServiceRestartNote = 'mithkaxPushServiceRestartNote';
+  static const mithkaxAutoStartSection = 'mithkaxAutoStartSection';
+  static const mithkaxAutoStartTitle = 'mithkaxAutoStartTitle';
+  static const mithkaxAutoStartValue = 'mithkaxAutoStartValue';
+  static const mithkaxAutoStartNote = 'mithkaxAutoStartNote';
   static const mithkaxChannelBottomBar = 'mithkaxChannelBottomBar';
   static const mithkaxChannelBottomBarMute = 'mithkaxChannelBottomBarMute';
   static const mithkaxChannelBottomBarActions =

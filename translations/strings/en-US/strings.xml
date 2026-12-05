@@ -4272,6 +4272,10 @@
     <string name="mithkaxPushServiceBattery">Battery optimization</string>
     <string name="mithkaxPushServiceBatteryExempt">Unrestricted</string>
     <string name="mithkaxPushServiceBatteryRestricted">Restricted</string>
+    <string name="mithkaxAutoStartSection">Auto-start</string>
+    <string name="mithkaxAutoStartTitle">Allow auto-start</string>
+    <string name="mithkaxAutoStartValue">Not allowed</string>
+    <string name="mithkaxAutoStartNote">Some systems (MIUI/HyperOS, EMUI, ColorOS) block apps from starting themselves. Allow it so notifications still arrive after the app is swiped away or the phone restarts.</string>
     <string name="archiveSettingsTitle">Archive Settings</string>
     <string name="archiveSearchPlaceholder">Search archive</string>
     <string name="archiveSettingsRetry">Retry</string>

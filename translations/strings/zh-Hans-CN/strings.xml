@@ -4254,6 +4254,10 @@
     <string name="mithkaxPushServiceBattery">电池优化</string>
     <string name="mithkaxPushServiceBatteryExempt">不受限制</string>
     <string name="mithkaxPushServiceBatteryRestricted">受限制</string>
+    <string name="mithkaxAutoStartSection">自启动</string>
+    <string name="mithkaxAutoStartTitle">允许自启动</string>
+    <string name="mithkaxAutoStartValue">未允许</string>
+    <string name="mithkaxAutoStartNote">部分系统（MIUI、HyperOS、EMUI、ColorOS）默认禁止应用自启动；允许后，清理后台或重启手机后仍能收到通知。</string>
     <string name="archiveSettingsTitle">归档设置</string>
     <string name="archiveSearchPlaceholder">在归档中搜索</string>
     <string name="archiveSettingsRetry">重试</string>

@@ -4254,6 +4254,10 @@
     <string name="mithkaxPushServiceBattery">バッテリー最適化</string>
     <string name="mithkaxPushServiceBatteryExempt">制限なし</string>
     <string name="mithkaxPushServiceBatteryRestricted">制限あり</string>
+    <string name="mithkaxAutoStartSection">自動起動</string>
+    <string name="mithkaxAutoStartTitle">自動起動を許可</string>
+    <string name="mithkaxAutoStartValue">未許可</string>
+    <string name="mithkaxAutoStartNote">一部のシステム（MIUI/HyperOS、EMUI、ColorOS）はアプリの自動起動を禁止しています。許可すると、アプリを終了したり端末を再起動した後も通知が届きます。</string>
     <string name="archiveSettingsTitle">アーカイブ設定</string>
     <string name="archiveSearchPlaceholder">アーカイブを検索</string>
     <string name="archiveSettingsRetry">再試行</string>

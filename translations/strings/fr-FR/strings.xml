@@ -4272,6 +4272,10 @@
     <string name="mithkaxPushServiceBattery">Optimisation de la batterie</string>
     <string name="mithkaxPushServiceBatteryExempt">Sans restriction</string>
     <string name="mithkaxPushServiceBatteryRestricted">Restreint</string>
+    <string name="mithkaxAutoStartSection">Démarrage automatique</string>
+    <string name="mithkaxAutoStartTitle">Autoriser le démarrage automatique</string>
+    <string name="mithkaxAutoStartValue">Non autorisé</string>
+    <string name="mithkaxAutoStartNote">Certains systèmes (MIUI/HyperOS, EMUI, ColorOS) bloquent le démarrage automatique des applications. Autorisez-le pour continuer à recevoir des notifications après avoir fermé l’app ou redémarré le téléphone.</string>
     <string name="archiveSettingsTitle">Paramètres de l’archive</string>
     <string name="archiveSearchPlaceholder">Rechercher dans l’archive</string>
     <string name="archiveSettingsRetry">Réessayer</string>
