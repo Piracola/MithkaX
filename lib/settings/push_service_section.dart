@@ -240,23 +240,6 @@ class _PushServiceSectionState extends State<PushServiceSection>
                 showChevron: false,
                 onTap: () => unawaited(_copyDetail(context)),
               ),
-            if (_settings.kind == PushServiceKind.inApp)
-              SettingsSwitchRow(
-                key: const ValueKey('mithkax-push-resident'),
-                title: AppStrings.t('mithkaxPushServiceResidentTitle'),
-                subtitle: AppStrings.t('mithkaxPushServiceResidentSubtitle'),
-                value: _settings.residentNotification,
-                leading: const SettingsLeadingIcon(icon: HeroAppIcons.bell),
-                onChanged: (value) =>
-                    unawaited(_settings.setResidentNotification(value)),
-              ),
-            SettingsRow(
-              key: const ValueKey('mithkax-push-diagnostics'),
-              title: AppStrings.t('mithkaxPushServiceDiagnostics'),
-              leading: const SettingsLeadingIcon(icon: HeroAppIcons.clipboard),
-              showChevron: false,
-              onTap: () => unawaited(_copyDiagnostics(context)),
-            ),
             if (!_notificationsOn || _status.error == 'notifications_disabled')
               SettingsRow(
                 key: const ValueKey('mithkax-push-open-notification-settings'),
@@ -321,22 +304,6 @@ class _PushServiceSectionState extends State<PushServiceSection>
           SettingsNote(text: AppStrings.t('mithkaxAutoStartNote')),
         ],
       ],
-    );
-  }
-
-  Future<void> _copyDiagnostics(BuildContext context) async {
-    final text = StringBuffer()
-      ..writeln('kind=${_settings.kind.name}')
-      ..writeln('error=${_status.error ?? '-'}')
-      ..writeln(
-        'registered=${_status.registered} keepAlive=${_status.keepAlive} '
-        'resident=${_settings.residentNotification}',
-      )
-      ..write(NotificationController.shared.diagnosticsReport);
-    await Clipboard.setData(ClipboardData(text: text.toString()));
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppStrings.t('mithkaxPushServiceErrorCopied'))),
     );
   }
 

@@ -41,6 +41,10 @@ import androidx.core.content.ContextCompat
 class PushKeepAliveService : Service() {
     private var wakeLock: PowerManager.WakeLock? = null
 
+    init {
+        instance = this
+    }
+
     override fun onCreate() {
         super.onCreate()
         isRunning = true
@@ -108,6 +112,7 @@ class PushKeepAliveService : Service() {
     }
 
     override fun onDestroy() {
+        if (instance === this) instance = null
         try {
             wakeLock?.release()
         } catch (_: Throwable) {
@@ -130,14 +135,13 @@ class PushKeepAliveService : Service() {
     private fun goForeground(reason: String): Boolean {
         // Android will not keep a socket for a background app without a
         // foreground service, and a foreground service must post a
-        // notification. The switch is therefore the honest trade-off: on shows
-        // a silent entry while the connection stays open, off keeps it on an
-        // IMPORTANCE_NONE channel that the platform does not render. There is
-        // no third option in the OS.
-        val resident = PushServiceStore.resident(this)
+        // notification. Only the background needs to show it: while a window
+        // is resumed the user already sees the app, so the entry goes to the
+        // unrendered channel and moves to the visible one in onPause.
+        val visible = !PushServiceStore.foreground(this)
         val notification = buildNotification(
-            if (resident) CHANNEL_VISIBLE else CHANNEL_HIDDEN,
-            resident,
+            if (visible) CHANNEL_VISIBLE else CHANNEL_HIDDEN,
+            visible,
         )
         val entered = enterForeground(notification, reason)
         isForeground = entered
@@ -274,6 +278,19 @@ class PushKeepAliveService : Service() {
         private const val NOTIFICATION_ID = 0x4D58
         private const val JOB_ID = 0x4D59
         private const val RESTART_INTERVAL_MS = 15 * 60 * 1000L
+
+        @Volatile
+        private var instance: PushKeepAliveService? = null
+
+        /// Re-posts the foreground notification after a resume/pause, because
+        /// only a resumed window suppresses it. Runs on the main thread; the
+        /// Activity and this service share the process.
+        fun refresh(context: Context) {
+            val service = instance ?: return
+            android.os.Handler(android.os.Looper.getMainLooper()).post {
+                service.goForeground("lifecycle")
+            }
+        }
 
         @Volatile
         var isRunning: Boolean = false

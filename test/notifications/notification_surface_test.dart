@@ -23,12 +23,23 @@ void main() {
     );
   });
 
-  test('a resumed window keeps the in-app banner', () {
+  test('a resumed window still uses the system shade', () {
     expect(
       notificationSurfaceFor(
         lifecycleState: AppLifecycleState.resumed,
         inAppBannersEnabled: true,
         systemNotificationsAvailable: true,
+      ),
+      NotificationSurface.system,
+    );
+  });
+
+  test('the banner is the fallback when the permission is off', () {
+    expect(
+      notificationSurfaceFor(
+        lifecycleState: AppLifecycleState.resumed,
+        inAppBannersEnabled: true,
+        systemNotificationsAvailable: false,
       ),
       NotificationSurface.inApp,
     );

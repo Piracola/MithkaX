@@ -2539,7 +2539,6 @@
     <string name="mithkaxPushServiceFcmDescription">Google Play サービス（Firebase Cloud Messaging）経由で通知を受け取ります。</string>
     <string name="mithkaxPushServiceUnifiedDescription">ntfy などの UnifiedPush ディストリビューター経由で通知を受け取ります。Google サービスは不要です。</string>
     <string name="mithkaxPushServiceMicroGDescription">Google サービスを使わない端末では、microG の FCM 実装経由で通知を受け取ります。</string>
-    <string name="mithkaxPushServiceResident">常駐通知を表示</string>
     <string name="mithkaxPushServiceGateway">UnifiedPush ゲートウェイ</string>
     <string name="mithkaxPushServiceDistributor">ディストリビューター</string>
     <string name="mithkaxPushServiceDistributorUnset">未インストール</string>
@@ -2550,9 +2549,6 @@
     <string name="mithkaxPushServiceStatusNoDistributor">UnifiedPush ディストリビューターが見つかりません</string>
     <string name="mithkaxPushServiceStatusUnavailable">プッシュサービスを利用できません</string>
     <string name="mithkaxPushServiceStatusNotificationsOff">通知がオフになっています</string>
-    <string name="mithkaxPushServiceDiagnostics">通知レポートをコピー</string>
-    <string name="mithkaxPushServiceResidentTitle">接続維持の通知</string>
-    <string name="mithkaxPushServiceResidentSubtitle">バックグラウンドで Telegram の接続を保つ間、サイレント通知を表示します。</string>
     <string name="mithkaxPushServiceOpenNotificationSettings">通知設定を開く</string>
     <string name="mithkaxPushServiceRestartNote">プッシュ設定はすぐに反映されます。通知が止まった場合はアプリを再起動してください。</string>
     <plurals name="momentsCommentCount">

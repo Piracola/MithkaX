@@ -2547,7 +2547,6 @@
     <string name="mithkaxPushServiceFcmDescription">Benachrichtigungen über Google Play-Dienste (Firebase Cloud Messaging) zustellen.</string>
     <string name="mithkaxPushServiceUnifiedDescription">Benachrichtigungen über einen installierten UnifiedPush-Distributor wie ntfy zustellen, ohne Google-Dienste.</string>
     <string name="mithkaxPushServiceMicroGDescription">Benachrichtigungen über die FCM-Implementierung von microG auf Geräten ohne Google-Dienste zustellen.</string>
-    <string name="mithkaxPushServiceResident">Dauerhafte Benachrichtigung anzeigen</string>
     <string name="mithkaxPushServiceGateway">UnifiedPush-Gateway</string>
     <string name="mithkaxPushServiceDistributor">Distributor</string>
     <string name="mithkaxPushServiceDistributorUnset">Nicht installiert</string>
@@ -2558,9 +2557,6 @@
     <string name="mithkaxPushServiceStatusNoDistributor">Kein UnifiedPush-Distributor gefunden</string>
     <string name="mithkaxPushServiceStatusUnavailable">Push-Dienst nicht verfügbar</string>
     <string name="mithkaxPushServiceStatusNotificationsOff">Benachrichtigungen sind ausgeschaltet</string>
-    <string name="mithkaxPushServiceDiagnostics">Benachrichtigungsbericht kopieren</string>
-    <string name="mithkaxPushServiceResidentTitle">Verbindungsbenachrichtigung</string>
-    <string name="mithkaxPushServiceResidentSubtitle">Zeigt eine stille Benachrichtigung, solange die Verbindung im Hintergrund offen bleibt.</string>
     <string name="mithkaxPushServiceOpenNotificationSettings">Benachrichtigungseinstellungen öffnen</string>
     <string name="mithkaxPushServiceRestartNote">Push-Änderungen gelten sofort. Falls Benachrichtigungen ausbleiben, starte die App neu.</string>
     <plurals name="momentsCommentCount">

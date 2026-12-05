@@ -2539,7 +2539,6 @@
     <string name="mithkaxPushServiceFcmDescription">Google Play 서비스(Firebase Cloud Messaging)를 통해 알림을 받습니다.</string>
     <string name="mithkaxPushServiceUnifiedDescription">ntfy와 같은 UnifiedPush 배포자를 통해 알림을 받습니다. Google 서비스가 필요 없습니다.</string>
     <string name="mithkaxPushServiceMicroGDescription">Google 서비스가 없는 기기에서 microG의 FCM 구현을 통해 알림을 받습니다.</string>
-    <string name="mithkaxPushServiceResident">상주 알림 표시</string>
     <string name="mithkaxPushServiceGateway">UnifiedPush 게이트웨이</string>
     <string name="mithkaxPushServiceDistributor">배포자</string>
     <string name="mithkaxPushServiceDistributorUnset">설치되지 않음</string>
@@ -2550,9 +2549,6 @@
     <string name="mithkaxPushServiceStatusNoDistributor">UnifiedPush 배포자를 찾을 수 없음</string>
     <string name="mithkaxPushServiceStatusUnavailable">푸시 서비스를 사용할 수 없음</string>
     <string name="mithkaxPushServiceStatusNotificationsOff">알림이 꺼져 있습니다</string>
-    <string name="mithkaxPushServiceDiagnostics">알림 보고서 복사</string>
-    <string name="mithkaxPushServiceResidentTitle">연결 유지 알림</string>
-    <string name="mithkaxPushServiceResidentSubtitle">백그라운드에서 Telegram 연결을 유지하는 동안 무음 알림을 표시합니다.</string>
     <string name="mithkaxPushServiceOpenNotificationSettings">알림 설정 열기</string>
     <string name="mithkaxPushServiceRestartNote">푸시 설정은 즉시 적용됩니다. 알림이 멈추면 앱을 다시 시작하세요.</string>
     <plurals name="momentsCommentCount">

@@ -2,22 +2,38 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// The fallback keep-alive is a silent safety net: it may run only because
-/// FCM failed, so it must never surface the resident notification — even when
-/// the user turned that notification on for a keep-alive they chose.
+/// The keep-alive notification is not a preference: it is visible exactly
+/// while the app is in the background, and gone while a window is resumed.
 void main() {
-  test('a fallback keep-alive never renders the resident notification', () {
+  test('the entry exists only while no window is resumed', () {
     final service = File(
       'android/app/src/main/kotlin/x/empty/mithka/PushKeepAliveService.kt',
     ).readAsStringSync();
 
-    // The switch selects between a silent visible entry and an unrendered
-    // one; the hidden channel is still the default when it is off.
-    expect(service, contains('PushServiceStore.resident(this)'));
-    expect(service, contains('CHANNEL_VISIBLE'));
-    expect(service, contains('CHANNEL_HIDDEN'));
-    expect(service, contains('CHANNEL_HIDDEN'));
+    expect(service, contains('!PushServiceStore.foreground(this)'));
+    expect(
+      service,
+      contains('if (visible) CHANNEL_VISIBLE else CHANNEL_HIDDEN'),
+    );
     expect(service, contains('NotificationManager.IMPORTANCE_NONE'));
+    expect(service, contains('NotificationManager.IMPORTANCE_LOW'));
+    expect(service, isNot(contains('PushServiceStore.resident(this)')));
+  });
+
+  test('resume and pause re-post the entry', () {
+    final activity = File(
+      'android/app/src/main/kotlin/x/empty/mithka/MainActivity.kt',
+    ).readAsStringSync();
+    final resume = activity.substring(
+      activity.indexOf('override fun onResume'),
+      activity.indexOf('override fun onWindowFocusChanged'),
+    );
+    expect(resume, contains('PushKeepAliveService.refresh(this)'));
+    final pause = activity.substring(
+      activity.indexOf('override fun onPause'),
+      activity.indexOf('override fun onStop'),
+    );
+    expect(pause, contains('PushKeepAliveService.refresh(this)'));
   });
 
   test('the bridge marks the fallback before it starts the service', () {
@@ -38,13 +54,10 @@ void main() {
     final service = File(
       'android/app/src/main/kotlin/x/empty/mithka/PushKeepAliveService.kt',
     ).readAsStringSync();
-    // The connection notification is never rendered, not even for the
-    // user-chosen in-app keep-alive: it covered the message about to arrive.
     expect(
       service,
-      contains('if (resident) CHANNEL_VISIBLE else CHANNEL_HIDDEN'),
+      contains('if (visible) CHANNEL_VISIBLE else CHANNEL_HIDDEN'),
     );
-    expect(service, isNot(contains('if (resident) CHANNEL_VISIBLE\n')));
     // Channel importance is immutable once created: the old visible ids are
     // deleted so they can never surface again.
     expect(
@@ -107,14 +120,6 @@ void main() {
       service.indexOf('override fun onBind'),
     );
     expect(destroy, isNot(contains('scheduleRestart')));
-  });
-
-  test('the settings page offers the keep-alive switch', () {
-    final section = File(
-      'lib/settings/push_service_section.dart',
-    ).readAsStringSync();
-    expect(section, contains('mithkax-push-resident'));
-    expect(section, contains('setResidentNotification'));
   });
 
   test('an old restart job cannot resurrect the service', () {

@@ -440,7 +440,6 @@ abstract final class AppStringKeys {
       'mithkaxPushServiceUnifiedDescription';
   static const mithkaxPushServiceMicroGDescription =
       'mithkaxPushServiceMicroGDescription';
-  static const mithkaxPushServiceResident = 'mithkaxPushServiceResident';
   static const mithkaxPushServiceGateway = 'mithkaxPushServiceGateway';
   static const mithkaxPushServiceDistributor = 'mithkaxPushServiceDistributor';
   static const mithkaxPushServiceDistributorUnset =
@@ -464,13 +463,6 @@ abstract final class AppStringKeys {
   static const mithkaxPushServiceOpenNotificationSettings =
       'mithkaxPushServiceOpenNotificationSettings';
 
-  static const mithkaxPushServiceDiagnostics = 'mithkaxPushServiceDiagnostics';
-
-  static const mithkaxPushServiceResidentTitle =
-      'mithkaxPushServiceResidentTitle';
-
-  static const mithkaxPushServiceResidentSubtitle =
-      'mithkaxPushServiceResidentSubtitle';
   static const mithkaxPushServiceRestartNote = 'mithkaxPushServiceRestartNote';
   static const mithkaxAutoStartSection = 'mithkaxAutoStartSection';
   static const mithkaxAutoStartTitle = 'mithkaxAutoStartTitle';
