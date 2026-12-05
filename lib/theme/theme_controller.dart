@@ -12,10 +12,10 @@ import 'dart:math' as math;
 import 'dart:ui' as ui show PlatformDispatcher;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mithka/l10n/app_localizations.dart';
 import 'package:mithka/l10n/preview_texts.dart';
+import 'package:mithka/platform/app_haptics.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../chat/messages/message_double_tap_action.dart';
 import '../chat/messages/quick_reaction_choice.dart';
@@ -2445,7 +2445,7 @@ class ThemeController extends ChangeNotifier {
     // A long press is a shortcut, not a settings change: answer it with one
     // short haptic and no other feedback. The icon itself already shows the
     // resulting mode, so a tooltip or a banner would only cover the screen.
-    unawaited(HapticFeedback.mediumImpact());
+    unawaited(AppHaptics.longPress());
     if (_mode != AppearanceMode.system) {
       toggleDayNight(currentBrightness);
       return;

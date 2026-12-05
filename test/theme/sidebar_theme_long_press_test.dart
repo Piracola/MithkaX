@@ -16,6 +16,7 @@ import 'package:mithka/auth/auth_manager.dart';
 import 'package:mithka/components/drawer_controller.dart' as dc;
 import 'package:mithka/l10n/app_locale_controller.dart';
 import 'package:mithka/l10n/app_localizations.dart';
+import 'package:mithka/platform/app_haptics.dart';
 import 'package:mithka/profile/profile_view.dart';
 import 'package:mithka/settings/ai_translation/translation_controller.dart';
 import 'package:mithka/theme/theme_controller.dart';
@@ -28,17 +29,17 @@ void main() {
   testWidgets('a long press flips the mode once and shows no tooltip', (
     tester,
   ) async {
-    final platformCalls = <MethodCall>[];
+    final hapticCalls = <MethodCall>[];
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      SystemChannels.platform,
+      AppHaptics.channel,
       (call) async {
-        platformCalls.add(call);
-        return null;
+        hapticCalls.add(call);
+        return true;
       },
     );
     addTearDown(
       () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        SystemChannels.platform,
+        AppHaptics.channel,
         null,
       ),
     );
@@ -99,10 +100,8 @@ void main() {
     // The gesture reached the switch instead of a tooltip.
     expect(theme.effectiveMode, isNot(AppearanceMode.system));
     expect(
-      platformCalls.any(
-        (call) =>
-            call.method == 'HapticFeedback.vibrate' &&
-            call.arguments == 'HapticFeedbackType.mediumImpact',
+      hapticCalls.any(
+        (call) => call.method == 'vibrate' && call.arguments == 'longPress',
       ),
       isTrue,
       reason: 'the long press answers with one short haptic',
