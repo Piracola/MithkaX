@@ -4335,4 +4335,7 @@
     <string name="bubbleRepoInvalidImage">이 이미지는 올바른 메시지 버블이 아닙니다.</string>
     <string name="memberListOwnershipUnavailable">멤버 목록 소유권을 확인할 수 없습니다</string>
     <string name="videoNotePreparing">준비 중…</string>
+    <string name="channelDeleteTopic">토픽 삭제</string>
+    <string name="channelMarkAllReadFailed">모두 읽음으로 표시하지 못했습니다</string>
+    <string name="channelPostForwards">{value1}회 전달됨</string>
 </resources>

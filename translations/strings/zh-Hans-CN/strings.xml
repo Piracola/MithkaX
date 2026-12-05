@@ -4335,4 +4335,7 @@
     <string name="bubbleRepoInvalidImage">此图片不是有效的消息气泡。</string>
     <string name="memberListOwnershipUnavailable">无法确定成员列表的归属</string>
     <string name="videoNotePreparing">正在准备…</string>
+    <string name="channelDeleteTopic">删除话题</string>
+    <string name="channelMarkAllReadFailed">无法全部标为已读</string>
+    <string name="channelPostForwards">已转发 {value1} 次</string>
 </resources>

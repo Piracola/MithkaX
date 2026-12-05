@@ -4353,4 +4353,7 @@
     <string name="bubbleRepoInvalidImage">Cette image n’est pas une bulle de message valide.</string>
     <string name="memberListOwnershipUnavailable">La propriété de la liste des membres est indisponible</string>
     <string name="videoNotePreparing">Préparation…</string>
+    <string name="channelDeleteTopic">Supprimer le sujet</string>
+    <string name="channelMarkAllReadFailed">Impossible de tout marquer comme lu</string>
+    <string name="channelPostForwards">Transféré {value1} fois</string>
 </resources>

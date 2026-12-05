@@ -1183,8 +1183,7 @@ abstract class _MainRootViewState<T extends StatefulWidget> extends State<T>
         darkMode: Theme.of(context).brightness == Brightness.dark,
         onToggleThemeMode: () =>
             theme.toggleDayNight(Theme.of(context).brightness),
-        onLongPressThemeMode: () =>
-            theme.toggleDayNightTemporarily(Theme.of(context).brightness),
+        onLongPressThemeMode: theme.followSystem,
         // 代理 straight from the rail: the drawer sidebar's status-light
         // globe, re-hosted at the rail's 38pt footprint.
         proxyButton: ProfileProxyButton(

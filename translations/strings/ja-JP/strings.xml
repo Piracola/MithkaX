@@ -4335,4 +4335,7 @@
     <string name="bubbleRepoInvalidImage">この画像は有効なメッセージバブルではありません。</string>
     <string name="memberListOwnershipUnavailable">メンバーリストの所有権を取得できません</string>
     <string name="videoNotePreparing">準備中…</string>
+    <string name="channelDeleteTopic">トピックを削除</string>
+    <string name="channelMarkAllReadFailed">すべてを既読にできませんでした</string>
+    <string name="channelPostForwards">{value1} 回転送されました</string>
 </resources>

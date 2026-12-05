@@ -1,10 +1,10 @@
 //
 //  sidebar_theme_long_press_test.dart
 //
-//  The sidebar's day/night switch is a tap for a pinned mode and a long press
-//  for a session-only flip while 跟随系统 is selected. The long press must not
-//  be swallowed by a tooltip: the icon's own glyph is the only feedback and
-//  the phone answers with one short haptic.
+//  The sidebar's day/night switch: a tap toggles light/dark, a long press goes
+//  back to 跟随系统. The long press must not be swallowed by a tooltip — the
+//  icon is the only feedback, and the phone answers with the same short tick
+//  as opening the archive.
 //
 
 import 'package:flutter/material.dart';
@@ -26,9 +26,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('a long press flips the mode once and shows no tooltip', (
-    tester,
-  ) async {
+  testWidgets('a long press returns to following the system', (tester) async {
     final hapticCalls = <MethodCall>[];
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
       AppHaptics.channel,
@@ -44,7 +42,7 @@ void main() {
       ),
     );
 
-    SharedPreferences.setMockInitialValues({'appearanceMode': 'system'});
+    SharedPreferences.setMockInitialValues({'appearanceMode': 'dark'});
     final prefs = await SharedPreferences.getInstance();
     final theme = ThemeController(prefs);
     final accounts = AccountStore(prefs);
@@ -93,18 +91,17 @@ void main() {
     await tester.longPress(button);
     await tester.pump();
 
-    // Painted dark for this run, still following the system, nothing stored.
-    expect(theme.effectiveMode, AppearanceMode.dark);
+    // Stored like any other mode change: the app follows the system again.
     expect(theme.mode, AppearanceMode.system);
+    expect(theme.themeMode, ThemeMode.system);
     expect(prefs.getString('appearanceMode'), 'system');
     // The gesture reached the switch instead of a tooltip.
-    expect(theme.effectiveMode, isNot(AppearanceMode.system));
     expect(
       hapticCalls.any(
-        (call) => call.method == 'vibrate' && call.arguments == 'longPress',
+        (call) => call.method == 'vibrate' && call.arguments == 'tap',
       ),
       isTrue,
-      reason: 'the long press answers with one short haptic',
+      reason: 'the long press answers with the same tick as the archive',
     );
   });
 }

@@ -4353,4 +4353,7 @@
     <string name="bubbleRepoInvalidImage">This image is not a valid message bubble.</string>
     <string name="memberListOwnershipUnavailable">Member list ownership is unavailable</string>
     <string name="videoNotePreparing">Preparing…</string>
+    <string name="channelDeleteTopic">Delete topic</string>
+    <string name="channelMarkAllReadFailed">Couldn't mark all as read</string>
+    <string name="channelPostForwards">Forwarded {value1} times</string>
 </resources>

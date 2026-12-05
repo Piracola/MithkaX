@@ -832,15 +832,11 @@ class _ProfileViewState extends State<ProfileView> {
                 key: const ValueKey('sidebar-theme-toggle-button'),
                 behavior: HitTestBehavior.opaque,
                 onTap: () => theme.toggleDayNight(Theme.of(context).brightness),
-                // While 跟随系统 is selected, a long press flips day/night for
-                // this run only: it is never persisted and the next system
-                // brightness change puts the app back on the system setting.
-                onLongPress: () => theme.toggleDayNightTemporarily(
-                  Theme.of(context).brightness,
-                ),
-                // No Tooltip here: its long-press trigger would swallow the
-                // gesture and paint a grey label over the sidebar, which is
-                // exactly what the temporary switch must not do.
+                // A long press is the way back to 跟随系统: one short tick,
+                // stored like any other mode change. No Tooltip here — its
+                // long-press trigger would swallow the gesture and paint a
+                // grey label over the sidebar.
+                onLongPress: theme.followSystem,
                 child: _barItem(
                   isDark ? HeroAppIcons.sun : HeroAppIcons.moon,
                   isDark
