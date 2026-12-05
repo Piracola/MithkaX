@@ -37,8 +37,13 @@ NotificationSurface notificationSurfaceFor({
   required AppLifecycleState lifecycleState,
   required bool inAppBannersEnabled,
   required bool systemNotificationsAvailable,
+  bool hasAttachedView = true,
 }) {
-  if (lifecycleState == AppLifecycleState.resumed) {
+  // A push can restart the process through the keep-alive service with no
+  // window at all. Such an engine still reports `resumed`, but an in-app
+  // banner has nowhere to paint: the message then produced no notification
+  // anywhere. No view means the system shade is the only surface.
+  if (lifecycleState == AppLifecycleState.resumed && hasAttachedView) {
     return inAppBannersEnabled
         ? NotificationSurface.inApp
         : NotificationSurface.none;
@@ -417,6 +422,8 @@ class NotificationController with WidgetsBindingObserver, ChangeNotifier {
       lifecycleState: _state,
       inAppBannersEnabled: _inAppBannersEnabled,
       systemNotificationsAvailable: _notificationsAvailable,
+      hasAttachedView:
+          WidgetsBinding.instance.platformDispatcher.views.isNotEmpty,
     );
     // Only the system notification needs the icon in hand. Every other surface
     // still warms the app-group store the service extension reads for remote

@@ -38,6 +38,13 @@ import androidx.core.content.ContextCompat
  *    path could never bring the service back once the system stopped it.
  */
 class PushKeepAliveService : Service() {
+    /**
+     * A wake started by a push is a one-shot: the user did not ask to see the
+     * connection, so even the resident switch must not paint its notification
+     * over the message that is about to arrive.
+     */
+    private var quiet = false
+
     override fun onCreate() {
         super.onCreate()
         isRunning = true
@@ -52,6 +59,7 @@ class PushKeepAliveService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        quiet = intent?.getBooleanExtra(EXTRA_QUIET, false) == true
         // EVERY startForegroundService() delivery arms its own five-second
         // timer, and only a startForeground() reached from THAT delivery
         // cancels it (ActiveServices.setServiceForegroundInnerLocked clears
@@ -100,7 +108,8 @@ class PushKeepAliveService : Service() {
         // A fallback start is a silent safety net: it must stay invisible even
         // when the user's resident-notification switch is on. Only a
         // user-chosen in-app keep-alive may show the resident notification.
-        val resident = PushServiceStore.resident(this) &&
+        val resident = !quiet &&
+            PushServiceStore.resident(this) &&
             !PushServiceStore.keepAliveFallback(this)
         // Android never allows a foreground service without a notification.
         // The switch is about *seeing* it: when it is off the service enters
@@ -235,6 +244,7 @@ class PushKeepAliveService : Service() {
         private const val CHANNEL_VISIBLE = "mithka_push_keepalive"
         private const val CHANNEL_QUIET = "mithka_push_keepalive_quiet"
         private const val CHANNEL_HIDDEN = "mithka_push_keepalive_hidden"
+        private const val EXTRA_QUIET = "mithka_push_keepalive_quiet"
         private const val NOTIFICATION_ID = 0x4D58
         private const val JOB_ID = 0x4D59
         private const val RESTART_INTERVAL_MS = 15 * 60 * 1000L
@@ -245,11 +255,12 @@ class PushKeepAliveService : Service() {
         @Volatile
         var isForeground: Boolean = false
 
-        fun start(context: Context) {
+        fun start(context: Context, quiet: Boolean = false) {
             try {
                 ContextCompat.startForegroundService(
                     context.applicationContext,
-                    Intent(context.applicationContext, PushKeepAliveService::class.java),
+                    Intent(context.applicationContext, PushKeepAliveService::class.java)
+                        .putExtra(EXTRA_QUIET, quiet),
                 )
             } catch (error: Throwable) {
                 android.util.Log.w(TAG, "Failed to start keep-alive service", error)
