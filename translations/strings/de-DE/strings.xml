@@ -2558,6 +2558,9 @@
     <string name="mithkaxPushServiceStatusNoDistributor">Kein UnifiedPush-Distributor gefunden</string>
     <string name="mithkaxPushServiceStatusUnavailable">Push-Dienst nicht verfügbar</string>
     <string name="mithkaxPushServiceStatusNotificationsOff">Benachrichtigungen sind ausgeschaltet</string>
+    <string name="mithkaxPushServiceDiagnostics">Benachrichtigungsbericht kopieren</string>
+    <string name="mithkaxPushServiceResidentTitle">Verbindungsbenachrichtigung</string>
+    <string name="mithkaxPushServiceResidentSubtitle">Zeigt eine stille Benachrichtigung, solange die Verbindung im Hintergrund offen bleibt.</string>
     <string name="mithkaxPushServiceOpenNotificationSettings">Benachrichtigungseinstellungen öffnen</string>
     <string name="mithkaxPushServiceRestartNote">Push-Änderungen gelten sofort. Falls Benachrichtigungen ausbleiben, starte die App neu.</string>
     <plurals name="momentsCommentCount">

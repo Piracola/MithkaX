@@ -11,9 +11,11 @@ void main() {
       'android/app/src/main/kotlin/x/empty/mithka/PushKeepAliveService.kt',
     ).readAsStringSync();
 
-    // There is no resident variant left to choose: every start, including the
-    // user's own in-app mode, enters the foreground on the hidden channel.
-    expect(service, isNot(contains('PushServiceStore.resident(this)')));
+    // The switch selects between a silent visible entry and an unrendered
+    // one; the hidden channel is still the default when it is off.
+    expect(service, contains('PushServiceStore.resident(this)'));
+    expect(service, contains('CHANNEL_VISIBLE'));
+    expect(service, contains('CHANNEL_HIDDEN'));
     expect(service, contains('CHANNEL_HIDDEN'));
     expect(service, contains('NotificationManager.IMPORTANCE_NONE'));
   });
@@ -38,8 +40,11 @@ void main() {
     ).readAsStringSync();
     // The connection notification is never rendered, not even for the
     // user-chosen in-app keep-alive: it covered the message about to arrive.
-    expect(service, contains('buildNotification(CHANNEL_HIDDEN, false)'));
-    expect(service, isNot(contains('if (resident) CHANNEL_VISIBLE')));
+    expect(
+      service,
+      contains('if (resident) CHANNEL_VISIBLE else CHANNEL_HIDDEN'),
+    );
+    expect(service, isNot(contains('if (resident) CHANNEL_VISIBLE\n')));
     // Channel importance is immutable once created: the old visible ids are
     // deleted so they can never surface again.
     expect(
@@ -84,4 +89,38 @@ void main() {
       expect(service, contains('wakeLock?.release()'));
     },
   );
+
+  test('swiping the app away leaves nothing behind', () {
+    final service = File(
+      'android/app/src/main/kotlin/x/empty/mithka/PushKeepAliveService.kt',
+    ).readAsStringSync();
+    final removed = service.substring(
+      service.indexOf('override fun onTaskRemoved'),
+      service.indexOf('override fun onDestroy'),
+    );
+    expect(removed, contains('PushKeepAliveService.stop(this)'));
+    expect(removed, contains('stopSelf()'));
+    expect(removed, isNot(contains('scheduleRestart')));
+    expect(service, isNot(contains('return START_STICKY')));
+    final destroy = service.substring(
+      service.indexOf('override fun onDestroy'),
+      service.indexOf('override fun onBind'),
+    );
+    expect(destroy, isNot(contains('scheduleRestart')));
+  });
+
+  test('the settings page offers the keep-alive switch', () {
+    final section = File(
+      'lib/settings/push_service_section.dart',
+    ).readAsStringSync();
+    expect(section, contains('mithkax-push-resident'));
+    expect(section, contains('setResidentNotification'));
+  });
+
+  test('an old restart job cannot resurrect the service', () {
+    final service = File(
+      'android/app/src/main/kotlin/x/empty/mithka/PushKeepAliveService.kt',
+    ).readAsStringSync();
+    expect(service, contains('cancelRestart(this)'));
+  });
 }

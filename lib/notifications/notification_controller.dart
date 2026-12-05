@@ -174,6 +174,12 @@ class NotificationController with WidgetsBindingObserver, ChangeNotifier {
   final Map<int, Timer> _backlogTimers = {};
   final Set<int> _syncedClients = {};
 
+  /// Ring buffer for the settings screen's copyable report. The phone has no
+  /// adb here, so the last few decisions are the only way to tell why a
+  /// background message produced no notification.
+  final List<String> _diagnostics = <String>[];
+  String? _lastSurface;
+
   /// Join status per (clientId, is-supergroup, group id). Keyed by group rather
   /// than chat because the invalidating update carries only the group, and the
   /// kind is part of the key because basic-group and supergroup identifiers are
@@ -182,6 +188,33 @@ class NotificationController with WidgetsBindingObserver, ChangeNotifier {
 
   bool get inAppBannersEnabled => _inAppBannersEnabled;
   InAppNotificationBannerData? get inAppBanner => _inAppBanner;
+
+  void _note(String message) {
+    final now = DateTime.now();
+    final stamp =
+        '${now.hour.toString().padLeft(2, '0')}:'
+        '${now.minute.toString().padLeft(2, '0')}:'
+        '${now.second.toString().padLeft(2, '0')}';
+    _diagnostics.add('$stamp $message');
+    if (_diagnostics.length > 80) _diagnostics.removeAt(0);
+  }
+
+  /// Copyable state for the settings screen: what the app believes about the
+  /// permission and window, followed by the recent decision trail.
+  String get diagnosticsReport {
+    final buffer = StringBuffer()
+      ..writeln('notifications=${_notificationsAvailable ? 'on' : 'off'}')
+      ..writeln('lifecycle=$_state')
+      ..writeln(
+        'views=${WidgetsBinding.instance.platformDispatcher.views.length}',
+      )
+      ..writeln('inAppBanners=$_inAppBannersEnabled')
+      ..writeln('lastSurface=${_lastSurface ?? '-'}')
+      ..writeln('channel=${_androidChannel.id}')
+      ..writeln('---');
+    buffer.writeAll(_diagnostics, '\n');
+    return buffer.toString();
+  }
 
   Future<void> start(SharedPreferences preferences) async {
     if (_ready) return;
@@ -259,6 +292,10 @@ class NotificationController with WidgetsBindingObserver, ChangeNotifier {
         ], allAccounts: true)
         .listen(_handle);
     _ready = true;
+    _note(
+      'start available=$_notificationsAvailable state=$_state '
+      'views=${WidgetsBinding.instance.platformDispatcher.views.length}',
+    );
     // Foreground banners don't require notification permission. Subscribe
     // before asking so an OS permission sheet can't create a blind spot.
     unawaited(requestPermissions());
@@ -299,9 +336,12 @@ class NotificationController with WidgetsBindingObserver, ChangeNotifier {
       // while the permission is in fact granted. The system state is the
       // source of truth.
       await _refreshNotificationAvailability();
-    } on PlatformException catch (error) {
-      _notificationsAvailable = false;
+    } catch (error) {
+      // A widget test or an engine without the plugin has no platform
+      // instance; a permission request is advisory and must never take the
+      // settings page (or boot) down with a LateInitializationError.
       debugPrint('Local notification permission request failed: $error');
+      await _refreshNotificationAvailability();
     }
   }
 
@@ -408,6 +448,10 @@ class NotificationController with WidgetsBindingObserver, ChangeNotifier {
 
     final raw = update.obj('message');
     if (raw == null || (raw.boolean('is_outgoing') ?? false)) return;
+    _note(
+      'msg client=$clientId chat=${raw.int64('chat_id')} '
+      'synced=${_syncedClients.contains(clientId)}',
+    );
 
     // TDLib replays everything that arrived while the app was offline as fresh
     // `updateNewMessage` events, before it has caught up on where the other
@@ -433,6 +477,7 @@ class NotificationController with WidgetsBindingObserver, ChangeNotifier {
       clientId,
       isActiveAccount: isActiveAccount,
     )) {
+      _note('skip account');
       return;
     }
 
@@ -440,13 +485,17 @@ class NotificationController with WidgetsBindingObserver, ChangeNotifier {
       raw,
       clientId: clientId,
     )) {
+      _note('skip country');
       return;
     }
 
     final chatId = raw.int64('chat_id');
     final messageId = raw.int64('id');
     final content = raw.obj('content');
-    if (chatId == null || messageId == null || content == null) return;
+    if (chatId == null || messageId == null || content == null) {
+      _note('skip shape');
+      return;
+    }
 
     final chat = await _chat(chatId, clientId: clientId);
     if (_isReadMessage(
@@ -455,15 +504,22 @@ class NotificationController with WidgetsBindingObserver, ChangeNotifier {
       messageId: messageId,
       chat: chat,
     )) {
+      _note('skip read');
       return;
     }
     final effective = chat == null
         ? null
         : await _effectiveSettings(chat, clientId);
-    if (chat == null ||
-        effective == null ||
-        effective.muted ||
-        !await _isJoinedChat(chatId, chat, clientId: clientId)) {
+    if (chat == null || effective == null) {
+      _note('skip chat=$chat settings=$effective');
+      return;
+    }
+    if (effective.muted) {
+      _note('skip muted');
+      return;
+    }
+    if (!await _isJoinedChat(chatId, chat, clientId: clientId)) {
+      _note('skip not joined');
       return;
     }
 
@@ -471,11 +527,17 @@ class NotificationController with WidgetsBindingObserver, ChangeNotifier {
       content,
       isChannel: TDParse.chatKind(chat) == ChatKind.channel,
     );
-    if (KeywordBlocker.shared.matches(messageText)) return;
+    if (KeywordBlocker.shared.matches(messageText)) {
+      _note('skip keyword');
+      return;
+    }
     // Same id space as ChatMessage.senderId: users positive, chats negative.
     final sender = raw.obj('sender_id');
     final senderId = sender?.int64('user_id') ?? sender?.int64('chat_id');
-    if (HiddenSenderStore.shared.hides(senderId, chatId)) return;
+    if (HiddenSenderStore.shared.hides(senderId, chatId)) {
+      _note('skip hidden sender');
+      return;
+    }
     // Dart's lifecycle is not the truth here: a cached engine restarted by
     // the keep-alive service reports `resumed` with no window, and a stopped
     // Activity is not always mirrored. A stale `resumed` sent every background
@@ -494,6 +556,8 @@ class NotificationController with WidgetsBindingObserver, ChangeNotifier {
       hasAttachedView:
           WidgetsBinding.instance.platformDispatcher.views.isNotEmpty,
     );
+    _lastSurface = surface.name;
+    _note('surface=$surface native=$nativeForeground state=$_state');
     // Only the system notification needs the icon in hand. Every other surface
     // still warms the app-group store the service extension reads for remote
     // pushes — it just no longer holds the banner behind a file read and a
@@ -508,7 +572,10 @@ class NotificationController with WidgetsBindingObserver, ChangeNotifier {
       }
     }
     if (surface == NotificationSurface.inApp) {
-      if (isActiveAccount && _isChatVisible(chatId)) return;
+      if (isActiveAccount && _isChatVisible(chatId)) {
+        _note('skip chat on screen');
+        return;
+      }
       final showPreview =
           effective.showPreview && _notificationPreferences.inAppPreview;
       final sender = showPreview
@@ -625,6 +692,7 @@ class NotificationController with WidgetsBindingObserver, ChangeNotifier {
         ),
         payload: payload,
       );
+      _note('shown id=$notificationId');
     } on MissingPluginException catch (error) {
       debugPrint(
         'Native communication notification bridge unavailable: $error',
@@ -643,6 +711,7 @@ class NotificationController with WidgetsBindingObserver, ChangeNotifier {
         _notificationsAvailable = false;
       }
       debugPrint('Local notification display failed: $error');
+      _note('show failed ${error.code}: ${error.message}');
       if (defaultTargetPlatform == TargetPlatform.iOS &&
           !_isNotificationAuthorizationError(error)) {
         await _showFallbackSystemNotification(

@@ -2550,6 +2550,9 @@
     <string name="mithkaxPushServiceStatusNoDistributor">UnifiedPush ディストリビューターが見つかりません</string>
     <string name="mithkaxPushServiceStatusUnavailable">プッシュサービスを利用できません</string>
     <string name="mithkaxPushServiceStatusNotificationsOff">通知がオフになっています</string>
+    <string name="mithkaxPushServiceDiagnostics">通知レポートをコピー</string>
+    <string name="mithkaxPushServiceResidentTitle">接続維持の通知</string>
+    <string name="mithkaxPushServiceResidentSubtitle">バックグラウンドで Telegram の接続を保つ間、サイレント通知を表示します。</string>
     <string name="mithkaxPushServiceOpenNotificationSettings">通知設定を開く</string>
     <string name="mithkaxPushServiceRestartNote">プッシュ設定はすぐに反映されます。通知が止まった場合はアプリを再起動してください。</string>
     <plurals name="momentsCommentCount">

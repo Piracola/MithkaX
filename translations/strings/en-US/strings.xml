@@ -2558,6 +2558,9 @@
     <string name="mithkaxPushServiceStatusNoDistributor">No UnifiedPush distributor found</string>
     <string name="mithkaxPushServiceStatusUnavailable">Push service unavailable</string>
     <string name="mithkaxPushServiceStatusNotificationsOff">Notifications are turned off</string>
+    <string name="mithkaxPushServiceDiagnostics">Copy notification report</string>
+    <string name="mithkaxPushServiceResidentTitle">Keep-alive notification</string>
+    <string name="mithkaxPushServiceResidentSubtitle">Show a silent notification while the connection stays open in the background.</string>
     <string name="mithkaxPushServiceOpenNotificationSettings">Open notification settings</string>
     <string name="mithkaxPushServiceRestartNote">Push changes apply immediately. If notifications stop, restart the app.</string>
     <plurals name="momentsCommentCount">

@@ -7,6 +7,7 @@
 //
 
 import 'dart:math' as math;
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -464,6 +465,16 @@ class _UnreadBadgeState extends State<UnreadBadge> {
   Color _color(BuildContext context) =>
       widget.muted ? context.colors.textTertiary : AppTheme.unreadBadge;
 
+  void _startDrag() {
+    if (!mounted) return;
+    setState(() => _dragging = true);
+  }
+
+  void _updateDrag(Offset delta) {
+    if (!mounted) return;
+    setState(() => _dragOffset += delta);
+  }
+
   void _reset() {
     if (!mounted) return;
     setState(() {
@@ -508,21 +519,29 @@ class _UnreadBadgeState extends State<UnreadBadge> {
       visualSize.height / 2,
     );
     final draggable = widget.onClear != null;
-    // A Listener saw every pointer that crossed the badge, so scrolling a
-    // list with the finger on it dragged the counter and a normal vertical or
-    // horizontal swipe could also "clear" the chat. Horizontal drag is the
-    // only gesture the badge wants; the arena then decides against the row's
-    // swipe, and a tap still reaches the row underneath.
-    return GestureDetector(
+    // The badge accepts a drag in ANY direction, but it must claim the pointer
+    // before the list's scroll or the row's swipe recogniser can: those accept
+    // at kTouchSlop, and a pan recogniser only accepts at kPanSlop (larger),
+    // so a diagonal gesture used to scroll the list under the badge. This
+    // recogniser resolves itself a few pixels sooner and then owns the pointer,
+    // which is why nothing else runs while the badge is being dragged. A tap
+    // never crosses the threshold and still reaches the row below.
+    return RawGestureDetector(
       behavior: HitTestBehavior.translucent,
-      onHorizontalDragStart: draggable
-          ? (_) => setState(() => _dragging = true)
-          : null,
-      onHorizontalDragUpdate: draggable
-          ? (details) => setState(() => _dragOffset += details.delta)
-          : null,
-      onHorizontalDragCancel: draggable ? _reset : null,
-      onHorizontalDragEnd: draggable ? (_) => _finishDrag() : null,
+      gestures: draggable
+          ? <Type, GestureRecognizerFactory>{
+              _FreeDragGestureRecognizer:
+                  GestureRecognizerFactoryWithHandlers<
+                    _FreeDragGestureRecognizer
+                  >(_FreeDragGestureRecognizer.new, (recognizer) {
+                    recognizer
+                      ..onStart = _startDrag
+                      ..onUpdate = _updateDrag
+                      ..onEnd = _finishDrag
+                      ..onCancel = _reset;
+                  }),
+            }
+          : const <Type, GestureRecognizerFactory>{},
       child: SizedBox(
         width: hitWidth,
         height: hitHeight,
@@ -579,6 +598,75 @@ class _UnreadBadgeState extends State<UnreadBadge> {
     );
     painter.dispose();
     return size;
+  }
+}
+
+/// Claims a pointer after a small move in any direction, ahead of the scroll
+/// and swipe recognisers that accept at kTouchSlop, then reports screen deltas.
+class _FreeDragGestureRecognizer extends OneSequenceGestureRecognizer {
+  static const double _claimDistance = 8;
+
+  VoidCallback? onStart;
+  ValueChanged<Offset>? onUpdate;
+  VoidCallback? onEnd;
+  VoidCallback? onCancel;
+
+  final Map<int, Offset> _down = <int, Offset>{};
+  Offset? _last;
+  bool _accepted = false;
+
+  @override
+  void addAllowedPointer(PointerDownEvent event) {
+    // OneSequenceGestureRecognizer already starts tracking the pointer.
+    super.addAllowedPointer(event);
+    _down[event.pointer] = event.position;
+  }
+
+  @override
+  void handleEvent(PointerEvent event) {
+    if (event is PointerMoveEvent) {
+      final down = _down[event.pointer];
+      if (down == null) return;
+      if (!_accepted) {
+        if ((event.position - down).distance < _claimDistance) return;
+        _accepted = true;
+        _last = down;
+        resolve(GestureDisposition.accepted);
+        onStart?.call();
+      }
+      final last = _last ?? event.position;
+      onUpdate?.call(event.position - last);
+      _last = event.position;
+    } else if (event is PointerUpEvent || event is PointerCancelEvent) {
+      if (_accepted) {
+        if (event is PointerUpEvent) {
+          onEnd?.call();
+        } else {
+          onCancel?.call();
+        }
+      }
+      _down.remove(event.pointer);
+      stopTrackingPointer(event.pointer);
+    }
+  }
+
+  @override
+  String get debugDescription => 'unread badge drag';
+
+  @override
+  void didStopTrackingLastPointer(int pointer) {
+    _down.clear();
+    _last = null;
+    _accepted = false;
+  }
+
+  @override
+  void dispose() {
+    onStart = null;
+    onUpdate = null;
+    onEnd = null;
+    onCancel = null;
+    super.dispose();
   }
 }
 

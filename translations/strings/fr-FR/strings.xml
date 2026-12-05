@@ -2558,6 +2558,9 @@
     <string name="mithkaxPushServiceStatusNoDistributor">Aucun distributeur UnifiedPush trouvé</string>
     <string name="mithkaxPushServiceStatusUnavailable">Service push indisponible</string>
     <string name="mithkaxPushServiceStatusNotificationsOff">Les notifications sont désactivées</string>
+    <string name="mithkaxPushServiceDiagnostics">Copier le rapport de notifications</string>
+    <string name="mithkaxPushServiceResidentTitle">Notification de connexion</string>
+    <string name="mithkaxPushServiceResidentSubtitle">Affiche une notification silencieuse pendant que la connexion reste ouverte en arrière-plan.</string>
     <string name="mithkaxPushServiceOpenNotificationSettings">Ouvrir les réglages de notifications</string>
     <string name="mithkaxPushServiceRestartNote">Les changements s'appliquent immédiatement. Si les notifications s'arrêtent, redémarrez l'app.</string>
     <plurals name="momentsCommentCount">

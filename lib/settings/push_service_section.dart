@@ -18,6 +18,7 @@ import '../components/ui_components.dart';
 import '../l10n/app_localizations.dart';
 import '../notifications/auto_start_permission.dart';
 import '../notifications/battery_optimization.dart';
+import '../notifications/notification_controller.dart';
 import '../notifications/push_device_registrar.dart';
 import '../notifications/push_service_settings.dart';
 import '../theme/app_motion.dart';
@@ -37,6 +38,8 @@ class _PushServiceSectionState extends State<PushServiceSection>
   final PushServiceStatus _status = PushServiceStatus.shared;
   final BatteryOptimizationStatus _battery = BatteryOptimizationStatus.shared;
   final AutoStartPermission _autoStart = AutoStartPermission.shared;
+  bool _notificationsOn =
+      NotificationController.shared.systemNotificationsAvailable;
 
   @override
   void initState() {
@@ -49,6 +52,19 @@ class _PushServiceSectionState extends State<PushServiceSection>
     unawaited(_settings.ensureInitialized());
     unawaited(_battery.refresh());
     unawaited(_autoStart.refresh());
+    // Opening this page is a user gesture: if the OS never answered the
+    // permission question, this is the moment to ask it.
+    unawaited(NotificationController.shared.requestPermissions());
+    unawaited(_refreshNotifications());
+  }
+
+  Future<void> _refreshNotifications() async {
+    await NotificationController.shared.refreshNotificationAvailability();
+    if (!mounted) return;
+    setState(() {
+      _notificationsOn =
+          NotificationController.shared.systemNotificationsAvailable;
+    });
   }
 
   @override
@@ -68,6 +84,7 @@ class _PushServiceSectionState extends State<PushServiceSection>
     if (state == AppLifecycleState.resumed) {
       unawaited(_battery.refresh());
       unawaited(_autoStart.refresh());
+      unawaited(_refreshNotifications());
     }
   }
 
@@ -223,7 +240,24 @@ class _PushServiceSectionState extends State<PushServiceSection>
                 showChevron: false,
                 onTap: () => unawaited(_copyDetail(context)),
               ),
-            if (_status.error == 'notifications_disabled')
+            if (_settings.kind == PushServiceKind.inApp)
+              SettingsSwitchRow(
+                key: const ValueKey('mithkax-push-resident'),
+                title: AppStrings.t('mithkaxPushServiceResidentTitle'),
+                subtitle: AppStrings.t('mithkaxPushServiceResidentSubtitle'),
+                value: _settings.residentNotification,
+                leading: const SettingsLeadingIcon(icon: HeroAppIcons.bell),
+                onChanged: (value) =>
+                    unawaited(_settings.setResidentNotification(value)),
+              ),
+            SettingsRow(
+              key: const ValueKey('mithkax-push-diagnostics'),
+              title: AppStrings.t('mithkaxPushServiceDiagnostics'),
+              leading: const SettingsLeadingIcon(icon: HeroAppIcons.clipboard),
+              showChevron: false,
+              onTap: () => unawaited(_copyDiagnostics(context)),
+            ),
+            if (!_notificationsOn || _status.error == 'notifications_disabled')
               SettingsRow(
                 key: const ValueKey('mithkax-push-open-notification-settings'),
                 title: AppStrings.t(
@@ -287,6 +321,22 @@ class _PushServiceSectionState extends State<PushServiceSection>
           SettingsNote(text: AppStrings.t('mithkaxAutoStartNote')),
         ],
       ],
+    );
+  }
+
+  Future<void> _copyDiagnostics(BuildContext context) async {
+    final text = StringBuffer()
+      ..writeln('kind=${_settings.kind.name}')
+      ..writeln('error=${_status.error ?? '-'}')
+      ..writeln(
+        'registered=${_status.registered} keepAlive=${_status.keepAlive} '
+        'resident=${_settings.residentNotification}',
+      )
+      ..write(NotificationController.shared.diagnosticsReport);
+    await Clipboard.setData(ClipboardData(text: text.toString()));
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppStrings.t('mithkaxPushServiceErrorCopied'))),
     );
   }
 
