@@ -2416,9 +2416,11 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                       transcription.isNotEmpty
                           ? transcription
                           : message.videoNoteTranscriptionPending
-                          ? 'Transcribing…'
+                          ? AppStrings.t(AppStringKeys.messageTranscribing)
                           : message.videoNoteTranscriptionError ??
-                                'Transcribe video message',
+                                AppStrings.t(
+                                  AppStringKeys.messageTranscribeVideo,
+                                ),
                       style: TextStyle(
                         fontSize: 12,
                         height: 1.25,
@@ -6737,8 +6739,11 @@ class _MessageBubbleState extends State<_ScopedMessageBubble>
                           voice.transcription.isNotEmpty
                               ? voice.transcription
                               : voice.transcriptionPending
-                              ? 'Transcribing…'
-                              : voice.transcriptionError ?? 'Transcribe voice',
+                              ? AppStrings.t(AppStringKeys.messageTranscribing)
+                              : voice.transcriptionError ??
+                                    AppStrings.t(
+                                      AppStringKeys.messageTranscribeVoice,
+                                    ),
                           style: TextStyle(
                             fontSize: 12,
                             height: 1.25,

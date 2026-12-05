@@ -12,6 +12,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui show PlatformDispatcher;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:mithka/l10n/app_localizations.dart';
 import 'package:mithka/l10n/preview_texts.dart';
@@ -2441,6 +2442,10 @@ class ThemeController extends ChangeNotifier {
   /// still follows the system. In an explicit mode there is nothing temporary
   /// to do — the press is a normal toggle.
   void toggleDayNightTemporarily(Brightness currentBrightness) {
+    // A long press is a shortcut, not a settings change: answer it with one
+    // short haptic and no other feedback. The icon itself already shows the
+    // resulting mode, so a tooltip or a banner would only cover the screen.
+    unawaited(HapticFeedback.mediumImpact());
     if (_mode != AppearanceMode.system) {
       toggleDayNight(currentBrightness);
       return;

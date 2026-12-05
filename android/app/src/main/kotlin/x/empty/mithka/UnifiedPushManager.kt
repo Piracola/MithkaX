@@ -257,10 +257,12 @@ object UnifiedPushManager {
     private fun deliver(context: Context, payload: String) {
         if (PushServiceBridge.isEngineAttached()) {
             PushServiceBridge.deliverPayload(payload) {
-                PushFallbackNotifier.post(context, payload)
+                if (!PushFallbackNotifier.post(context, payload)) wake(context)
             }
-        } else {
-            PushFallbackNotifier.post(context, payload)
+        } else if (!PushFallbackNotifier.post(context, payload)) {
+            // Nothing renderable (opaque, service, or argument-less push):
+            // bring Dart back and let TDLib post the real notification.
+            wake(context)
         }
     }
 
