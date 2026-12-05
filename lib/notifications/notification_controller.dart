@@ -115,7 +115,7 @@ class NotificationController with WidgetsBindingObserver, ChangeNotifier {
   // description are shown in Android's own settings and follow the app locale.
   static AndroidNotificationChannel get _androidChannel =>
       AndroidNotificationChannel(
-        'messages',
+        'messages_v2',
         AppStrings.t(AppStringKeys.notificationChannelMessagesName),
         description: AppStrings.t(
           AppStringKeys.notificationChannelMessagesDescription,
@@ -340,6 +340,17 @@ class NotificationController with WidgetsBindingObserver, ChangeNotifier {
     }
   }
 
+  /// True when a resumed Activity owns this engine, false when the process
+  /// lives on through the keep-alive service. Null without the Android bridge.
+  Future<bool?> _nativeForeground() async {
+    if (defaultTargetPlatform != TargetPlatform.android) return null;
+    try {
+      return await _pushChannel.invokeMethod<bool>('isForeground');
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> _handle(Map<String, dynamic> update) async {
     final clientId = update.integer('@client_id') ?? _client.activeClientId;
     final isActiveAccount = clientId == _client.activeClientId;
@@ -465,8 +476,19 @@ class NotificationController with WidgetsBindingObserver, ChangeNotifier {
     final sender = raw.obj('sender_id');
     final senderId = sender?.int64('user_id') ?? sender?.int64('chat_id');
     if (HiddenSenderStore.shared.hides(senderId, chatId)) return;
+    // Dart's lifecycle is not the truth here: a cached engine restarted by
+    // the keep-alive service reports `resumed` with no window, and a stopped
+    // Activity is not always mirrored. A stale `resumed` sent every background
+    // message into an in-app banner nobody could see — the shade stayed empty
+    // while the connection notification was the only visible sign of life.
+    final nativeForeground = await _nativeForeground();
+    final lifecycleState = nativeForeground == null
+        ? _state
+        : (nativeForeground
+              ? AppLifecycleState.resumed
+              : AppLifecycleState.paused);
     final surface = notificationSurfaceFor(
-      lifecycleState: _state,
+      lifecycleState: lifecycleState,
       inAppBannersEnabled: _inAppBannersEnabled,
       systemNotificationsAvailable: _notificationsAvailable,
       hasAttachedView:

@@ -21,7 +21,7 @@ import org.json.JSONObject
  * reopens the app so TDLib can sync.
  */
 object PushFallbackNotifier {
-    private const val CHANNEL_ID = "mithka_push_messages"
+    private const val CHANNEL_ID = "mithka_push_messages_v2"
     private const val NOTIFICATION_ID_BASE = 0x4D590000
     private const val PREFS = "mithka_push_notifications"
     private const val KEY_POSTED = "posted_ids"

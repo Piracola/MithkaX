@@ -432,14 +432,24 @@ class UnreadBadge extends StatefulWidget {
     this.muted = false,
     this.onClear,
     this.chatAvatar = false,
+    this.hitSize = 44,
+    this.label,
   });
   final int count;
   final bool muted;
   final VoidCallback? onClear;
 
+  /// Pre-formatted count for callers outside the [ThemeController] scope
+  /// (topic tabs in tests and lightweight hosts); null uses the theme's
+  /// 99+ setting.
+  final String? label;
+
   /// Only the touch chat-row avatar badge uses the 17pt visual minimum.
-  /// Drag-clear hit geometry and all other badge users stay unchanged.
   final bool chatAvatar;
+
+  /// Side of the invisible touch box around the pill. The 18pt visual was
+  /// almost impossible to grab, and the drag only started inside it.
+  final double hitSize;
 
   @override
   State<UnreadBadge> createState() => _UnreadBadgeState();
@@ -481,32 +491,41 @@ class _UnreadBadgeState extends State<UnreadBadge> {
   Widget build(BuildContext context) {
     if (widget.count <= 0 || _broken) return const SizedBox.shrink();
     final color = _color(context);
-    final label = context.watch<ThemeController>().formatUnreadCount(
-      widget.count,
-    );
+    final label =
+        widget.label ??
+        context.watch<ThemeController>().formatUnreadCount(widget.count);
     final body = _UnreadBadgeBody(
       label: label,
       color: color,
       minimum: widget.chatAvatar ? 17 : AppMetric.unreadBadgeMin,
       fullCount: widget.chatAvatar ? widget.count : null,
     );
-    if (widget.onClear == null) return body;
     final visualSize = _visualSize(context, label);
-    final hitWidth = math.max(AppMetric.hitTarget, visualSize.width);
+    final hitWidth = math.max(widget.hitSize, visualSize.width);
+    final hitHeight = math.max(widget.hitSize, visualSize.height);
     final origin = Offset(
       hitWidth - visualSize.width / 2,
       visualSize.height / 2,
     );
-
-    return Listener(
-      behavior: HitTestBehavior.opaque,
-      onPointerDown: (_) => setState(() => _dragging = true),
-      onPointerMove: (event) => setState(() => _dragOffset += event.delta),
-      onPointerCancel: (_) => _reset(),
-      onPointerUp: (_) => _finishDrag(),
+    final draggable = widget.onClear != null;
+    // A Listener saw every pointer that crossed the badge, so scrolling a
+    // list with the finger on it dragged the counter and a normal vertical or
+    // horizontal swipe could also "clear" the chat. Horizontal drag is the
+    // only gesture the badge wants; the arena then decides against the row's
+    // swipe, and a tap still reaches the row underneath.
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onHorizontalDragStart: draggable
+          ? (_) => setState(() => _dragging = true)
+          : null,
+      onHorizontalDragUpdate: draggable
+          ? (details) => setState(() => _dragOffset += details.delta)
+          : null,
+      onHorizontalDragCancel: draggable ? _reset : null,
+      onHorizontalDragEnd: draggable ? (_) => _finishDrag() : null,
       child: SizedBox(
         width: hitWidth,
-        height: math.max(AppMetric.hitTarget, visualSize.height),
+        height: hitHeight,
         child: CustomPaint(
           painter: _UnreadBadgeMorphPainter(
             color: color,

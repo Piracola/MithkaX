@@ -15,6 +15,7 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.os.PowerManager
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 
@@ -38,12 +39,7 @@ import androidx.core.content.ContextCompat
  *    path could never bring the service back once the system stopped it.
  */
 class PushKeepAliveService : Service() {
-    /**
-     * A wake started by a push is a one-shot: the user did not ask to see the
-     * connection, so even the resident switch must not paint its notification
-     * over the message that is about to arrive.
-     */
-    private var quiet = false
+    private var wakeLock: PowerManager.WakeLock? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -56,10 +52,26 @@ class PushKeepAliveService : Service() {
         } catch (error: Throwable) {
             android.util.Log.w(TAG, "Could not start the cached engine", error)
         }
+        // A foreground service keeps the process, not the CPU. With the screen
+        // off the device went into Doze, TDLib's socket stopped being read and
+        // messages only arrived once the user opened the app — the exact
+        // "notifications only in the foreground" behaviour. The lock is held
+        // only while this service (in-app keep-alive or push fallback) runs.
+        try {
+            val power = getSystemService(POWER_SERVICE) as PowerManager
+            wakeLock = power.newWakeLock(
+                PowerManager.PARTIAL_WAKE_LOCK,
+                "mithka:keepalive",
+            ).apply {
+                setReferenceCounted(false)
+                acquire()
+            }
+        } catch (error: Throwable) {
+            android.util.Log.w(TAG, "Could not acquire the keep-alive wake lock", error)
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        quiet = intent?.getBooleanExtra(EXTRA_QUIET, false) == true
         // EVERY startForegroundService() delivery arms its own five-second
         // timer, and only a startForeground() reached from THAT delivery
         // cancels it (ActiveServices.setServiceForegroundInnerLocked clears
@@ -87,6 +99,11 @@ class PushKeepAliveService : Service() {
     }
 
     override fun onDestroy() {
+        try {
+            wakeLock?.release()
+        } catch (_: Throwable) {
+        }
+        wakeLock = null
         stopForegroundCompat()
         isRunning = false
         isForeground = false
@@ -108,26 +125,29 @@ class PushKeepAliveService : Service() {
         // A fallback start is a silent safety net: it must stay invisible even
         // when the user's resident-notification switch is on. Only a
         // user-chosen in-app keep-alive may show the resident notification.
-        val resident = !quiet &&
-            PushServiceStore.resident(this) &&
-            !PushServiceStore.keepAliveFallback(this)
-        // Android never allows a foreground service without a notification.
-        // The switch is about *seeing* it: when it is off the service enters
-        // the foreground on a channel created at IMPORTANCE_NONE, which the
-        // platform accepts but never shows in the shade or the status bar.
-        val channelId = if (resident) CHANNEL_VISIBLE else CHANNEL_HIDDEN
-        val notification = buildNotification(channelId, resident)
+        // The connection notification never belongs in the shade: it says
+        // nothing the user asked for and covers the message that is about to
+        // arrive. Even the resident switch is gone; the service always enters
+        // the foreground on the IMPORTANCE_NONE channel, which keeps Android's
+        // contract without rendering anything.
+        val notification = buildNotification(CHANNEL_HIDDEN, false)
         val entered = enterForeground(notification, reason)
         isForeground = entered
         // No stopForeground() here: leaving the foreground after satisfying
         // the start turns this into an ordinary background service, which the
-        // platform stops a few minutes later. The quiet channel is IMPORTANCE_MIN,
-        // so the entry is silent and carries no status-bar icon.
+        // platform stops a few minutes later. The hidden channel is
+        // IMPORTANCE_NONE, so the entry is never rendered.
         return entered
     }
 
     private fun enterForeground(notification: Notification, reason: String): Boolean {
         try {
+            // A notification cannot move to another channel once posted. The
+            // resident switch used to post this id on the visible channel;
+            // turning the switch off re-posted it on the hidden one but the
+            // shade kept the old entry forever. Cancel first, then post.
+            (getSystemService(NOTIFICATION_SERVICE) as NotificationManager)
+                .cancel(NOTIFICATION_ID)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
                 startForeground(
                     NOTIFICATION_ID,
@@ -172,26 +192,13 @@ class PushKeepAliveService : Service() {
     private fun createChannels() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = getSystemService(NotificationManager::class.java)
-        val visible = NotificationChannel(
-            CHANNEL_VISIBLE,
-            getString(R.string.push_keepalive_channel),
-            NotificationManager.IMPORTANCE_LOW,
-        ).apply {
-            setShowBadge(false)
-            setSound(null, null)
-        }
-        val quiet = NotificationChannel(
-            CHANNEL_QUIET,
-            getString(R.string.push_keepalive_channel_quiet),
-            NotificationManager.IMPORTANCE_MIN,
-        ).apply {
-            setShowBadge(false)
-            setSound(null, null)
-        }
-        // IMPORTANCE_NONE is a real channel importance: startForeground() is
-        // satisfied, the notification is never rendered. A fresh id, because
-        // the importance of an existing channel belongs to the user once it
-        // has been created and cannot be lowered from code.
+        // Earlier builds created a visible channel and a silent one for this
+        // service; a channel's importance belongs to the user once created and
+        // cannot be lowered from code, so those ids can never become invisible
+        // again. Drop them and start over on one IMPORTANCE_NONE channel.
+        manager.deleteNotificationChannel("mithka_push_keepalive")
+        manager.deleteNotificationChannel("mithka_push_keepalive_quiet")
+        manager.deleteNotificationChannel("mithka_push_keepalive_hidden")
         val hidden = NotificationChannel(
             CHANNEL_HIDDEN,
             getString(R.string.push_keepalive_channel_hidden),
@@ -200,7 +207,7 @@ class PushKeepAliveService : Service() {
             setShowBadge(false)
             setSound(null, null)
         }
-        manager.createNotificationChannels(listOf(visible, quiet, hidden))
+        manager.createNotificationChannel(hidden)
     }
 
     /**
@@ -241,9 +248,7 @@ class PushKeepAliveService : Service() {
 
     companion object {
         private const val TAG = "MithkaPush"
-        private const val CHANNEL_VISIBLE = "mithka_push_keepalive"
-        private const val CHANNEL_QUIET = "mithka_push_keepalive_quiet"
-        private const val CHANNEL_HIDDEN = "mithka_push_keepalive_hidden"
+                        private const val CHANNEL_HIDDEN = "mithka_push_keepalive_hidden_v2"
         private const val EXTRA_QUIET = "mithka_push_keepalive_quiet"
         private const val NOTIFICATION_ID = 0x4D58
         private const val JOB_ID = 0x4D59

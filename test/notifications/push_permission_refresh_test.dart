@@ -50,4 +50,25 @@ void main() {
       contains('unawaited(_refreshNotificationAvailability())'),
     );
   });
+
+  test('the surface asks native whether a window is actually resumed', () {
+    expect(controller, contains('_nativeForeground()'));
+    expect(controller, contains("invokeMethod<bool>('isForeground')"));
+    final bridge = File(
+      'android/app/src/main/kotlin/x/empty/mithka/PushServiceBridge.kt',
+    ).readAsStringSync();
+    expect(bridge, contains('"isForeground" -> result.success'));
+  });
+
+  test('messages use a fresh channel id and the keep-alive none', () {
+    final details = File(
+      'lib/notifications/system_notification_details.dart',
+    ).readAsStringSync();
+    expect(details, contains("'messages_v2'"));
+    final service = File(
+      'android/app/src/main/kotlin/x/empty/mithka/PushKeepAliveService.kt',
+    ).readAsStringSync();
+    expect(service, contains('IMPORTANCE_NONE'));
+    expect(service, contains('deleteNotificationChannel'));
+  });
 }

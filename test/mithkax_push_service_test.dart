@@ -150,12 +150,12 @@ void main() {
     final source = File(
       'android/app/src/main/kotlin/x/empty/mithka/PushKeepAliveService.kt',
     ).readAsStringSync();
-    // A non-resident run still has to stay in the foreground: dropping to a
-    // background service right after startForeground() is what the platform
-    // stops a few minutes later. The quiet IMPORTANCE_MIN channel is what makes
-    // it invisible instead.
-    expect(source, contains('CHANNEL_QUIET'));
-    expect(source, contains('IMPORTANCE_MIN'));
+    // The service stays in the foreground (a background service is stopped a
+    // few minutes later) but on an IMPORTANCE_NONE channel: the user asked for
+    // no connection notification in any mode, not for a quieter one.
+    expect(source, contains('CHANNEL_HIDDEN'));
+    expect(source, contains('IMPORTANCE_NONE'));
+    expect(source, isNot(contains('CHANNEL_QUIET')));
     // The promotion itself must be the last word: no stopForeground() on the
     // start path.
     expect(

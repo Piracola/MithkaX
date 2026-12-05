@@ -187,15 +187,6 @@ class _PushServiceSectionState extends State<PushServiceSection>
               ),
               onTap: _pickKind,
             ),
-            if (kind == PushServiceKind.inApp)
-              SettingsSwitchRow(
-                key: const ValueKey('mithkax-push-resident-notification'),
-                title: AppStrings.t('mithkaxPushServiceResident'),
-                value: _settings.residentNotification,
-                leading: const SettingsLeadingIcon(icon: HeroAppIcons.bell),
-                onChanged: (value) =>
-                    unawaited(_settings.setResidentNotification(value)),
-              ),
             if (kind == PushServiceKind.unifiedPush) ...[
               SettingsRow(
                 key: const ValueKey('mithkax-push-gateway'),
