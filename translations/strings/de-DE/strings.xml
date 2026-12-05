@@ -2557,6 +2557,8 @@
     <string name="mithkaxPushServiceStatusFallback">Rückfall: In-App-Verbindung</string>
     <string name="mithkaxPushServiceStatusNoDistributor">Kein UnifiedPush-Distributor gefunden</string>
     <string name="mithkaxPushServiceStatusUnavailable">Push-Dienst nicht verfügbar</string>
+    <string name="mithkaxPushServiceStatusNotificationsOff">Benachrichtigungen sind ausgeschaltet</string>
+    <string name="mithkaxPushServiceOpenNotificationSettings">Benachrichtigungseinstellungen öffnen</string>
     <string name="mithkaxPushServiceRestartNote">Push-Änderungen gelten sofort. Falls Benachrichtigungen ausbleiben, starte die App neu.</string>
     <plurals name="momentsCommentCount">
         <item quantity="one">{count} Kommentar</item>

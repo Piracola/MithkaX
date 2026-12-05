@@ -2557,6 +2557,8 @@
     <string name="mithkaxPushServiceStatusFallback">Repliegue: conexión en la app</string>
     <string name="mithkaxPushServiceStatusNoDistributor">No se encontró ningún distribuidor UnifiedPush</string>
     <string name="mithkaxPushServiceStatusUnavailable">Servicio push no disponible</string>
+    <string name="mithkaxPushServiceStatusNotificationsOff">Las notificaciones están desactivadas</string>
+    <string name="mithkaxPushServiceOpenNotificationSettings">Abrir ajustes de notificaciones</string>
     <string name="mithkaxPushServiceRestartNote">Los cambios se aplican al instante. Si las notificaciones se detienen, reinicia la app.</string>
     <plurals name="momentsCommentCount">
         <item quantity="one">{count} comentario</item>

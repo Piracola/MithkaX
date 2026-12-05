@@ -2549,6 +2549,8 @@
     <string name="mithkaxPushServiceStatusFallback">アプリ内接続にフォールバック</string>
     <string name="mithkaxPushServiceStatusNoDistributor">UnifiedPush ディストリビューターが見つかりません</string>
     <string name="mithkaxPushServiceStatusUnavailable">プッシュサービスを利用できません</string>
+    <string name="mithkaxPushServiceStatusNotificationsOff">通知がオフになっています</string>
+    <string name="mithkaxPushServiceOpenNotificationSettings">通知設定を開く</string>
     <string name="mithkaxPushServiceRestartNote">プッシュ設定はすぐに反映されます。通知が止まった場合はアプリを再起動してください。</string>
     <plurals name="momentsCommentCount">
         <item quantity="other">{count} 件のコメント</item>

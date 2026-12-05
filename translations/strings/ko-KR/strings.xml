@@ -2549,6 +2549,8 @@
     <string name="mithkaxPushServiceStatusFallback">앱 내 연결로 대체됨</string>
     <string name="mithkaxPushServiceStatusNoDistributor">UnifiedPush 배포자를 찾을 수 없음</string>
     <string name="mithkaxPushServiceStatusUnavailable">푸시 서비스를 사용할 수 없음</string>
+    <string name="mithkaxPushServiceStatusNotificationsOff">알림이 꺼져 있습니다</string>
+    <string name="mithkaxPushServiceOpenNotificationSettings">알림 설정 열기</string>
     <string name="mithkaxPushServiceRestartNote">푸시 설정은 즉시 적용됩니다. 알림이 멈추면 앱을 다시 시작하세요.</string>
     <plurals name="momentsCommentCount">
         <item quantity="other">댓글 {count}개</item>

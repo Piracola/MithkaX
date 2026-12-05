@@ -147,6 +147,11 @@ class NotificationController with WidgetsBindingObserver, ChangeNotifier {
   bool _ready = false;
   bool _notificationsAvailable = true;
 
+  /// Set by [PushDeviceRegistrar] so a permission granted while the app was in
+  /// the background can restart registration without the controller importing
+  /// the registrar back.
+  VoidCallback? onNotificationsBecameAvailable;
+
   /// False once the OS refused (or the user denied) notification permission;
   /// remote push is pointless in that state and the push transport falls back
   /// to the in-app connection.
@@ -260,6 +265,15 @@ class NotificationController with WidgetsBindingObserver, ChangeNotifier {
   }
 
   Future<void> requestPermissions() async {
+    // A keep-alive or push wake boots Dart with no window. The plugin's
+    // request runs through an Activity that does not exist and answers false
+    // even when the permission is granted; trusting that answer muted every
+    // notification for the rest of the process, which is exactly what a killed
+    // app reopened later looked like. Only read the state without a view.
+    if (WidgetsBinding.instance.platformDispatcher.views.isEmpty) {
+      await _refreshNotificationAvailability();
+      return;
+    }
     try {
       final androidGranted = await _plugin
           .resolvePlatformSpecificImplementation<
@@ -281,16 +295,49 @@ class NotificationController with WidgetsBindingObserver, ChangeNotifier {
           macosGranted == false) {
         _notificationsAvailable = false;
       }
+      // The request's return value is only a hint: some ROMs answer false
+      // while the permission is in fact granted. The system state is the
+      // source of truth.
+      await _refreshNotificationAvailability();
     } on PlatformException catch (error) {
       _notificationsAvailable = false;
       debugPrint('Local notification permission request failed: $error');
     }
   }
 
+  /// Re-reads the OS notification switch and restart registration when it
+  /// came back on (the user may have flipped it in system settings while the
+  /// app was backgrounded).
+  Future<void> refreshNotificationAvailability() =>
+      _refreshNotificationAvailability();
+
+  Future<void> _refreshNotificationAvailability() async {
+    if (defaultTargetPlatform != TargetPlatform.android) return;
+    try {
+      final enabled = await _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >()
+          ?.areNotificationsEnabled();
+      if (enabled == null) return;
+      final becameAvailable = enabled && !_notificationsAvailable;
+      _notificationsAvailable = enabled;
+      if (becameAvailable) onNotificationsBecameAvailable?.call();
+    } catch (error) {
+      // A test binding or a platform without the plugin has no notification
+      // platform instance; the check is advisory and must not break start-up.
+      debugPrint('Notification availability check failed: $error');
+    }
+  }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     _state = state;
-    if (state != AppLifecycleState.resumed) dismissInAppBanner();
+    if (state != AppLifecycleState.resumed) {
+      dismissInAppBanner();
+    } else {
+      unawaited(_refreshNotificationAvailability());
+    }
   }
 
   Future<void> _handle(Map<String, dynamic> update) async {

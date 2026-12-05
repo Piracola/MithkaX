@@ -11,6 +11,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 import '../components/app_icons.dart';
 import '../components/ui_components.dart';
@@ -88,9 +89,11 @@ class _PushServiceSectionState extends State<PushServiceSection>
         _status.error == 'unified_unavailable') {
       return AppStrings.t('mithkaxPushServiceStatusNoDistributor');
     }
+    if (_status.error == 'notifications_disabled') {
+      return AppStrings.t('mithkaxPushServiceStatusNotificationsOff');
+    }
     if (_status.error == 'fcm_unavailable' ||
-        _status.error == 'registration_failed' ||
-        _status.error == 'notifications_disabled') {
+        _status.error == 'registration_failed') {
       return AppStrings.t('mithkaxPushServiceStatusUnavailable');
     }
     if (_settings.kind == PushServiceKind.inApp) {
@@ -228,6 +231,15 @@ class _PushServiceSectionState extends State<PushServiceSection>
                 ),
                 showChevron: false,
                 onTap: () => unawaited(_copyDetail(context)),
+              ),
+            if (_status.error == 'notifications_disabled')
+              SettingsRow(
+                key: const ValueKey('mithkax-push-open-notification-settings'),
+                title: AppStrings.t(
+                  'mithkaxPushServiceOpenNotificationSettings',
+                ),
+                leading: const SettingsLeadingIcon(icon: HeroAppIcons.bell),
+                onTap: () => unawaited(openAppSettings()),
               ),
             if (_hasError)
               SettingsRow(

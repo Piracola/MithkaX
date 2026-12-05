@@ -2557,6 +2557,8 @@
     <string name="mithkaxPushServiceStatusFallback">Fallback: in-app connection</string>
     <string name="mithkaxPushServiceStatusNoDistributor">No UnifiedPush distributor found</string>
     <string name="mithkaxPushServiceStatusUnavailable">Push service unavailable</string>
+    <string name="mithkaxPushServiceStatusNotificationsOff">Notifications are turned off</string>
+    <string name="mithkaxPushServiceOpenNotificationSettings">Open notification settings</string>
     <string name="mithkaxPushServiceRestartNote">Push changes apply immediately. If notifications stop, restart the app.</string>
     <plurals name="momentsCommentCount">
         <item quantity="one">{count} comment</item>
