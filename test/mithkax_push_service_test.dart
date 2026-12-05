@@ -131,11 +131,13 @@ void main() {
 
   test('manual Android plugin registry includes firebase_messaging', () {
     final source = File(
-      'android/app/src/main/kotlin/x/empty/mithka/MainActivity.kt',
+      'android/app/src/main/kotlin/x/empty/mithka/AppPluginRegistrant.kt',
     ).readAsStringSync();
     // The app registers plugins by hand instead of calling
     // GeneratedPluginRegistrant. Without this entry FirebaseMessaging's method
     // channel has no handler, so getToken() fails before it reaches FCM.
+    // The list lives in AppPluginRegistrant because a push can boot the
+    // engine before any Activity exists.
     expect(
       source,
       contains(
