@@ -68,7 +68,7 @@ void main() {
     final service = File(
       'android/app/src/main/kotlin/x/empty/mithka/PushKeepAliveService.kt',
     ).readAsStringSync();
-    expect(service, contains('IMPORTANCE_NONE'));
+    expect(service, contains('IMPORTANCE_LOW'));
     expect(service, contains('deleteNotificationChannel'));
   });
 }

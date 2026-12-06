@@ -2367,6 +2367,10 @@
     <string name="messageActionReplies">답글 보기</string>
     <string name="messageActionReport">신고</string>
     <string name="messageActionSaveAs">다른 이름으로 저장…</string>
+    <string name="imageViewerSaveAlbumTitle">미디어 저장</string>
+    <string name="imageViewerSaveAlbumMessage">이 앨범에는 미디어가 {value1}개 있습니다. 이 항목만 저장할까요, 아니면 앨범의 모든 항목을 저장할까요?</string>
+    <string name="imageViewerSaveAlbumOne">이 항목만</string>
+    <string name="imageViewerSaveAlbumAll">전체 {value1}개 저장</string>
     <string name="messageActionSaveToPhotos">사진에 저장</string>
     <string name="messageActionSelectText">텍스트 선택</string>
     <string name="messageActionSetTodo">할 일로 설정</string>

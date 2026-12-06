@@ -2503,6 +2503,14 @@ abstract final class AppStringKeys {
   static const messageActionReport = 'messageActionReport';
   static const messageActionSaveAs = 'messageActionSaveAs';
   static const messageActionSaveToPhotos = 'messageActionSaveToPhotos';
+
+  static const imageViewerSaveAlbumTitle = 'imageViewerSaveAlbumTitle';
+
+  static const imageViewerSaveAlbumMessage = 'imageViewerSaveAlbumMessage';
+
+  static const imageViewerSaveAlbumOne = 'imageViewerSaveAlbumOne';
+
+  static const imageViewerSaveAlbumAll = 'imageViewerSaveAlbumAll';
   static const messageActionSelectText = 'messageActionSelectText';
   static const messageActionSetTodo = 'messageActionSetTodo';
   static const messageActionSticker = 'messageActionSticker';

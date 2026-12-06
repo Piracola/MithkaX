@@ -5185,6 +5185,7 @@ class _ChatViewState extends State<ChatView> {
         onOpenForwarded: _openForwardedMessage,
         onTapViaBot: (message) => unawaited(_activateMessageViaBot(message)),
         onOpenImage: _openImage,
+        onOpenAlbumImage: _openImageFromAlbum,
         onPlayVideo: _playVideo,
         onEditCaption: (message) => unawaited(_editMessageText(message)),
         onOpenReply: _openReplyMessage,

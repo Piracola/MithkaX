@@ -2374,6 +2374,10 @@
     <string name="messageActionReplies">Antworten anzeigen</string>
     <string name="messageActionReport">Melden</string>
     <string name="messageActionSaveAs">Speichern unter…</string>
+    <string name="imageViewerSaveAlbumTitle">Medien speichern</string>
+    <string name="imageViewerSaveAlbumMessage">Dies ist ein Album mit {value1} Medien. Nur dieses speichern oder alle Medien des Albums?</string>
+    <string name="imageViewerSaveAlbumOne">Nur dieses</string>
+    <string name="imageViewerSaveAlbumAll">Alle {value1} speichern</string>
     <string name="messageActionSaveToPhotos">In Fotos sichern</string>
     <string name="messageActionSelectText">Text auswählen</string>
     <string name="messageActionSetTodo">Als Aufgabe markieren</string>

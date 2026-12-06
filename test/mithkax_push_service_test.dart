@@ -150,18 +150,13 @@ void main() {
     final source = File(
       'android/app/src/main/kotlin/x/empty/mithka/PushKeepAliveService.kt',
     ).readAsStringSync();
-    // The service stays in the foreground (a background service is stopped a
-    // few minutes later) but on an IMPORTANCE_NONE channel: the user asked for
-    // no connection notification in any mode, not for a quieter one.
-    expect(source, contains('CHANNEL_HIDDEN'));
-    expect(source, contains('IMPORTANCE_NONE'));
+    // One silent channel; the entry only exists while the service is in the
+    // foreground, and the service leaves the foreground while a window is up.
+    expect(source, contains('CHANNEL_VISIBLE'));
+    expect(source, contains('IMPORTANCE_LOW'));
+    expect(source, contains('setSilent(true)'));
     expect(source, isNot(contains('CHANNEL_QUIET')));
-    // The promotion itself must be the last word: no stopForeground() on the
-    // start path.
-    expect(
-      source.replaceAll(RegExp(r'//[^\n]*'), ''),
-      isNot(contains('stopForegroundCompat()\n        return entered')),
-    );
+    expect(source, contains('applyWindowVisibility()'));
   });
 
   test('the keep-alive restarts through a job and owns an engine', () {

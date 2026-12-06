@@ -2367,6 +2367,10 @@
     <string name="messageActionReplies">返信を見る</string>
     <string name="messageActionReport">報告</string>
     <string name="messageActionSaveAs">名前を付けて保存…</string>
+    <string name="imageViewerSaveAlbumTitle">メディアを保存</string>
+    <string name="imageViewerSaveAlbumMessage">このアルバムには {value1} 件のメディアがあります。この1件だけ保存しますか、それともアルバム内のすべてを保存しますか？</string>
+    <string name="imageViewerSaveAlbumOne">この1件</string>
+    <string name="imageViewerSaveAlbumAll">すべて保存（{value1} 件）</string>
     <string name="messageActionSaveToPhotos">写真に保存</string>
     <string name="messageActionSelectText">テキストを選択</string>
     <string name="messageActionSetTodo">ToDo に設定</string>

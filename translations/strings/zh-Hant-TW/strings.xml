@@ -2367,6 +2367,10 @@
     <string name="messageActionReplies">查看回覆</string>
     <string name="messageActionReport">檢舉</string>
     <string name="messageActionSaveAs">另存新檔…</string>
+    <string name="imageViewerSaveAlbumTitle">儲存媒體</string>
+    <string name="imageViewerSaveAlbumMessage">這是一個包含 {value1} 個媒體的相冊。要儲存目前這個，還是儲存相冊裡的全部媒體？</string>
+    <string name="imageViewerSaveAlbumOne">僅目前</string>
+    <string name="imageViewerSaveAlbumAll">儲存全部 {value1} 個</string>
     <string name="messageActionSaveToPhotos">儲存到相簿</string>
     <string name="messageActionSelectText">選取文字</string>
     <string name="messageActionSetTodo">置頂</string>

@@ -2374,6 +2374,10 @@
     <string name="messageActionReplies">View replies</string>
     <string name="messageActionReport">Report</string>
     <string name="messageActionSaveAs">Save As…</string>
+    <string name="imageViewerSaveAlbumTitle">Save media</string>
+    <string name="imageViewerSaveAlbumMessage">This is an album of {value1} items. Save just this one, or every item in the album?</string>
+    <string name="imageViewerSaveAlbumOne">This one</string>
+    <string name="imageViewerSaveAlbumAll">Save all {value1}</string>
     <string name="messageActionSaveToPhotos">Save to Photos</string>
     <string name="messageActionSelectText">Select text</string>
     <string name="messageActionSetTodo">Pin</string>
