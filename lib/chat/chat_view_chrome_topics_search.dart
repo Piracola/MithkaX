@@ -1078,7 +1078,7 @@ extension _ChatViewChrome on _ChatViewState {
       if (_vm.canReorderPinnedTopics && topic.isPinned)
         AppMenuAction(
           key: 'reorder-tabs',
-          label: AppStrings.t(AppStringKeys.mithkaxTopicTabsReorder),
+          label: AppStrings.t(AppStringKeys.topicTabsReorder),
           icon: HeroAppIcons.arrowsRightLeft,
           onSelected: () => _updateState(() => _reorderingTopicTabs = true),
         ),

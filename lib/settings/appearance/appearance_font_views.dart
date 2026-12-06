@@ -9,7 +9,7 @@ class ChannelBottomBarSettingsView extends StatelessWidget {
     const appearance = AppearanceView();
     return SettingsPageScaffold(
       key: const ValueKey('channel-bottom-bar-settings-page'),
-      title: AppStrings.t(AppStringKeys.mithkaxChannelBottomBar),
+      title: AppStrings.t(AppStringKeys.channelBottomBar),
       onBack: () => Navigator.of(context).pop(),
       child: SettingsListView(
         children: [
@@ -27,7 +27,7 @@ class ChannelBottomBarSettingsView extends StatelessWidget {
               ),
           ]),
           SettingsNote(
-            text: AppStrings.t(AppStringKeys.mithkaxChannelBottomBarNote),
+            text: AppStrings.t(AppStringKeys.channelBottomBarNote),
           ),
         ],
       ),

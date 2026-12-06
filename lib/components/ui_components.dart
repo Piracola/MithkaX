@@ -644,6 +644,13 @@ class _FreeDragGestureRecognizer extends OneSequenceGestureRecognizer {
         } else {
           onCancel?.call();
         }
+      } else if (event is PointerUpEvent) {
+        // A tap is NOT the badge's gesture. This recogniser sits deeper in the
+        // tree than the row's own tap handler, so on the arena's sweep it
+        // would win the pointer and silently do nothing — a tap on the pill
+        // (whose 44pt touch box covers the avatar's corner) never opened the
+        // chat. Rejecting here, before the sweep, hands the tap to the row.
+        resolve(GestureDisposition.rejected);
       }
       _down.remove(event.pointer);
       stopTrackingPointer(event.pointer);
