@@ -116,7 +116,6 @@ class ImageMediaAlbumBubble extends StatelessWidget {
     this.onOpenForwarded,
     this.onTapViaBot,
     this.onOpenImage,
-    this.onOpenAlbumImage,
     this.onPlayVideo,
     this.onEditCaption,
     this.onOpenReply,
@@ -180,10 +179,6 @@ class ImageMediaAlbumBubble extends StatelessWidget {
   final ValueChanged<ChatMessage>? onOpenForwarded;
   final ValueChanged<ChatMessage>? onTapViaBot;
   final ValueChanged<ChatMessage>? onOpenImage;
-
-  /// A tap on a tile: opens the viewer on the album's own media, which is what
-  /// Telegram pages there. Falls back to [onOpenImage] when unset.
-  final ValueChanged<ChatMessage>? onOpenAlbumImage;
   final ValueChanged<ChatMessage>? onPlayVideo;
   final ValueChanged<ChatMessage>? onEditCaption;
   final MessageReplyJump? onOpenReply;
@@ -1192,7 +1187,7 @@ class ImageMediaAlbumBubble extends StatelessWidget {
             } else if (message.video != null) {
               onPlayVideo?.call(message);
             } else {
-              (onOpenAlbumImage ?? onOpenImage)?.call(message);
+              onOpenImage?.call(message);
             }
           },
           onLongPress: selecting ? null : showActions,

@@ -753,35 +753,14 @@ extension _ChatViewActions on _ChatViewState {
     if (target != null) _vm.setReply(target);
   }
 
-  /// How the picture viewer pages a message opened from the chat.
+  /// The chat's media, in transcript order, one page per message.
   ///
-  /// Telegram/Nagram page the media of the message's own album when the tap
-  /// came from an album, and the chat's photo/video stream (each message
-  /// contributing its own picture, which is a video's thumbnail too) for a
-  /// standalone message. Both keep every visual message once, in transcript
-  /// order, so a swipe never jumps to an unrelated message's media.
-  _ViewerGallery _viewerGalleryFor(
-    ChatMessage message, {
-    required bool fromAlbum,
-  }) {
-    if (fromAlbum && message.mediaAlbumId != 0) {
-      final album = _vm.messages
-          .where(
-            (candidate) =>
-                candidate.mediaAlbumId == message.mediaAlbumId &&
-                candidate.isAlbumVisualMedia &&
-                canPreviewMediaAlongside(candidate, message),
-          )
-          .toList();
-      if (album.length > 1 && album.any((m) => m.id == message.id)) {
-        return _ViewerGallery(
-          messages: album,
-          animations: <TdFileRef?>[
-            for (final member in album) member.isPhoto ? null : member.video,
-          ],
-        );
-      }
-    }
+  /// Every visual message contributes exactly its own picture — a video's
+  /// still is its thumbnail page — so a swipe never repeats a message and
+  /// never skips one. An album is NOT a fence: Telegram/Nagram keep paging
+  /// past an album's first or last picture into the neighbouring messages,
+  /// and readers expect the same here.
+  _ViewerGallery _viewerGalleryFor(ChatMessage message) {
     final stream = _vm.messages
         .where(
           (candidate) =>
@@ -800,7 +779,7 @@ extension _ChatViewActions on _ChatViewState {
 
   void _openImage(ChatMessage message) {
     final selected = message.image;
-    final gallery = _viewerGalleryFor(message, fromAlbum: false);
+    final gallery = _viewerGalleryFor(message);
     final streamItems = [for (final m in gallery.messages) m.image!];
     var streamStart = gallery.messages.indexWhere((m) => m.id == message.id);
     if (streamStart < 0 && selected != null) {
@@ -826,28 +805,6 @@ extension _ChatViewActions on _ChatViewState {
             for (var i = 0; i < streamItems.length; i++)
               i < gallery.animations.length ? gallery.animations[i] : null,
         ],
-        messageActions: _imageMessageActions(
-          gallery.messages,
-          albumMemberIds: _albumMembersByGalleryIndex(gallery.messages),
-        ),
-        metadata: MediaMetadata.listFor(
-          gallery.messages,
-          enabled: context.read<ThemeController>().mediaMetadataEnabled,
-        ),
-      ),
-    );
-  }
-
-  void _openImageFromAlbum(ChatMessage message) {
-    final gallery = _viewerGalleryFor(message, fromAlbum: true);
-    final items = [for (final m in gallery.messages) m.image!];
-    final start = gallery.messages.indexWhere((m) => m.id == message.id);
-    unawaited(
-      openImagePreview(
-        context,
-        items: items,
-        startIndex: start < 0 ? 0 : start,
-        animations: gallery.animations,
         messageActions: _imageMessageActions(
           gallery.messages,
           albumMemberIds: _albumMembersByGalleryIndex(gallery.messages),
