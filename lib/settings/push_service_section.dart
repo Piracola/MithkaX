@@ -243,9 +243,7 @@ class _PushServiceSectionState extends State<PushServiceSection>
             if (!_notificationsOn || _status.error == 'notifications_disabled')
               SettingsRow(
                 key: const ValueKey('mithka-push-open-notification-settings'),
-                title: AppStrings.t(
-                  'pushServiceOpenNotificationSettings',
-                ),
+                title: AppStrings.t('pushServiceOpenNotificationSettings'),
                 leading: const SettingsLeadingIcon(icon: HeroAppIcons.bell),
                 onTap: () => unawaited(openAppSettings()),
               ),

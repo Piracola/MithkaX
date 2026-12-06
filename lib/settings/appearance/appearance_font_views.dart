@@ -26,9 +26,7 @@ class ChannelBottomBarSettingsView extends StatelessWidget {
                 ),
               ),
           ]),
-          SettingsNote(
-            text: AppStrings.t(AppStringKeys.channelBottomBarNote),
-          ),
+          SettingsNote(text: AppStrings.t(AppStringKeys.channelBottomBarNote)),
         ],
       ),
     );

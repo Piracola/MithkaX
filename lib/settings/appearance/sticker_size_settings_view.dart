@@ -59,9 +59,7 @@ class StickerSizeSettingsView extends StatelessWidget {
               ],
             ),
           ),
-          SettingsNote(
-            text: AppStrings.t(AppStringKeys.stickerSizeNote),
-          ),
+          SettingsNote(text: AppStrings.t(AppStringKeys.stickerSizeNote)),
           const SizedBox(height: AppSpacing.sm),
           SettingsPanel(
             padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),

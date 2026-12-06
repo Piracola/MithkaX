@@ -118,14 +118,20 @@ abstract final class AppStringKeys {
   static const archiveSettingsTitle = 'archiveSettingsTitle';
   static const archiveSettingsOpen = 'archiveSettingsOpen';
   static const archiveSettingsUnmutedChats = 'archiveSettingsUnmutedChats';
-  static const archiveSettingsUnmutedChatsAlways = 'archiveSettingsUnmutedChatsAlways';
-  static const archiveSettingsUnmutedChatsInfo = 'archiveSettingsUnmutedChatsInfo';
+  static const archiveSettingsUnmutedChatsAlways =
+      'archiveSettingsUnmutedChatsAlways';
+  static const archiveSettingsUnmutedChatsInfo =
+      'archiveSettingsUnmutedChatsInfo';
   static const archiveSettingsFolderChats = 'archiveSettingsFolderChats';
-  static const archiveSettingsFolderChatsAlways = 'archiveSettingsFolderChatsAlways';
-  static const archiveSettingsFolderChatsInfo = 'archiveSettingsFolderChatsInfo';
+  static const archiveSettingsFolderChatsAlways =
+      'archiveSettingsFolderChatsAlways';
+  static const archiveSettingsFolderChatsInfo =
+      'archiveSettingsFolderChatsInfo';
   static const archiveSettingsUnknownChats = 'archiveSettingsUnknownChats';
-  static const archiveSettingsUnknownChatsAlways = 'archiveSettingsUnknownChatsAlways';
-  static const archiveSettingsUnknownChatsInfo = 'archiveSettingsUnknownChatsInfo';
+  static const archiveSettingsUnknownChatsAlways =
+      'archiveSettingsUnknownChatsAlways';
+  static const archiveSettingsUnknownChatsInfo =
+      'archiveSettingsUnknownChatsInfo';
   static const archiveSettingsSaveFailed = 'archiveSettingsSaveFailed';
   static const archiveSettingsLoadFailed = 'archiveSettingsLoadFailed';
   static const archiveSettingsStale = 'archiveSettingsStale';
@@ -144,9 +150,11 @@ abstract final class AppStringKeys {
   static const storageDownloadPrivate = 'storageDownloadPrivate';
   static const storageDownloadRestart = 'storageDownloadRestart';
   static const storageDownloadSaveHint = 'storageDownloadSaveHint';
-  static const storageDownloadMigrationFailed = 'storageDownloadMigrationFailed';
+  static const storageDownloadMigrationFailed =
+      'storageDownloadMigrationFailed';
   static const storageDownloadLocationFailed = 'storageDownloadLocationFailed';
-  static const storageDownloadFolderNotSelected = 'storageDownloadFolderNotSelected';
+  static const storageDownloadFolderNotSelected =
+      'storageDownloadFolderNotSelected';
   static const storageDownloadCurrent = 'storageDownloadCurrent';
   static const appIconBackgroundNeutral = 'appIconBackgroundNeutral';
   static const appIconBackgroundPinkPurple = 'appIconBackgroundPinkPurple';
@@ -161,7 +169,8 @@ abstract final class AppStringKeys {
   static const appIconPenguinTelegramBlue = 'appIconPenguinTelegramBlue';
   static const appIconPixelPenguinNeutral = 'appIconPixelPenguinNeutral';
   static const appIconPixelPenguinPinkPurple = 'appIconPixelPenguinPinkPurple';
-  static const appIconPixelPenguinTelegramBlue = 'appIconPixelPenguinTelegramBlue';
+  static const appIconPixelPenguinTelegramBlue =
+      'appIconPixelPenguinTelegramBlue';
   static const appIconUse = 'appIconUse';
   static const appIconCurrentHeading = 'appIconCurrentHeading';
   static const appIconCurrentNote = 'appIconCurrentNote';
@@ -204,20 +213,25 @@ abstract final class AppStringKeys {
   static const appIconSunflower = 'appIconSunflower';
   static const appIconSurfboard = 'appIconSurfboard';
   static const appIconTennis = 'appIconTennis';
-  static const appearancePreviewChatTextSample = 'appearancePreviewChatTextSample';
-  static const appearancePreviewMessageSample = 'appearancePreviewMessageSample';
+  static const appearancePreviewChatTextSample =
+      'appearancePreviewChatTextSample';
+  static const appearancePreviewMessageSample =
+      'appearancePreviewMessageSample';
   static const appearancePreviewUsersSample = 'appearancePreviewUsersSample';
   static const appearanceShowFolderBadges = 'appearanceShowFolderBadges';
   static const appearanceHideAllChatsFolder = 'appearanceHideAllChatsFolder';
   static const chatInputResizeMessageInput = 'chatInputResizeMessageInput';
   static const chatMembersRemovedTitle = 'chatMembersRemovedTitle';
-  static const chatMembersSubscribersTitleWithCount = 'chatMembersSubscribersTitleWithCount';
+  static const chatMembersSubscribersTitleWithCount =
+      'chatMembersSubscribersTitleWithCount';
   static const chatMembersUnban = 'chatMembersUnban';
   static const chatMembersUnbanConfirmation = 'chatMembersUnbanConfirmation';
-  static const debugBubblePreviewExperimental = 'debugBubblePreviewExperimental';
+  static const debugBubblePreviewExperimental =
+      'debugBubblePreviewExperimental';
   static const debugBubblePreviewGenres = 'debugBubblePreviewGenres';
   static const groupManagementChannelName = 'groupManagementChannelName';
-  static const groupManagementChannelSubscribers = 'groupManagementChannelSubscribers';
+  static const groupManagementChannelSubscribers =
+      'groupManagementChannelSubscribers';
   static const groupManagementRemovedUsers = 'groupManagementRemovedUsers';
   static const groupManagementRetry = 'groupManagementRetry';
   static const hiddenSendersEmpty = 'hiddenSendersEmpty';
@@ -234,16 +248,21 @@ abstract final class AppStringKeys {
   static const mainTabResizeSidebar = 'mainTabResizeSidebar';
   static const messageBubbleApply = 'messageBubbleApply';
   static const messageBubbleRepoApplied = 'messageBubbleRepoApplied';
-  static const messageBubbleRepoDownloadFailed = 'messageBubbleRepoDownloadFailed';
+  static const messageBubbleRepoDownloadFailed =
+      'messageBubbleRepoDownloadFailed';
   static const messageBubbleRepoPreview = 'messageBubbleRepoPreview';
   static const messageBubbleRepoSizeRule = 'messageBubbleRepoSizeRule';
   static const messageBubbleRepoTitle = 'messageBubbleRepoTitle';
-  static const messageBubbleSettingsAllMessages = 'messageBubbleSettingsAllMessages';
+  static const messageBubbleSettingsAllMessages =
+      'messageBubbleSettingsAllMessages';
   static const messageBubbleSettingsApplyTo = 'messageBubbleSettingsApplyTo';
-  static const messageBubbleSettingsOpenFailed = 'messageBubbleSettingsOpenFailed';
+  static const messageBubbleSettingsOpenFailed =
+      'messageBubbleSettingsOpenFailed';
   static const messageBubbleSettingsOpenRepo = 'messageBubbleSettingsOpenRepo';
-  static const messageBubbleSettingsOwnMessages = 'messageBubbleSettingsOwnMessages';
-  static const messageBubbleSettingsRepoDescription = 'messageBubbleSettingsRepoDescription';
+  static const messageBubbleSettingsOwnMessages =
+      'messageBubbleSettingsOwnMessages';
+  static const messageBubbleSettingsRepoDescription =
+      'messageBubbleSettingsRepoDescription';
   static const navigationBack = 'navigationBack';
   static const aboutReportProblem = 'aboutReportProblem';
   static const aboutReportProblemDetail = 'aboutReportProblemDetail';
@@ -261,28 +280,43 @@ abstract final class AppStringKeys {
   static const feedbackReportTitle = 'feedbackReportTitle';
   static const accentColorPickerSave = 'accentColorPickerSave';
   static const accountBackupCopied = 'accountBackupCopied';
-  static const accountBackupCopyGramJsMessage = 'accountBackupCopyGramJsMessage';
-  static const accountBackupCopyGramJsSession = 'accountBackupCopyGramJsSession';
+  static const accountBackupCopyGramJsMessage =
+      'accountBackupCopyGramJsMessage';
+  static const accountBackupCopyGramJsSession =
+      'accountBackupCopyGramJsSession';
   static const accountBackupCopyGramJsTitle = 'accountBackupCopyGramJsTitle';
-  static const accountBackupCopyPyrogramMessage = 'accountBackupCopyPyrogramMessage';
-  static const accountBackupCopyPyrogramSession = 'accountBackupCopyPyrogramSession';
-  static const accountBackupCopyPyrogramTitle = 'accountBackupCopyPyrogramTitle';
+  static const accountBackupCopyPyrogramMessage =
+      'accountBackupCopyPyrogramMessage';
+  static const accountBackupCopyPyrogramSession =
+      'accountBackupCopyPyrogramSession';
+  static const accountBackupCopyPyrogramTitle =
+      'accountBackupCopyPyrogramTitle';
   static const accountBackupCreate = 'accountBackupCreate';
-  static const accountBackupDeleteInvalidSession = 'accountBackupDeleteInvalidSession';
-  static const accountBackupDeleteLocalMessage = 'accountBackupDeleteLocalMessage';
+  static const accountBackupDeleteInvalidSession =
+      'accountBackupDeleteInvalidSession';
+  static const accountBackupDeleteLocalMessage =
+      'accountBackupDeleteLocalMessage';
   static const accountBackupDeleteMessage = 'accountBackupDeleteMessage';
   static const accountBackupDeleteTitle = 'accountBackupDeleteTitle';
   static const accountBackupEmpty = 'accountBackupEmpty';
   static const accountBackupEnabled = 'accountBackupEnabled';
-  static const accountBackupFreshSessionCreate = 'accountBackupFreshSessionCreate';
-  static const accountBackupFreshSessionInteractive = 'accountBackupFreshSessionInteractive';
-  static const accountBackupFreshSessionMessage = 'accountBackupFreshSessionMessage';
-  static const accountBackupFreshSessionReady = 'accountBackupFreshSessionReady';
-  static const accountBackupFreshSessionTitle = 'accountBackupFreshSessionTitle';
-  static const accountBackupFreshSessionUseRestored = 'accountBackupFreshSessionUseRestored';
-  static const accountBackupFreshSessionWaiting = 'accountBackupFreshSessionWaiting';
+  static const accountBackupFreshSessionCreate =
+      'accountBackupFreshSessionCreate';
+  static const accountBackupFreshSessionInteractive =
+      'accountBackupFreshSessionInteractive';
+  static const accountBackupFreshSessionMessage =
+      'accountBackupFreshSessionMessage';
+  static const accountBackupFreshSessionReady =
+      'accountBackupFreshSessionReady';
+  static const accountBackupFreshSessionTitle =
+      'accountBackupFreshSessionTitle';
+  static const accountBackupFreshSessionUseRestored =
+      'accountBackupFreshSessionUseRestored';
+  static const accountBackupFreshSessionWaiting =
+      'accountBackupFreshSessionWaiting';
   static const accountBackupImported = 'accountBackupImported';
-  static const accountBackupInvalidImportedMessage = 'accountBackupInvalidImportedMessage';
+  static const accountBackupInvalidImportedMessage =
+      'accountBackupInvalidImportedMessage';
   static const accountBackupInvalidMessage = 'accountBackupInvalidMessage';
   static const accountBackupInvalidTitle = 'accountBackupInvalidTitle';
   static const accountBackupIOSOnly = 'accountBackupIOSOnly';
@@ -290,10 +324,13 @@ abstract final class AppStringKeys {
   static const accountBackupLoginDescription = 'accountBackupLoginDescription';
   static const accountBackupLoginICloud = 'accountBackupLoginICloud';
   static const accountBackupLoadSession = 'accountBackupLoadSession';
-  static const accountBackupLoadSessionConfirm = 'accountBackupLoadSessionConfirm';
-  static const accountBackupLoadSessionMessage = 'accountBackupLoadSessionMessage';
+  static const accountBackupLoadSessionConfirm =
+      'accountBackupLoadSessionConfirm';
+  static const accountBackupLoadSessionMessage =
+      'accountBackupLoadSessionMessage';
   static const accountBackupLoadSessionPaste = 'accountBackupLoadSessionPaste';
-  static const accountBackupLoadSessionPlaceholder = 'accountBackupLoadSessionPlaceholder';
+  static const accountBackupLoadSessionPlaceholder =
+      'accountBackupLoadSessionPlaceholder';
   static const accountBackupLoadSessionTitle = 'accountBackupLoadSessionTitle';
   static const accountBackupNotice = 'accountBackupNotice';
   static const accountBackupNoticeAndroid = 'accountBackupNoticeAndroid';
@@ -338,7 +375,8 @@ abstract final class AppStringKeys {
   static const supporterIconSelected = 'supporterIconSelected';
   static const supporterIconsBenefit = 'supporterIconsBenefit';
   static const supporterIconsMobileBenefit = 'supporterIconsMobileBenefit';
-  static const supporterNothingToRestoreGoogle = 'supporterNothingToRestoreGoogle';
+  static const supporterNothingToRestoreGoogle =
+      'supporterNothingToRestoreGoogle';
   static const supporterPlanPrice = 'supporterPlanPrice';
   static const supporterPlansLoading = 'supporterPlansLoading';
   static const supporterPlansRetry = 'supporterPlansRetry';
@@ -364,7 +402,8 @@ abstract final class AppStringKeys {
   static const mithkaProRestoreFailed = 'mithkaProRestoreFailed';
   static const mithkaProStoreUnavailable = 'mithkaProStoreUnavailable';
   static const mithkaProSupportDevelopment = 'mithkaProSupportDevelopment';
-  static const mithkaProSupportDevelopmentDescription = 'mithkaProSupportDevelopmentDescription';
+  static const mithkaProSupportDevelopmentDescription =
+      'mithkaProSupportDevelopmentDescription';
   static const mithkaProSupportOnly = 'mithkaProSupportOnly';
   static const mithkaProTerms = 'mithkaProTerms';
   static const mithkaProTitle = 'mithkaProTitle';
@@ -399,11 +438,14 @@ abstract final class AppStringKeys {
   static const pushServiceStatusRegistering = 'pushServiceStatusRegistering';
   static const pushServiceStatusActive = 'pushServiceStatusActive';
   static const pushServiceStatusFallback = 'pushServiceStatusFallback';
-  static const pushServiceStatusNoDistributor = 'pushServiceStatusNoDistributor';
+  static const pushServiceStatusNoDistributor =
+      'pushServiceStatusNoDistributor';
   static const pushServiceRetry = 'pushServiceRetry';
   static const pushServiceStatusUnavailable = 'pushServiceStatusUnavailable';
-  static const pushServiceStatusNotificationsOff = 'pushServiceStatusNotificationsOff';
-  static const pushServiceOpenNotificationSettings = 'pushServiceOpenNotificationSettings';
+  static const pushServiceStatusNotificationsOff =
+      'pushServiceStatusNotificationsOff';
+  static const pushServiceOpenNotificationSettings =
+      'pushServiceOpenNotificationSettings';
   static const pushServiceRestartNote = 'pushServiceRestartNote';
   static const pushAutoStartSection = 'pushAutoStartSection';
   static const pushAutoStartTitle = 'pushAutoStartTitle';
@@ -444,18 +486,23 @@ abstract final class AppStringKeys {
   static const addMembersDone = 'addMembersDone';
   static const addMembersDoneWithCount = 'addMembersDoneWithCount';
   static const addMembersInviteMembersTitle = 'addMembersInviteMembersTitle';
-  static const addMembersInvitePermissionError = 'addMembersInvitePermissionError';
+  static const addMembersInvitePermissionError =
+      'addMembersInvitePermissionError';
   static const addPeopleFindGroups = 'addPeopleFindGroups';
   static const addPeopleFindPeople = 'addPeopleFindPeople';
-  static const addPeopleGroupNameOrLinkPlaceholder = 'addPeopleGroupNameOrLinkPlaceholder';
-  static const addPeopleNoGroupsOrChannelsFound = 'addPeopleNoGroupsOrChannelsFound';
+  static const addPeopleGroupNameOrLinkPlaceholder =
+      'addPeopleGroupNameOrLinkPlaceholder';
+  static const addPeopleNoGroupsOrChannelsFound =
+      'addPeopleNoGroupsOrChannelsFound';
   static const addPeopleNoUsersFound = 'addPeopleNoUsersFound';
-  static const addPeopleUsernameOrPhonePlaceholder = 'addPeopleUsernameOrPhonePlaceholder';
+  static const addPeopleUsernameOrPhonePlaceholder =
+      'addPeopleUsernameOrPhonePlaceholder';
   static const advancedInput = 'advancedInput';
   static const advancedNetwork = 'advancedNetwork';
   static const advancedTitle = 'advancedTitle';
   static const advancedUnlimitedFavorites = 'advancedUnlimitedFavorites';
-  static const advancedUnlimitedFavoritesAbout = 'advancedUnlimitedFavoritesAbout';
+  static const advancedUnlimitedFavoritesAbout =
+      'advancedUnlimitedFavoritesAbout';
   static const historyChatLabel = 'historyChatLabel';
   static const historyChatNote = 'historyChatNote';
   static const historyClearedToast = 'historyClearedToast';
@@ -499,17 +546,21 @@ abstract final class AppStringKeys {
   static const aiAddProvider = 'aiAddProvider';
   static const aiAddProviderFirst = 'aiAddProviderFirst';
   static const aiBypassProxyForLocalNetworks = 'aiBypassProxyForLocalNetworks';
-  static const aiBypassProxyForLocalNetworksDescription = 'aiBypassProxyForLocalNetworksDescription';
+  static const aiBypassProxyForLocalNetworksDescription =
+      'aiBypassProxyForLocalNetworksDescription';
   static const aiContextWindow = 'aiContextWindow';
   static const aiContextDetected = 'aiContextDetected';
   static const aiContextManual = 'aiContextManual';
   static const aiEditModel = 'aiEditModel';
   static const aiEditProvider = 'aiEditProvider';
   static const aiEndpointStyle = 'aiEndpointStyle';
-  static const aiEndpointStyleAnthropicMessages = 'aiEndpointStyleAnthropicMessages';
+  static const aiEndpointStyleAnthropicMessages =
+      'aiEndpointStyleAnthropicMessages';
   static const aiEndpointStyleOllamaChat = 'aiEndpointStyleOllamaChat';
-  static const aiEndpointStyleOpenAiChatCompletions = 'aiEndpointStyleOpenAiChatCompletions';
-  static const aiEndpointStyleOpenAiResponses = 'aiEndpointStyleOpenAiResponses';
+  static const aiEndpointStyleOpenAiChatCompletions =
+      'aiEndpointStyleOpenAiChatCompletions';
+  static const aiEndpointStyleOpenAiResponses =
+      'aiEndpointStyleOpenAiResponses';
   static const aiDeleteProvider = 'aiDeleteProvider';
   static const aiDeleteModel = 'aiDeleteModel';
   static const aiEnterModelManually = 'aiEnterModelManually';
@@ -522,7 +573,8 @@ abstract final class AppStringKeys {
   static const aiNoProvider = 'aiNoProvider';
   static const aiNoModel = 'aiNoModel';
   static const aiOnDevicePrivacy = 'aiOnDevicePrivacy';
-  static const aiOnDeviceUnavailableDescription = 'aiOnDeviceUnavailableDescription';
+  static const aiOnDeviceUnavailableDescription =
+      'aiOnDeviceUnavailableDescription';
   static const aiOutputLanguage = 'aiOutputLanguage';
   static const aiOutputSameLanguage = 'aiOutputSameLanguage';
   static const aiPccAvailable = 'aiPccAvailable';
@@ -552,7 +604,8 @@ abstract final class AppStringKeys {
   static const aiServerPrivacy = 'aiServerPrivacy';
   static const aiSettingsTitle = 'aiSettingsTitle';
   static const aiShowComposerButton = 'aiShowComposerButton';
-  static const aiShowComposerButtonDescription = 'aiShowComposerButtonDescription';
+  static const aiShowComposerButtonDescription =
+      'aiShowComposerButtonDescription';
   static const aiSummaryActions = 'aiSummaryActions';
   static const aiSummaryAssembling = 'aiSummaryAssembling';
   static const aiSummaryButton = 'aiSummaryButton';
@@ -620,9 +673,11 @@ abstract final class AppStringKeys {
   static const aiTestResponse = 'aiTestResponse';
   static const appearanceAddFont = 'appearanceAddFont';
   static const appearanceAddTextFont = 'appearanceAddTextFont';
-  static const appearanceAlwaysShowMessageTime = 'appearanceAlwaysShowMessageTime';
+  static const appearanceAlwaysShowMessageTime =
+      'appearanceAlwaysShowMessageTime';
   static const appearanceAvatarOnlineStatus = 'appearanceAvatarOnlineStatus';
-  static const appearanceAvatarOnlineStatusNote = 'appearanceAvatarOnlineStatusNote';
+  static const appearanceAvatarOnlineStatusNote =
+      'appearanceAvatarOnlineStatusNote';
   static const doubleTapActionNone = 'doubleTapActionNone';
   static const doubleTapActionSendReaction = 'doubleTapActionSendReaction';
   static const doubleTapIncoming = 'doubleTapIncoming';
@@ -630,11 +685,14 @@ abstract final class AppStringKeys {
   static const appearanceAnimateAvatars = 'appearanceAnimateAvatars';
   static const appearanceAnimateStatusEmoji = 'appearanceAnimateStatusEmoji';
   static const appearanceAvatarsAndSidebar = 'appearanceAvatarsAndSidebar';
-  static const appearanceLivePreviewUnavailable = 'appearanceLivePreviewUnavailable';
+  static const appearanceLivePreviewUnavailable =
+      'appearanceLivePreviewUnavailable';
   static const appearanceArchivedChats = 'appearanceArchivedChats';
-  static const appearanceArchivedChatsDesktopHint = 'appearanceArchivedChatsDesktopHint';
+  static const appearanceArchivedChatsDesktopHint =
+      'appearanceArchivedChatsDesktopHint';
   static const appearanceArchivedChatsHidden = 'appearanceArchivedChatsHidden';
-  static const appearanceArchivedChatsPullDown = 'appearanceArchivedChatsPullDown';
+  static const appearanceArchivedChatsPullDown =
+      'appearanceArchivedChatsPullDown';
   static const appearanceCacheCleaned = 'appearanceCacheCleaned';
   static const appearanceCacheFiles = 'appearanceCacheFiles';
   static const appearanceCacheRefreshed = 'appearanceCacheRefreshed';
@@ -642,26 +700,32 @@ abstract final class AppStringKeys {
   static const appearanceOpenLastFolder = 'appearanceOpenLastFolder';
   static const appearanceOpenLastFolderHint = 'appearanceOpenLastFolderHint';
   static const appearanceRoundUnreadCounts = 'appearanceRoundUnreadCounts';
-  static const appearanceRoundUnreadCountsHint = 'appearanceRoundUnreadCountsHint';
+  static const appearanceRoundUnreadCountsHint =
+      'appearanceRoundUnreadCountsHint';
   static const appearanceChatFolders = 'appearanceChatFolders';
   static const appearanceChatFoldersHidden = 'appearanceChatFoldersHidden';
   static const appearanceChatFoldersMenu = 'appearanceChatFoldersMenu';
   static const appearanceChatFoldersTabs = 'appearanceChatFoldersTabs';
   static const appearanceChatList = 'appearanceChatList';
-  static const appearanceChatListNameColorsTitle = 'appearanceChatListNameColorsTitle';
-  static const appearanceChatListFolderSwipeSwitching = 'appearanceChatListFolderSwipeSwitching';
+  static const appearanceChatListNameColorsTitle =
+      'appearanceChatListNameColorsTitle';
+  static const appearanceChatListFolderSwipeSwitching =
+      'appearanceChatListFolderSwipeSwitching';
   static const appearanceChatView = 'appearanceChatView';
   static const appearanceSimpleMode = 'appearanceSimpleMode';
-  static const appearanceSimpleModeDescription = 'appearanceSimpleModeDescription';
+  static const appearanceSimpleModeDescription =
+      'appearanceSimpleModeDescription';
   static const appearanceMessageBubbles = 'appearanceMessageBubbles';
   static const appearanceShowMessageBubbles = 'appearanceShowMessageBubbles';
-  static const appearanceShowMessageBubblesDescription = 'appearanceShowMessageBubblesDescription';
+  static const appearanceShowMessageBubblesDescription =
+      'appearanceShowMessageBubblesDescription';
   static const appearanceChatNameColorsTitle = 'appearanceChatNameColorsTitle';
   static const appearanceCleanableSize = 'appearanceCleanableSize';
   static const appearanceCleanUnusedFonts = 'appearanceCleanUnusedFonts';
   static const appearanceClearTextFonts = 'appearanceClearTextFonts';
   static const appearanceColor = 'appearanceColor';
-  static const appearanceDisableChatListSwipeActions = 'appearanceDisableChatListSwipeActions';
+  static const appearanceDisableChatListSwipeActions =
+      'appearanceDisableChatListSwipeActions';
   static const appearanceGestures = 'appearanceGestures';
   static const appearanceDownloadFailed = 'appearanceDownloadFailed';
   static const appearanceEmojiFont = 'appearanceEmojiFont';
@@ -670,30 +734,37 @@ abstract final class AppStringKeys {
   static const appearanceFileCount = 'appearanceFileCount';
   static const appearanceFont = 'appearanceFont';
   static const appearanceFontCache = 'appearanceFontCache';
-  static const appearanceFontCacheDescription = 'appearanceFontCacheDescription';
-  static const appearanceFontChainDescription = 'appearanceFontChainDescription';
-  static const appearanceFontDownloadFailedName = 'appearanceFontDownloadFailedName';
+  static const appearanceFontCacheDescription =
+      'appearanceFontCacheDescription';
+  static const appearanceFontChainDescription =
+      'appearanceFontChainDescription';
+  static const appearanceFontDownloadFailedName =
+      'appearanceFontDownloadFailedName';
   static const appearanceFontInUse = 'appearanceFontInUse';
   static const appearanceFontLoadFailed = 'appearanceFontLoadFailed';
   static const appearanceFontSize = 'appearanceFontSize';
   static const appearanceFontUnused = 'appearanceFontUnused';
   static const appearanceGoogleDownloaded = 'appearanceGoogleDownloaded';
   static const gesturesChatActions = 'gesturesChatActions';
-  static const gesturesChatActionsModeDescription = 'gesturesChatActionsModeDescription';
+  static const gesturesChatActionsModeDescription =
+      'gesturesChatActionsModeDescription';
   static const gesturesChatListSwipe = 'gesturesChatListSwipe';
   static const gesturesDoNothing = 'gesturesDoNothing';
   static const gesturesHoldSwipeActions = 'gesturesHoldSwipeActions';
   static const gesturesSwitchAccounts = 'gesturesSwitchAccounts';
   static const gesturesSwitchFolders = 'gesturesSwitchFolders';
-  static const gesturesSwitchFoldersModeDescription = 'gesturesSwitchFoldersModeDescription';
+  static const gesturesSwitchFoldersModeDescription =
+      'gesturesSwitchFoldersModeDescription';
   static const gesturesThreeFingerSwipe = 'gesturesThreeFingerSwipe';
   static const ghostModeTitle = 'ghostModeTitle';
   static const ghostModeDescription = 'ghostModeDescription';
   static const ghostModeEnable = 'ghostModeEnable';
   static const ghostModeReadReceipts = 'ghostModeReadReceipts';
-  static const ghostModeReadReceiptsDescription = 'ghostModeReadReceiptsDescription';
+  static const ghostModeReadReceiptsDescription =
+      'ghostModeReadReceiptsDescription';
   static const ghostModeStoryReads = 'ghostModeStoryReads';
-  static const ghostModeStoryReadsDescription = 'ghostModeStoryReadsDescription';
+  static const ghostModeStoryReadsDescription =
+      'ghostModeStoryReadsDescription';
   static const ghostModeTyping = 'ghostModeTyping';
   static const ghostModeTypingDescription = 'ghostModeTypingDescription';
   static const ghostModeOnline = 'ghostModeOnline';
@@ -705,18 +776,24 @@ abstract final class AppStringKeys {
   static const ghostModeExceptionForceBlock = 'ghostModeExceptionForceBlock';
   static const ghostModeExceptionForceAllow = 'ghostModeExceptionForceAllow';
   static const ghostModeExceptionRemove = 'ghostModeExceptionRemove';
-  static const appearanceGroupAssistantPosition = 'appearanceGroupAssistantPosition';
-  static const appearanceHideBlockedUserMessages = 'appearanceHideBlockedUserMessages';
+  static const appearanceGroupAssistantPosition =
+      'appearanceGroupAssistantPosition';
+  static const appearanceHideBlockedUserMessages =
+      'appearanceHideBlockedUserMessages';
   static const appearanceHidePhoneInSidebar = 'appearanceHidePhoneInSidebar';
   static const appearanceInterfaceSize = 'appearanceInterfaceSize';
   static const appearanceInUseSize = 'appearanceInUseSize';
   static const appearanceLocalFonts = 'appearanceLocalFonts';
-  static const appearanceLocalFontsDescription = 'appearanceLocalFontsDescription';
+  static const appearanceLocalFontsDescription =
+      'appearanceLocalFontsDescription';
   static const appearanceManage = 'appearanceManage';
-  static const appearanceMergeConsecutiveImages = 'appearanceMergeConsecutiveImages';
+  static const appearanceMergeConsecutiveImages =
+      'appearanceMergeConsecutiveImages';
   static const appearanceMessageActionMenu = 'appearanceMessageActionMenu';
-  static const appearanceMessageActionMenuDropdown = 'appearanceMessageActionMenuDropdown';
-  static const appearanceMessageActionMenuGrid = 'appearanceMessageActionMenuGrid';
+  static const appearanceMessageActionMenuDropdown =
+      'appearanceMessageActionMenuDropdown';
+  static const appearanceMessageActionMenuGrid =
+      'appearanceMessageActionMenuGrid';
   static const appearanceMode = 'appearanceMode';
   static const appearanceNameColorAllUsers = 'appearanceNameColorAllUsers';
   static const appearanceNameColorAudience = 'appearanceNameColorAudience';
@@ -724,28 +801,40 @@ abstract final class AppStringKeys {
   static const appearanceNameColorPremium = 'appearanceNameColorPremium';
   static const appearanceMonospaceFont = 'appearanceMonospaceFont';
   static const appearanceNoCleanableFonts = 'appearanceNoCleanableFonts';
-  static const appearanceNoDownloadedFontCache = 'appearanceNoDownloadedFontCache';
+  static const appearanceNoDownloadedFontCache =
+      'appearanceNoDownloadedFontCache';
   static const appearanceNoLocalFonts = 'appearanceNoLocalFonts';
   static const appearanceNoMatchingFonts = 'appearanceNoMatchingFonts';
   static const appearanceOnlineFonts = 'appearanceOnlineFonts';
-  static const appearanceOnlineFontsDescription = 'appearanceOnlineFontsDescription';
+  static const appearanceOnlineFontsDescription =
+      'appearanceOnlineFontsDescription';
   static const appearanceRefreshCacheList = 'appearanceRefreshCacheList';
   static const appearanceReloadFonts = 'appearanceReloadFonts';
   static const appearanceRoundGroupAvatars = 'appearanceRoundGroupAvatars';
   static const appearanceSearchFont = 'appearanceSearchFont';
-  static const appearanceSenderNameBackground = 'appearanceSenderNameBackground';
-  static const appearanceSenderNameReadability = 'appearanceSenderNameReadability';
-  static const appearanceSenderNameReadabilityBackground = 'appearanceSenderNameReadabilityBackground';
-  static const appearanceSenderNameReadabilityBlend = 'appearanceSenderNameReadabilityBlend';
-  static const appearanceSenderNameReadabilityNone = 'appearanceSenderNameReadabilityNone';
+  static const appearanceSenderNameBackground =
+      'appearanceSenderNameBackground';
+  static const appearanceSenderNameReadability =
+      'appearanceSenderNameReadability';
+  static const appearanceSenderNameReadabilityBackground =
+      'appearanceSenderNameReadabilityBackground';
+  static const appearanceSenderNameReadabilityBlend =
+      'appearanceSenderNameReadabilityBlend';
+  static const appearanceSenderNameReadabilityNone =
+      'appearanceSenderNameReadabilityNone';
   static const appearanceReplySenderStyle = 'appearanceReplySenderStyle';
-  static const appearanceReplySenderStyleNote = 'appearanceReplySenderStyleNote';
+  static const appearanceReplySenderStyleNote =
+      'appearanceReplySenderStyleNote';
   static const appearanceShowChatListSearch = 'appearanceShowChatListSearch';
-  static const appearanceShowEditAndReadMarks = 'appearanceShowEditAndReadMarks';
-  static const appearanceShowGroupMemberTitles = 'appearanceShowGroupMemberTitles';
-  static const appearanceShowPlainMemberRoleTags = 'appearanceShowPlainMemberRoleTags';
+  static const appearanceShowEditAndReadMarks =
+      'appearanceShowEditAndReadMarks';
+  static const appearanceShowGroupMemberTitles =
+      'appearanceShowGroupMemberTitles';
+  static const appearanceShowPlainMemberRoleTags =
+      'appearanceShowPlainMemberRoleTags';
   static const appearanceShowNameColors = 'appearanceShowNameColors';
-  static const appearanceShowPremiumStatusEmoji = 'appearanceShowPremiumStatusEmoji';
+  static const appearanceShowPremiumStatusEmoji =
+      'appearanceShowPremiumStatusEmoji';
   static const appearanceShowUnreadChatCount = 'appearanceShowUnreadChatCount';
   static const appearanceSectionText = 'appearanceSectionText';
   static const appearanceSectionChat = 'appearanceSectionChat';
@@ -784,7 +873,8 @@ abstract final class AppStringKeys {
   static const appLockBiometrics = 'appLockBiometrics';
   static const appLockChangePin = 'appLockChangePin';
   static const appLockChooseMethod = 'appLockChooseMethod';
-  static const appLockChooseMethodDescription = 'appLockChooseMethodDescription';
+  static const appLockChooseMethodDescription =
+      'appLockChooseMethodDescription';
   static const appLockConfirmGesture = 'appLockConfirmGesture';
   static const appLockConfirmPin = 'appLockConfirmPin';
   static const appLockCreateGesture = 'appLockCreateGesture';
@@ -875,11 +965,14 @@ abstract final class AppStringKeys {
   static const businessSettingsAlwaysOpen = 'businessSettingsAlwaysOpen';
   static const businessSettingsChatLink = 'businessSettingsChatLink';
   static const businessSettingsChatLinks = 'businessSettingsChatLinks';
-  static const businessSettingsChatLinksEmpty = 'businessSettingsChatLinksEmpty';
-  static const businessSettingsChatLinksSubtitle = 'businessSettingsChatLinksSubtitle';
+  static const businessSettingsChatLinksEmpty =
+      'businessSettingsChatLinksEmpty';
+  static const businessSettingsChatLinksSubtitle =
+      'businessSettingsChatLinksSubtitle';
   static const businessSettingsDeleteLink = 'businessSettingsDeleteLink';
   static const businessSettingsEmojiStatus = 'businessSettingsEmojiStatus';
-  static const businessSettingsEmojiStatusSet = 'businessSettingsEmojiStatusSet';
+  static const businessSettingsEmojiStatusSet =
+      'businessSettingsEmojiStatusSet';
   static const businessSettingsEntry = 'businessSettingsEntry';
   static const businessSettingsFriday = 'businessSettingsFriday';
   static const businessSettingsHoursSet = 'businessSettingsHoursSet';
@@ -888,24 +981,33 @@ abstract final class AppStringKeys {
   static const businessSettingsLinkTitle = 'businessSettingsLinkTitle';
   static const businessSettingsLinkTitleHint = 'businessSettingsLinkTitleHint';
   static const businessSettingsLocation = 'businessSettingsLocation';
-  static const businessSettingsLocationAddressHint = 'businessSettingsLocationAddressHint';
-  static const businessSettingsLocationAddressRequired = 'businessSettingsLocationAddressRequired';
+  static const businessSettingsLocationAddressHint =
+      'businessSettingsLocationAddressHint';
+  static const businessSettingsLocationAddressRequired =
+      'businessSettingsLocationAddressRequired';
   static const businessSettingsMonday = 'businessSettingsMonday';
   static const businessSettingsNotSet = 'businessSettingsNotSet';
   static const businessSettingsOpeningHours = 'businessSettingsOpeningHours';
   static const businessSettingsProfile = 'businessSettingsProfile';
   static const businessSettingsRemoveHours = 'businessSettingsRemoveHours';
-  static const businessSettingsRemoveLocation = 'businessSettingsRemoveLocation';
-  static const businessSettingsRemoveStartPage = 'businessSettingsRemoveStartPage';
+  static const businessSettingsRemoveLocation =
+      'businessSettingsRemoveLocation';
+  static const businessSettingsRemoveStartPage =
+      'businessSettingsRemoveStartPage';
   static const businessSettingsSaturday = 'businessSettingsSaturday';
   static const businessSettingsSaveFailed = 'businessSettingsSaveFailed';
   static const businessSettingsSetOnMap = 'businessSettingsSetOnMap';
   static const businessSettingsStartPage = 'businessSettingsStartPage';
-  static const businessSettingsStartPageMessage = 'businessSettingsStartPageMessage';
-  static const businessSettingsStartPageMessageHint = 'businessSettingsStartPageMessageHint';
-  static const businessSettingsStartPageRequired = 'businessSettingsStartPageRequired';
-  static const businessSettingsStartPageTitle = 'businessSettingsStartPageTitle';
-  static const businessSettingsStartPageTitleHint = 'businessSettingsStartPageTitleHint';
+  static const businessSettingsStartPageMessage =
+      'businessSettingsStartPageMessage';
+  static const businessSettingsStartPageMessageHint =
+      'businessSettingsStartPageMessageHint';
+  static const businessSettingsStartPageRequired =
+      'businessSettingsStartPageRequired';
+  static const businessSettingsStartPageTitle =
+      'businessSettingsStartPageTitle';
+  static const businessSettingsStartPageTitleHint =
+      'businessSettingsStartPageTitleHint';
   static const businessSettingsSummary = 'businessSettingsSummary';
   static const businessSettingsSunday = 'businessSettingsSunday';
   static const businessSettingsThursday = 'businessSettingsThursday';
@@ -961,17 +1063,27 @@ abstract final class AppStringKeys {
   static const chatAdminManageChat = 'chatAdminManageChat';
   static const chatAdminManageLiveStreams = 'chatAdminManageLiveStreams';
   static const chatAdminManageVideoChats = 'chatAdminManageVideoChats';
-  static const chatAdminPermissionChangeInfoChannel = 'chatAdminPermissionChangeInfoChannel';
-  static const chatAdminPermissionChangeInfoGroup = 'chatAdminPermissionChangeInfoGroup';
-  static const chatAdminPermissionDeleteMessagesOfOthers = 'chatAdminPermissionDeleteMessagesOfOthers';
-  static const chatAdminPermissionDeleteStories = 'chatAdminPermissionDeleteStories';
-  static const chatAdminPermissionEditMessages = 'chatAdminPermissionEditMessages';
-  static const chatAdminPermissionEditMessagesOfOthers = 'chatAdminPermissionEditMessagesOfOthers';
-  static const chatAdminPermissionEditStories = 'chatAdminPermissionEditStories';
-  static const chatAdminPermissionManageDirectMessages = 'chatAdminPermissionManageDirectMessages';
+  static const chatAdminPermissionChangeInfoChannel =
+      'chatAdminPermissionChangeInfoChannel';
+  static const chatAdminPermissionChangeInfoGroup =
+      'chatAdminPermissionChangeInfoGroup';
+  static const chatAdminPermissionDeleteMessagesOfOthers =
+      'chatAdminPermissionDeleteMessagesOfOthers';
+  static const chatAdminPermissionDeleteStories =
+      'chatAdminPermissionDeleteStories';
+  static const chatAdminPermissionEditMessages =
+      'chatAdminPermissionEditMessages';
+  static const chatAdminPermissionEditMessagesOfOthers =
+      'chatAdminPermissionEditMessagesOfOthers';
+  static const chatAdminPermissionEditStories =
+      'chatAdminPermissionEditStories';
+  static const chatAdminPermissionManageDirectMessages =
+      'chatAdminPermissionManageDirectMessages';
   static const chatAdminPermissionManageTags = 'chatAdminPermissionManageTags';
-  static const chatAdminPermissionPostMessages = 'chatAdminPermissionPostMessages';
-  static const chatAdminPermissionPostStories = 'chatAdminPermissionPostStories';
+  static const chatAdminPermissionPostMessages =
+      'chatAdminPermissionPostMessages';
+  static const chatAdminPermissionPostStories =
+      'chatAdminPermissionPostStories';
   static const chatAdminPromoteMembers = 'chatAdminPromoteMembers';
   static const chatAdminRestrictMembers = 'chatAdminRestrictMembers';
   static const chatAdminSendWelcomeMessages = 'chatAdminSendWelcomeMessages';
@@ -997,8 +1109,10 @@ abstract final class AppStringKeys {
   static const chatDelete = 'chatDelete';
   static const chatDeleteActionsDone = 'chatDeleteActionsDone';
   static const chatDeleteActionsFailed = 'chatDeleteActionsFailed';
-  static const chatDeleteAllMembersDescription = 'chatDeleteAllMembersDescription';
-  static const chatDeleteBothSidesDescription = 'chatDeleteBothSidesDescription';
+  static const chatDeleteAllMembersDescription =
+      'chatDeleteAllMembersDescription';
+  static const chatDeleteBothSidesDescription =
+      'chatDeleteBothSidesDescription';
   static const chatDeleteFinalQuestion = 'chatDeleteFinalQuestion';
   static const chatDeleteFinalWarning = 'chatDeleteFinalWarning';
   static const chatDeleteForAllMembers = 'chatDeleteForAllMembers';
@@ -1007,13 +1121,18 @@ abstract final class AppStringKeys {
   static const chatDeleteForMeDescription = 'chatDeleteForMeDescription';
   static const chatDeleteMessagesQuestion = 'chatDeleteMessagesQuestion';
   static const chatDeleteOptionBlockSender = 'chatDeleteOptionBlockSender';
-  static const chatDeleteOptionDeleteAllFromSender = 'chatDeleteOptionDeleteAllFromSender';
+  static const chatDeleteOptionDeleteAllFromSender =
+      'chatDeleteOptionDeleteAllFromSender';
   static const chatDeleteOptionDeleteMessage = 'chatDeleteOptionDeleteMessage';
   static const chatDeleteOptionReportSpam = 'chatDeleteOptionReportSpam';
-  static const chatDeleteScopeGroupDescription = 'chatDeleteScopeGroupDescription';
-  static const chatDeleteScopePrivateDescription = 'chatDeleteScopePrivateDescription';
-  static const chatDeleteSelectedMessagesConfirmation = 'chatDeleteSelectedMessagesConfirmation';
-  static const chatDeleteSingleMessageQuestion = 'chatDeleteSingleMessageQuestion';
+  static const chatDeleteScopeGroupDescription =
+      'chatDeleteScopeGroupDescription';
+  static const chatDeleteScopePrivateDescription =
+      'chatDeleteScopePrivateDescription';
+  static const chatDeleteSelectedMessagesConfirmation =
+      'chatDeleteSelectedMessagesConfirmation';
+  static const chatDeleteSingleMessageQuestion =
+      'chatDeleteSingleMessageQuestion';
   static const chatDeleteUnavailable = 'chatDeleteUnavailable';
   static const chatDeletedAccountName = 'chatDeletedAccountName';
   static const chatEditMessageTitle = 'chatEditMessageTitle';
@@ -1032,7 +1151,8 @@ abstract final class AppStringKeys {
   static const chatForwardShowSender = 'chatForwardShowSender';
   static const chatReplyInAnotherChatTitle = 'chatReplyInAnotherChatTitle';
   static const chatForwardRenderMarkdown = 'chatForwardRenderMarkdown';
-  static const chatForwardRenderMarkdownPremium = 'chatForwardRenderMarkdownPremium';
+  static const chatForwardRenderMarkdownPremium =
+      'chatForwardRenderMarkdownPremium';
   static const chatForwardToTitle = 'chatForwardToTitle';
   static const chatGoToMessage = 'chatGoToMessage';
   static const chatGoToMessageHint = 'chatGoToMessageHint';
@@ -1045,16 +1165,20 @@ abstract final class AppStringKeys {
   static const chatInfoChatFolders = 'chatInfoChatFolders';
   static const chatInfoClear = 'chatInfoClear';
   static const chatInfoClearHistory = 'chatInfoClearHistory';
-  static const chatInfoClearHistoryDescription = 'chatInfoClearHistoryDescription';
-  static const chatInfoClearHistoryFinalQuestion = 'chatInfoClearHistoryFinalQuestion';
-  static const chatInfoClearHistoryIrreversibleWarning = 'chatInfoClearHistoryIrreversibleWarning';
+  static const chatInfoClearHistoryDescription =
+      'chatInfoClearHistoryDescription';
+  static const chatInfoClearHistoryFinalQuestion =
+      'chatInfoClearHistoryFinalQuestion';
+  static const chatInfoClearHistoryIrreversibleWarning =
+      'chatInfoClearHistoryIrreversibleWarning';
   static const chatInfoClearHistoryQuestion = 'chatInfoClearHistoryQuestion';
   static const chatInfoConfirmAgain = 'chatInfoConfirmAgain';
   static const chatInfoConfirmClearHistory = 'chatInfoConfirmClearHistory';
   static const chatInfoCreate = 'chatInfoCreate';
   static const chatInfoCreateFolderFailed = 'chatInfoCreateFolderFailed';
   static const chatInfoCreateFolderTitle = 'chatInfoCreateFolderTitle';
-  static const chatInfoDisableExplicitFolderWarning = 'chatInfoDisableExplicitFolderWarning';
+  static const chatInfoDisableExplicitFolderWarning =
+      'chatInfoDisableExplicitFolderWarning';
   static const chatInfoFolderName = 'chatInfoFolderName';
   static const chatInfoFolderNameLabel = 'chatInfoFolderNameLabel';
   static const chatInfoGroupAlbum = 'chatInfoGroupAlbum';
@@ -1062,7 +1186,8 @@ abstract final class AppStringKeys {
   static const chatInfoChannelChat = 'chatInfoChannelChat';
   static const chatInfoChannelAlbum = 'chatInfoChannelAlbum';
   static const chatInfoChannelAnnouncement = 'chatInfoChannelAnnouncement';
-  static const chatInfoChannelAnnouncementEmpty = 'chatInfoChannelAnnouncementEmpty';
+  static const chatInfoChannelAnnouncementEmpty =
+      'chatInfoChannelAnnouncementEmpty';
   static const chatInfoChannelApps = 'chatInfoChannelApps';
   static const chatInfoChannelFiles = 'chatInfoChannelFiles';
   static const chatInfoChannelRemark = 'chatInfoChannelRemark';
@@ -1071,7 +1196,8 @@ abstract final class AppStringKeys {
   static const chatInfoGroupFiles = 'chatInfoGroupFiles';
   static const chatInfoGroupId = 'chatInfoGroupId';
   static const chatInfoGroupAnnouncement = 'chatInfoGroupAnnouncement';
-  static const chatInfoGroupAnnouncementEmpty = 'chatInfoGroupAnnouncementEmpty';
+  static const chatInfoGroupAnnouncementEmpty =
+      'chatInfoGroupAnnouncementEmpty';
   static const chatInfoGroupRemark = 'chatInfoGroupRemark';
   static const chatInfoGroupRemarkEmpty = 'chatInfoGroupRemarkEmpty';
   static const chatInfoGroupRemarkHint = 'chatInfoGroupRemarkHint';
@@ -1100,14 +1226,16 @@ abstract final class AppStringKeys {
   static const chatInfoRemove = 'chatInfoRemove';
   static const chatInfoSearchHistory = 'chatInfoSearchHistory';
   static const chatInfoTitle = 'chatInfoTitle';
-  static const chatInlineSwitchButtonUnsupported = 'chatInlineSwitchButtonUnsupported';
+  static const chatInlineSwitchButtonUnsupported =
+      'chatInlineSwitchButtonUnsupported';
   static const chatJoinChannel = 'chatJoinChannel';
   static const chatJoinGroup = 'chatJoinGroup';
   static const chatJoinRequestPending = 'chatJoinRequestPending';
   static const chatJoinRequestSent = 'chatJoinRequestSent';
   static const chatLeaveAndDeleteDescription = 'chatLeaveAndDeleteDescription';
   static const chatLeaveHistoryCleanupFailed = 'chatLeaveHistoryCleanupFailed';
-  static const chatLeaveHistoryCleanupFailedChannel = 'chatLeaveHistoryCleanupFailedChannel';
+  static const chatLeaveHistoryCleanupFailedChannel =
+      'chatLeaveHistoryCleanupFailedChannel';
   static const chatLinkedChannel = 'chatLinkedChannel';
   static const chatListAddFriendOrGroup = 'chatListAddFriendOrGroup';
   static const chatListBlockedPlaceholder = 'chatListBlockedPlaceholder';
@@ -1116,7 +1244,8 @@ abstract final class AppStringKeys {
   static const chatListCreateChannelFailed = 'chatListCreateChannelFailed';
   static const chatListCreateGroup = 'chatListCreateGroup';
   static const chatListDeleteChatQuestion = 'chatListDeleteChatQuestion';
-  static const chatListLeaveAndDeleteGroupConfirmation = 'chatListLeaveAndDeleteGroupConfirmation';
+  static const chatListLeaveAndDeleteGroupConfirmation =
+      'chatListLeaveAndDeleteGroupConfirmation';
   static const chatListLocalPinEnabled = 'chatListLocalPinEnabled';
   static const chatListLocalPinLimitReached = 'chatListLocalPinLimitReached';
   static const chatListMarkUnread = 'chatListMarkUnread';
@@ -1143,7 +1272,8 @@ abstract final class AppStringKeys {
   static const chatMediaReplace = 'chatMediaReplace';
   static const chatMeLabel = 'chatMeLabel';
   static const chatMemberCount = 'chatMemberCount';
-  static const chatMembersAdministratorsTitle = 'chatMembersAdministratorsTitle';
+  static const chatMembersAdministratorsTitle =
+      'chatMembersAdministratorsTitle';
   static const chatMembersAdminPermissions = 'chatMembersAdminPermissions';
   static const chatMembersAdminSave = 'chatMembersAdminSave';
   static const chatMembersDemote = 'chatMembersDemote';
@@ -1151,9 +1281,12 @@ abstract final class AppStringKeys {
   static const chatMembersNoResults = 'chatMembersNoResults';
   static const chatMembersPromote = 'chatMembersPromote';
   static const chatMembersPromoteFirst = 'chatMembersPromoteFirst';
-  static const chatMembersRemoveFailedPermission = 'chatMembersRemoveFailedPermission';
-  static const chatMembersRemoveMemberConfirmation = 'chatMembersRemoveMemberConfirmation';
-  static const chatMembersRemoveMemberConfirmationChannel = 'chatMembersRemoveMemberConfirmationChannel';
+  static const chatMembersRemoveFailedPermission =
+      'chatMembersRemoveFailedPermission';
+  static const chatMembersRemoveMemberConfirmation =
+      'chatMembersRemoveMemberConfirmation';
+  static const chatMembersRemoveMemberConfirmationChannel =
+      'chatMembersRemoveMemberConfirmationChannel';
   static const chatMembersRemoveMemberTitle = 'chatMembersRemoveMemberTitle';
   static const chatMembersRestrict = 'chatMembersRestrict';
   static const chatMembersRestrictApply = 'chatMembersRestrictApply';
@@ -1200,12 +1333,15 @@ abstract final class AppStringKeys {
   static const chatRequestToJoin = 'chatRequestToJoin';
   static const chatRestrictedAcknowledge = 'chatRestrictedAcknowledge';
   static const chatRestrictedLeaveFailed = 'chatRestrictedLeaveFailed';
-  static const chatRestrictedTelegramTosMessage = 'chatRestrictedTelegramTosMessage';
-  static const chatRestrictedTelegramTosMessageChannel = 'chatRestrictedTelegramTosMessageChannel';
+  static const chatRestrictedTelegramTosMessage =
+      'chatRestrictedTelegramTosMessage';
+  static const chatRestrictedTelegramTosMessageChannel =
+      'chatRestrictedTelegramTosMessageChannel';
   static const chatRestrictedTitle = 'chatRestrictedTitle';
   static const chatSendFailedBlocked = 'chatSendFailedBlocked';
   static const chatSendFailedGeneric = 'chatSendFailedGeneric';
-  static const chatSendFailedInsufficientStars = 'chatSendFailedInsufficientStars';
+  static const chatSendFailedInsufficientStars =
+      'chatSendFailedInsufficientStars';
   static const chatSendFailedMutualContact = 'chatSendFailedMutualContact';
   static const chatSendFailedPaid = 'chatSendFailedPaid';
   static const chatSendFailedPaidCount = 'chatSendFailedPaidCount';
@@ -1221,7 +1357,8 @@ abstract final class AppStringKeys {
   static const chatSaveFailed = 'chatSaveFailed';
   static const chatSaveToFolderFailed = 'chatSaveToFolderFailed';
   static const chatSaveToPhotosFailed = 'chatSaveToPhotosFailed';
-  static const chatSaveToPhotosPermissionDenied = 'chatSaveToPhotosPermissionDenied';
+  static const chatSaveToPhotosPermissionDenied =
+      'chatSaveToPhotosPermissionDenied';
   static const chatSavingToPhotos = 'chatSavingToPhotos';
   static const chatSearchAllResults = 'chatSearchAllResults';
   static const chatSearchHistoryTitle = 'chatSearchHistoryTitle';
@@ -1244,7 +1381,8 @@ abstract final class AppStringKeys {
   static const chatsSearchBots = 'chatsSearchBots';
   static const chatsSearchNoResults = 'chatsSearchNoResults';
   static const chatsSearchPlaceholder = 'chatsSearchPlaceholder';
-  static const chatsSearchPublicGroupsAndChannels = 'chatsSearchPublicGroupsAndChannels';
+  static const chatsSearchPublicGroupsAndChannels =
+      'chatsSearchPublicGroupsAndChannels';
   static const desktopSearchAll = 'desktopSearchAll';
   static const desktopSearchClear = 'desktopSearchClear';
   static const desktopSearchScopeIn = 'desktopSearchScopeIn';
@@ -1340,14 +1478,17 @@ abstract final class AppStringKeys {
   static const chatWallpaperTelegramCurrent = 'chatWallpaperTelegramCurrent';
   static const chatWallpaperTelegramThemes = 'chatWallpaperTelegramThemes';
   static const chatWallpaperThemesShared = 'chatWallpaperThemesShared';
-  static const chatWallpaperThemesSharedWithChat = 'chatWallpaperThemesSharedWithChat';
+  static const chatWallpaperThemesSharedWithChat =
+      'chatWallpaperThemesSharedWithChat';
   static const chatWallpaperTitle = 'chatWallpaperTitle';
   static const chatYouAreMuted = 'chatYouAreMuted';
   static const chatYouWereRemovedFromChannel = 'chatYouWereRemovedFromChannel';
   static const chatYouWereRemovedFromGroup = 'chatYouWereRemovedFromGroup';
   static const checklistComposerAddTask = 'checklistComposerAddTask';
-  static const checklistComposerNewChecklistTitle = 'checklistComposerNewChecklistTitle';
-  static const checklistComposerPremiumLimitHint = 'checklistComposerPremiumLimitHint';
+  static const checklistComposerNewChecklistTitle =
+      'checklistComposerNewChecklistTitle';
+  static const checklistComposerPremiumLimitHint =
+      'checklistComposerPremiumLimitHint';
   static const checklistComposerTaskLabel = 'checklistComposerTaskLabel';
   static const checklistComposerTitleLabel = 'checklistComposerTitleLabel';
   static const cloudThemeApply = 'cloudThemeApply';
@@ -1356,11 +1497,13 @@ abstract final class AppStringKeys {
   static const cloudThemePreviewTitle = 'cloudThemePreviewTitle';
   static const communityChatAddedService = 'communityChatAddedService';
   static const communityChatAddedByService = 'communityChatAddedByService';
-  static const communityChatAddedByChannelService = 'communityChatAddedByChannelService';
+  static const communityChatAddedByChannelService =
+      'communityChatAddedByChannelService';
   static const communityChatCount = 'communityChatCount';
   static const communityChatRemovedService = 'communityChatRemovedService';
   static const communityChatRemovedByService = 'communityChatRemovedByService';
-  static const communityChatRemovedByChannelService = 'communityChatRemovedByChannelService';
+  static const communityChatRemovedByChannelService =
+      'communityChatRemovedByChannelService';
   static const communityChatsYouAreIn = 'communityChatsYouAreIn';
   static const communityChatsYouCanView = 'communityChatsYouCanView';
   static const communityEditAction = 'communityEditAction';
@@ -1376,12 +1519,14 @@ abstract final class AppStringKeys {
   static const communityEditUnsupported = 'communityEditUnsupported';
   static const communityNoChats = 'communityNoChats';
   static const communityShowAsOneChat = 'communityShowAsOneChat';
-  static const communityShowAsOneChatDescription = 'communityShowAsOneChatDescription';
+  static const communityShowAsOneChatDescription =
+      'communityShowAsOneChatDescription';
   static const communityTitle = 'communityTitle';
   static const communityViewAction = 'communityViewAction';
   static const commonUiDraftBadge = 'commonUiDraftBadge';
   static const commonUiGroupOwner = 'commonUiGroupOwner';
-  static const commonUiMentionedBySomeoneBadge = 'commonUiMentionedBySomeoneBadge';
+  static const commonUiMentionedBySomeoneBadge =
+      'commonUiMentionedBySomeoneBadge';
   static const commonUiMentionMeBadge = 'commonUiMentionMeBadge';
   static const commonUiNewFileBadge = 'commonUiNewFileBadge';
   static const composerAnimatedEmojiPreview = 'composerAnimatedEmojiPreview';
@@ -1410,13 +1555,15 @@ abstract final class AppStringKeys {
   static const composerRecordingPreparing = 'composerRecordingPreparing';
   static const composerRecordingLocked = 'composerRecordingLocked';
   static const composerRecordingPaused = 'composerRecordingPaused';
-  static const composerRecordingReleasePreview = 'composerRecordingReleasePreview';
+  static const composerRecordingReleasePreview =
+      'composerRecordingReleasePreview';
   static const composerRecordingSendFailed = 'composerRecordingSendFailed';
   static const composerRecordingStop = 'composerRecordingStop';
   static const composerRecordingResume = 'composerRecordingResume';
   static const composerRecordingTrimStart = 'composerRecordingTrimStart';
   static const composerRecordingTrimEnd = 'composerRecordingTrimEnd';
-  static const composerVoiceCaptionPlaceholder = 'composerVoiceCaptionPlaceholder';
+  static const composerVoiceCaptionPlaceholder =
+      'composerVoiceCaptionPlaceholder';
   static const composerAttachmentWaiting = 'composerAttachmentWaiting';
   static const composerCaptionTooLong = 'composerCaptionTooLong';
   static const composerImage = 'composerImage';
@@ -1427,7 +1574,8 @@ abstract final class AppStringKeys {
   static const composerLoadingGifs = 'composerLoadingGifs';
   static const composerLocation = 'composerLocation';
   static const composerLocationPreview = 'composerLocationPreview';
-  static const composerLongMessageRichTextPrompt = 'composerLongMessageRichTextPrompt';
+  static const composerLongMessageRichTextPrompt =
+      'composerLongMessageRichTextPrompt';
   static const composerLongMessageTitle = 'composerLongMessageTitle';
   static const composerMarkdownSupportHint = 'composerMarkdownSupportHint';
   static const composerLinkPreviewTitle = 'composerLinkPreviewTitle';
@@ -1436,25 +1584,32 @@ abstract final class AppStringKeys {
   static const composerLinkPreviewOff = 'composerLinkPreviewOff';
   static const composerLinkPreviewEnable = 'composerLinkPreviewEnable';
   static const composerLinkPreviewDisable = 'composerLinkPreviewDisable';
-  static const composerLinkPreviewOptionsSubtitle = 'composerLinkPreviewOptionsSubtitle';
+  static const composerLinkPreviewOptionsSubtitle =
+      'composerLinkPreviewOptionsSubtitle';
   static const composerLinkPreviewOptionDone = 'composerLinkPreviewOptionDone';
   static const composerReplyToName = 'composerReplyToName';
   static const composerReplyToQuoteName = 'composerReplyToQuoteName';
   static const composerReplyToExternalName = 'composerReplyToExternalName';
   static const composerReplyOptionsTitle = 'composerReplyOptionsTitle';
   static const composerReplyOptionsSubtitle = 'composerReplyOptionsSubtitle';
-  static const composerReplyOptionsUpdateTitle = 'composerReplyOptionsUpdateTitle';
-  static const composerReplyOptionsUpdateSubtitle = 'composerReplyOptionsUpdateSubtitle';
+  static const composerReplyOptionsUpdateTitle =
+      'composerReplyOptionsUpdateTitle';
+  static const composerReplyOptionsUpdateSubtitle =
+      'composerReplyOptionsUpdateSubtitle';
   static const composerReplyOptionQuote = 'composerReplyOptionQuote';
-  static const composerReplyOptionAnotherChat = 'composerReplyOptionAnotherChat';
+  static const composerReplyOptionAnotherChat =
+      'composerReplyOptionAnotherChat';
   static const composerReplyOptionClearQuote = 'composerReplyOptionClearQuote';
   static const composerReplyOptionApply = 'composerReplyOptionApply';
   static const composerReplyOptionCancel = 'composerReplyOptionCancel';
   static const composerReplyOptionsHint = 'composerReplyOptionsHint';
   static const composerReplyTapHint = 'composerReplyTapHint';
-  static const composerMessageExceedsRichTextLimit = 'composerMessageExceedsRichTextLimit';
-  static const composerMicrophonePermissionRequired = 'composerMicrophonePermissionRequired';
-  static const composerMicrophonePermissionSettings = 'composerMicrophonePermissionSettings';
+  static const composerMessageExceedsRichTextLimit =
+      'composerMessageExceedsRichTextLimit';
+  static const composerMicrophonePermissionRequired =
+      'composerMicrophonePermissionRequired';
+  static const composerMicrophonePermissionSettings =
+      'composerMicrophonePermissionSettings';
   static const composerNoEmoji = 'composerNoEmoji';
   static const composerNoGifs = 'composerNoGifs';
   static const composerOpenAttachmentFailed = 'composerOpenAttachmentFailed';
@@ -1466,7 +1621,8 @@ abstract final class AppStringKeys {
   static const composerPastedImageReadFailed = 'composerPastedImageReadFailed';
   static const composerPoll = 'composerPoll';
   static const composerReleaseFingerToCancel = 'composerReleaseFingerToCancel';
-  static const composerReleaseToSendSlideToCancel = 'composerReleaseToSendSlideToCancel';
+  static const composerReleaseToSendSlideToCancel =
+      'composerReleaseToSendSlideToCancel';
   static const composerRichText = 'composerRichText';
   static const composerRichTextMessageTitle = 'composerRichTextMessageTitle';
   static const composerRichTextSendFailed = 'composerRichTextSendFailed';
@@ -1474,7 +1630,8 @@ abstract final class AppStringKeys {
   static const composerSendAsFile = 'composerSendAsFile';
   static const composerSendAsFileDescription = 'composerSendAsFileDescription';
   static const composerSendAsRichText = 'composerSendAsRichText';
-  static const composerSendPaidMessageQuestion = 'composerSendPaidMessageQuestion';
+  static const composerSendPaidMessageQuestion =
+      'composerSendPaidMessageQuestion';
   static const composerStickers = 'composerStickers';
   static const composerVideoCall = 'composerVideoCall';
   static const composerVoiceCall = 'composerVoiceCall';
@@ -1711,8 +1868,10 @@ abstract final class AppStringKeys {
   static const countryPG = 'countryPG';
   static const countryPH = 'countryPH';
   static const countryPickerCancel = 'countryPickerCancel';
-  static const countryPickerSearchPlaceholder = 'countryPickerSearchPlaceholder';
-  static const countryPickerSelectCountryOrRegion = 'countryPickerSelectCountryOrRegion';
+  static const countryPickerSearchPlaceholder =
+      'countryPickerSearchPlaceholder';
+  static const countryPickerSelectCountryOrRegion =
+      'countryPickerSelectCountryOrRegion';
   static const countryPK = 'countryPK';
   static const countryPL = 'countryPL';
   static const countryPS = 'countryPS';
@@ -1766,22 +1925,32 @@ abstract final class AppStringKeys {
   static const createGroupOptionalLabel = 'createGroupOptionalLabel';
   static const createGroupStartGroupChat = 'createGroupStartGroupChat';
   static const developerModePiPBoundsOverlay = 'developerModePiPBoundsOverlay';
-  static const developerModePiPBoundsOverlayDescription = 'developerModePiPBoundsOverlayDescription';
+  static const developerModePiPBoundsOverlayDescription =
+      'developerModePiPBoundsOverlayDescription';
   static const developerPerformanceFrameWork = 'developerPerformanceFrameWork';
-  static const developerPerformanceImageCache = 'developerPerformanceImageCache';
-  static const developerPerformanceProcessMemory = 'developerPerformanceProcessMemory';
+  static const developerPerformanceImageCache =
+      'developerPerformanceImageCache';
+  static const developerPerformanceProcessMemory =
+      'developerPerformanceProcessMemory';
   static const developerPerformanceProfiler = 'developerPerformanceProfiler';
-  static const developerPerformanceProfilerDescription = 'developerPerformanceProfilerDescription';
-  static const developerPerformanceResetSamples = 'developerPerformanceResetSamples';
-  static const developerPerformanceSlowFrames = 'developerPerformanceSlowFrames';
-  static const developerPerformanceTrimCaches = 'developerPerformanceTrimCaches';
-  static const developerPerformanceWaitingForFrames = 'developerPerformanceWaitingForFrames';
+  static const developerPerformanceProfilerDescription =
+      'developerPerformanceProfilerDescription';
+  static const developerPerformanceResetSamples =
+      'developerPerformanceResetSamples';
+  static const developerPerformanceSlowFrames =
+      'developerPerformanceSlowFrames';
+  static const developerPerformanceTrimCaches =
+      'developerPerformanceTrimCaches';
+  static const developerPerformanceWaitingForFrames =
+      'developerPerformanceWaitingForFrames';
   static const developerModeTitle = 'developerModeTitle';
   static const developerModeUnlocked = 'developerModeUnlocked';
   static const editProfileAddPhoto = 'editProfileAddPhoto';
   static const editProfileAnimatedAvatar = 'editProfileAnimatedAvatar';
-  static const editProfileAnimatedAvatarDescription = 'editProfileAnimatedAvatarDescription';
-  static const editProfileAnimatedAvatarPremiumRequired = 'editProfileAnimatedAvatarPremiumRequired';
+  static const editProfileAnimatedAvatarDescription =
+      'editProfileAnimatedAvatarDescription';
+  static const editProfileAnimatedAvatarPremiumRequired =
+      'editProfileAnimatedAvatarPremiumRequired';
   static const editProfileAvatarUpdated = 'editProfileAvatarUpdated';
   static const editProfileAvatarUpdateFailed = 'editProfileAvatarUpdateFailed';
   static const editProfileBio = 'editProfileBio';
@@ -1799,14 +1968,16 @@ abstract final class AppStringKeys {
   static const editProfileInvalidAvatarFile = 'editProfileInvalidAvatarFile';
   static const editProfileLastName = 'editProfileLastName';
   static const editProfileNameColor = 'editProfileNameColor';
-  static const editProfileNameColorDescription = 'editProfileNameColorDescription';
+  static const editProfileNameColorDescription =
+      'editProfileNameColorDescription';
   static const editProfileNoBirthYear = 'editProfileNoBirthYear';
   static const editProfileNotBound = 'editProfileNotBound';
   static const editProfilePhone = 'editProfilePhone';
   static const editProfilePhotoCurrent = 'editProfilePhotoCurrent';
   static const editProfilePhotoPublic = 'editProfilePhotoPublic';
   static const editProfileProfileColor = 'editProfileProfileColor';
-  static const editProfileProfileColorDescription = 'editProfileProfileColorDescription';
+  static const editProfileProfileColorDescription =
+      'editProfileProfileColorDescription';
   static const editProfileProfileIcon = 'editProfileProfileIcon';
   static const editProfileProfileIconEmpty = 'editProfileProfileIconEmpty';
   static const editProfileSaveFailed = 'editProfileSaveFailed';
@@ -1816,34 +1987,44 @@ abstract final class AppStringKeys {
   static const editProfileSectionName = 'editProfileSectionName';
   static const editProfileSetUsername = 'editProfileSetUsername';
   static const editProfileStaticAvatar = 'editProfileStaticAvatar';
-  static const editProfileStaticAvatarDescription = 'editProfileStaticAvatarDescription';
+  static const editProfileStaticAvatarDescription =
+      'editProfileStaticAvatarDescription';
   static const editProfileTapToFillBio = 'editProfileTapToFillBio';
   static const editProfileTapToSet = 'editProfileTapToSet';
   static const editProfileTitle = 'editProfileTitle';
   static const editProfileUsername = 'editProfileUsername';
-  static const editProfileUsernameUnavailable = 'editProfileUsernameUnavailable';
-  static const editProfileUsernameUnsetHandle = 'editProfileUsernameUnsetHandle';
-  static const emojiCategoryActivitiesAndSports = 'emojiCategoryActivitiesAndSports';
+  static const editProfileUsernameUnavailable =
+      'editProfileUsernameUnavailable';
+  static const editProfileUsernameUnsetHandle =
+      'editProfileUsernameUnsetHandle';
+  static const emojiCategoryActivitiesAndSports =
+      'emojiCategoryActivitiesAndSports';
   static const emojiCategoryAnimalsAndNature = 'emojiCategoryAnimalsAndNature';
   static const emojiCategoryFoodAndDrink = 'emojiCategoryFoodAndDrink';
   static const emojiCategoryObjects = 'emojiCategoryObjects';
   static const emojiCategoryPeopleAndBody = 'emojiCategoryPeopleAndBody';
-  static const emojiCategorySmileysAndEmotion = 'emojiCategorySmileysAndEmotion';
+  static const emojiCategorySmileysAndEmotion =
+      'emojiCategorySmileysAndEmotion';
   static const emojiCategorySymbols = 'emojiCategorySymbols';
   static const emojiCategoryTravelAndPlaces = 'emojiCategoryTravelAndPlaces';
   static const emojiFontCatalogSystemDefault = 'emojiFontCatalogSystemDefault';
   static const emojiFontDownloaded = 'emojiFontDownloaded';
   static const emojiFontNotDownloaded = 'emojiFontNotDownloaded';
   static const emojiPanelPreview = 'emojiPanelPreview';
-  static const emojiPreviewFaceWithTearsOfJoy = 'emojiPreviewFaceWithTearsOfJoy';
+  static const emojiPreviewFaceWithTearsOfJoy =
+      'emojiPreviewFaceWithTearsOfJoy';
   static const emojiRecentsSection = 'emojiRecentsSection';
   static const emojiStatusClear = 'emojiStatusClear';
-  static const emojiStatusNoAvailableStatuses = 'emojiStatusNoAvailableStatuses';
-  static const emojiStatusNoAvailableStatusesPremiumRequired = 'emojiStatusNoAvailableStatusesPremiumRequired';
-  static const emojiStatusSetRequiresPremiumFailed = 'emojiStatusSetRequiresPremiumFailed';
+  static const emojiStatusNoAvailableStatuses =
+      'emojiStatusNoAvailableStatuses';
+  static const emojiStatusNoAvailableStatusesPremiumRequired =
+      'emojiStatusNoAvailableStatusesPremiumRequired';
+  static const emojiStatusSetRequiresPremiumFailed =
+      'emojiStatusSetRequiresPremiumFailed';
   static const emojiStatusSetTitle = 'emojiStatusSetTitle';
   static const featureLiquidGlassBottomBar = 'featureLiquidGlassBottomBar';
-  static const featureLiquidGlassBottomBarHint = 'featureLiquidGlassBottomBarHint';
+  static const featureLiquidGlassBottomBarHint =
+      'featureLiquidGlassBottomBarHint';
   static const featureBottomTabs = 'featureBottomTabs';
   static const featureCommunitiesEnabled = 'featureCommunitiesEnabled';
   static const featureDisableSafetyNotice = 'featureDisableSafetyNotice';
@@ -1851,7 +2032,8 @@ abstract final class AppStringKeys {
   static const featureTitle = 'featureTitle';
   static const fileDetailApkInstallGranted = 'fileDetailApkInstallGranted';
   static const fileDetailApkInstallMessage = 'fileDetailApkInstallMessage';
-  static const fileDetailApkInstallOpenSettings = 'fileDetailApkInstallOpenSettings';
+  static const fileDetailApkInstallOpenSettings =
+      'fileDetailApkInstallOpenSettings';
   static const fileDetailApkInstallTitle = 'fileDetailApkInstallTitle';
   static const fileDetailDownloadProgress = 'fileDetailDownloadProgress';
   static const fileDetailNoAppCanOpenFile = 'fileDetailNoAppCanOpenFile';
@@ -1860,30 +2042,36 @@ abstract final class AppStringKeys {
   static const gallerySendOriginal = 'gallerySendOriginal';
   static const generalAutoDownloadDisabled = 'generalAutoDownloadDisabled';
   static const generalAutoDownloadFailed = 'generalAutoDownloadFailed';
-  static const generalAutoDownloadHighResImages = 'generalAutoDownloadHighResImages';
+  static const generalAutoDownloadHighResImages =
+      'generalAutoDownloadHighResImages';
   static const generalAutoDownloadMedia = 'generalAutoDownloadMedia';
   static const generalAutoDownloadMobileData = 'generalAutoDownloadMobileData';
   static const generalAutoDownloadWifi = 'generalAutoDownloadWifi';
-  static const generalAdvancedAutomaticDownload = 'generalAdvancedAutomaticDownload';
+  static const generalAdvancedAutomaticDownload =
+      'generalAdvancedAutomaticDownload';
   static const generalCacheSize = 'generalCacheSize';
   static const generalClearCache = 'generalClearCache';
   static const generalClearingCache = 'generalClearingCache';
   static const generalDetailedStorageUsage = 'generalDetailedStorageUsage';
   static const generalDownloads = 'generalDownloads';
   static const generalNetworkUsage = 'generalNetworkUsage';
-  static const generalOpenChatAtLatestMessage = 'generalOpenChatAtLatestMessage';
+  static const generalOpenChatAtLatestMessage =
+      'generalOpenChatAtLatestMessage';
   static const generalRepeatPreserveSender = 'generalRepeatPreserveSender';
   static const generalFixLinkPreviews = 'generalFixLinkPreviews';
   static const generalFixLinkPreviewsHint = 'generalFixLinkPreviewsHint';
   static const generalForwardRichMarkdown = 'generalForwardRichMarkdown';
-  static const generalForwardRichMarkdownHint = 'generalForwardRichMarkdownHint';
+  static const generalForwardRichMarkdownHint =
+      'generalForwardRichMarkdownHint';
   static const generalPanguSpacing = 'generalPanguSpacing';
   static const generalPanguSpacingNote = 'generalPanguSpacingNote';
   static const generalPanguOnReceive = 'generalPanguOnReceive';
   static const generalPanguOnSend = 'generalPanguOnSend';
   static const generalPanguOnEdit = 'generalPanguOnEdit';
-  static const generalKeepChatContextPaneClosed = 'generalKeepChatContextPaneClosed';
-  static const generalKeepChatContextPaneClosedHint = 'generalKeepChatContextPaneClosedHint';
+  static const generalKeepChatContextPaneClosed =
+      'generalKeepChatContextPaneClosed';
+  static const generalKeepChatContextPaneClosedHint =
+      'generalKeepChatContextPaneClosedHint';
   static const generalMediaMetadata = 'generalMediaMetadata';
   static const generalMediaMetadataHint = 'generalMediaMetadataHint';
   static const generalSaveCapturedPhotos = 'generalSaveCapturedPhotos';
@@ -1892,7 +2080,8 @@ abstract final class AppStringKeys {
   static const generalSystemPhotoPickerHint = 'generalSystemPhotoPickerHint';
   static const pickerSystemPicker = 'pickerSystemPicker';
   static const generalSendMessageWithEnter = 'generalSendMessageWithEnter';
-  static const generalShowSavedMessagesIdentity = 'generalShowSavedMessagesIdentity';
+  static const generalShowSavedMessagesIdentity =
+      'generalShowSavedMessagesIdentity';
   static const generalStorage = 'generalStorage';
   static const generalTitle = 'generalTitle';
   static const globalThemeColors = 'globalThemeColors';
@@ -1918,12 +2107,14 @@ abstract final class AppStringKeys {
   static const globalThemeWallpaperPrompt = 'globalThemeWallpaperPrompt';
   static const globalThemeTitle = 'globalThemeTitle';
   static const globalThemeUseForUi = 'globalThemeUseForUi';
-  static const globalThemeUseForUiDescription = 'globalThemeUseForUiDescription';
+  static const globalThemeUseForUiDescription =
+      'globalThemeUseForUiDescription';
   static const globalWallpaperTitle = 'globalWallpaperTitle';
   static const groupAdminAddPhoto = 'groupAdminAddPhoto';
   static const groupAdminAdvancedTitle = 'groupAdminAdvancedTitle';
   static const groupAdminAggressiveAntiSpam = 'groupAdminAggressiveAntiSpam';
-  static const groupAdminAutomaticTranslation = 'groupAdminAutomaticTranslation';
+  static const groupAdminAutomaticTranslation =
+      'groupAdminAutomaticTranslation';
   static const groupAdminAvailableReactions = 'groupAdminAvailableReactions';
   static const groupAdminChangePhoto = 'groupAdminChangePhoto';
   static const groupAdminCommunitySection = 'groupAdminCommunitySection';
@@ -1935,7 +2126,8 @@ abstract final class AppStringKeys {
   static const groupAdminErrorForum = 'groupAdminErrorForum';
   static const groupAdminErrorHistory = 'groupAdminErrorHistory';
   static const groupAdminErrorLoad = 'groupAdminErrorLoad';
-  static const groupAdminErrorMemberVisibility = 'groupAdminErrorMemberVisibility';
+  static const groupAdminErrorMemberVisibility =
+      'groupAdminErrorMemberVisibility';
   static const groupAdminErrorPhoto = 'groupAdminErrorPhoto';
   static const groupAdminErrorPhotoEmpty = 'groupAdminErrorPhotoEmpty';
   static const groupAdminErrorPhotoRemove = 'groupAdminErrorPhotoRemove';
@@ -1946,7 +2138,8 @@ abstract final class AppStringKeys {
   static const groupAdminErrorTopicLayout = 'groupAdminErrorTopicLayout';
   static const groupAdminErrorTranslation = 'groupAdminErrorTranslation';
   static const groupAdminHideMembers = 'groupAdminHideMembers';
-  static const groupAdminHistoryForNewMembers = 'groupAdminHistoryForNewMembers';
+  static const groupAdminHistoryForNewMembers =
+      'groupAdminHistoryForNewMembers';
   static const groupAdminHour = 'groupAdminHour';
   static const groupAdminLinked = 'groupAdminLinked';
   static const groupAdminMinute = 'groupAdminMinute';
@@ -1977,7 +2170,8 @@ abstract final class AppStringKeys {
   static const groupAppearanceStickers = 'groupAppearanceStickers';
   static const groupAppearanceTitle = 'groupAppearanceTitle';
   static const groupAppearanceWallpaper = 'groupAppearanceWallpaper';
-  static const groupManagementAdminApprovalRequired = 'groupManagementAdminApprovalRequired';
+  static const groupManagementAdminApprovalRequired =
+      'groupManagementAdminApprovalRequired';
   static const groupManagementBasicSection = 'groupManagementBasicSection';
   static const groupManagementDeleteChannel = 'groupManagementDeleteChannel';
   static const groupManagementDeleteGroup = 'groupManagementDeleteGroup';
@@ -1985,91 +2179,154 @@ abstract final class AppStringKeys {
   static const groupManagementEditFailed = 'groupManagementEditFailed';
   static const groupManagementGroupName = 'groupManagementGroupName';
   static const groupManagementInviteLinkQr = 'groupManagementInviteLinkQr';
-  static const groupManagementJoinBeforePosting = 'groupManagementJoinBeforePosting';
+  static const groupManagementJoinBeforePosting =
+      'groupManagementJoinBeforePosting';
   static const groupManagementJoinSection = 'groupManagementJoinSection';
-  static const groupManagementJoinSectionChannel = 'groupManagementJoinSectionChannel';
+  static const groupManagementJoinSectionChannel =
+      'groupManagementJoinSectionChannel';
   static const groupManagementLoadFailed = 'groupManagementLoadFailed';
-  static const groupManagementLoadFailedChannel = 'groupManagementLoadFailedChannel';
+  static const groupManagementLoadFailedChannel =
+      'groupManagementLoadFailedChannel';
   static const groupManagementLogAdmin = 'groupManagementLogAdmin';
-  static const groupManagementLogApprovedJoinRequest = 'groupManagementLogApprovedJoinRequest';
-  static const groupManagementLogApprovedJoinRequestChannel = 'groupManagementLogApprovedJoinRequestChannel';
-  static const groupManagementLogChangedAdmin = 'groupManagementLogChangedAdmin';
-  static const groupManagementLogChangedChannelDescription = 'groupManagementLogChangedChannelDescription';
-  static const groupManagementLogChangedChannelName = 'groupManagementLogChangedChannelName';
-  static const groupManagementLogChangedChannelPhoto = 'groupManagementLogChangedChannelPhoto';
-  static const groupManagementLogChangedGroupDescription = 'groupManagementLogChangedGroupDescription';
-  static const groupManagementLogChangedGroupName = 'groupManagementLogChangedGroupName';
-  static const groupManagementLogChangedGroupPhoto = 'groupManagementLogChangedGroupPhoto';
-  static const groupManagementLogChangedLinkedChat = 'groupManagementLogChangedLinkedChat';
-  static const groupManagementLogChangedMemberPermissions = 'groupManagementLogChangedMemberPermissions';
-  static const groupManagementLogChangedPostingPermissions = 'groupManagementLogChangedPostingPermissions';
-  static const groupManagementLogChangedPublicUsername = 'groupManagementLogChangedPublicUsername';
-  static const groupManagementLogChangedSlowMode = 'groupManagementLogChangedSlowMode';
-  static const groupManagementLogCreatedTopic = 'groupManagementLogCreatedTopic';
+  static const groupManagementLogApprovedJoinRequest =
+      'groupManagementLogApprovedJoinRequest';
+  static const groupManagementLogApprovedJoinRequestChannel =
+      'groupManagementLogApprovedJoinRequestChannel';
+  static const groupManagementLogChangedAdmin =
+      'groupManagementLogChangedAdmin';
+  static const groupManagementLogChangedChannelDescription =
+      'groupManagementLogChangedChannelDescription';
+  static const groupManagementLogChangedChannelName =
+      'groupManagementLogChangedChannelName';
+  static const groupManagementLogChangedChannelPhoto =
+      'groupManagementLogChangedChannelPhoto';
+  static const groupManagementLogChangedGroupDescription =
+      'groupManagementLogChangedGroupDescription';
+  static const groupManagementLogChangedGroupName =
+      'groupManagementLogChangedGroupName';
+  static const groupManagementLogChangedGroupPhoto =
+      'groupManagementLogChangedGroupPhoto';
+  static const groupManagementLogChangedLinkedChat =
+      'groupManagementLogChangedLinkedChat';
+  static const groupManagementLogChangedMemberPermissions =
+      'groupManagementLogChangedMemberPermissions';
+  static const groupManagementLogChangedPostingPermissions =
+      'groupManagementLogChangedPostingPermissions';
+  static const groupManagementLogChangedPublicUsername =
+      'groupManagementLogChangedPublicUsername';
+  static const groupManagementLogChangedSlowMode =
+      'groupManagementLogChangedSlowMode';
+  static const groupManagementLogCreatedTopic =
+      'groupManagementLogCreatedTopic';
   static const groupManagementLogClosedTopic = 'groupManagementLogClosedTopic';
-  static const groupManagementLogReopenedTopic = 'groupManagementLogReopenedTopic';
-  static const groupManagementLogDeletedInviteLink = 'groupManagementLogDeletedInviteLink';
-  static const groupManagementLogDeletedMessage = 'groupManagementLogDeletedMessage';
-  static const groupManagementLogDeletedTopic = 'groupManagementLogDeletedTopic';
-  static const groupManagementLogEditedInviteLink = 'groupManagementLogEditedInviteLink';
-  static const groupManagementLogEditedMessage = 'groupManagementLogEditedMessage';
+  static const groupManagementLogReopenedTopic =
+      'groupManagementLogReopenedTopic';
+  static const groupManagementLogDeletedInviteLink =
+      'groupManagementLogDeletedInviteLink';
+  static const groupManagementLogDeletedMessage =
+      'groupManagementLogDeletedMessage';
+  static const groupManagementLogDeletedTopic =
+      'groupManagementLogDeletedTopic';
+  static const groupManagementLogEditedInviteLink =
+      'groupManagementLogEditedInviteLink';
+  static const groupManagementLogEditedMessage =
+      'groupManagementLogEditedMessage';
   static const groupManagementLogEditedTopic = 'groupManagementLogEditedTopic';
   static const groupManagementLogEmpty = 'groupManagementLogEmpty';
-  static const groupManagementLogEndedLiveStream = 'groupManagementLogEndedLiveStream';
-  static const groupManagementLogEndedVideoChat = 'groupManagementLogEndedVideoChat';
-  static const groupManagementLogGenericAdminAction = 'groupManagementLogGenericAdminAction';
-  static const groupManagementLogInvitedMember = 'groupManagementLogInvitedMember';
-  static const groupManagementLogJoinedByInviteLink = 'groupManagementLogJoinedByInviteLink';
+  static const groupManagementLogEndedLiveStream =
+      'groupManagementLogEndedLiveStream';
+  static const groupManagementLogEndedVideoChat =
+      'groupManagementLogEndedVideoChat';
+  static const groupManagementLogGenericAdminAction =
+      'groupManagementLogGenericAdminAction';
+  static const groupManagementLogInvitedMember =
+      'groupManagementLogInvitedMember';
+  static const groupManagementLogJoinedByInviteLink =
+      'groupManagementLogJoinedByInviteLink';
   static const groupManagementLogJoinedGroup = 'groupManagementLogJoinedGroup';
   static const groupManagementLogLeftChannel = 'groupManagementLogLeftChannel';
   static const groupManagementLogLeftGroup = 'groupManagementLogLeftGroup';
-  static const groupManagementLogNoPermission = 'groupManagementLogNoPermission';
-  static const groupManagementLogNoPermissionChannel = 'groupManagementLogNoPermissionChannel';
-  static const groupManagementLogPinnedMessage = 'groupManagementLogPinnedMessage';
-  static const groupManagementLogRevokedInviteLink = 'groupManagementLogRevokedInviteLink';
-  static const groupManagementLogStartedLiveStream = 'groupManagementLogStartedLiveStream';
-  static const groupManagementLogStartedVideoChat = 'groupManagementLogStartedVideoChat';
+  static const groupManagementLogNoPermission =
+      'groupManagementLogNoPermission';
+  static const groupManagementLogNoPermissionChannel =
+      'groupManagementLogNoPermissionChannel';
+  static const groupManagementLogPinnedMessage =
+      'groupManagementLogPinnedMessage';
+  static const groupManagementLogRevokedInviteLink =
+      'groupManagementLogRevokedInviteLink';
+  static const groupManagementLogStartedLiveStream =
+      'groupManagementLogStartedLiveStream';
+  static const groupManagementLogStartedVideoChat =
+      'groupManagementLogStartedVideoChat';
   static const groupManagementLogTitle = 'groupManagementLogTitle';
-  static const groupManagementLogTitleChannel = 'groupManagementLogTitleChannel';
-  static const groupManagementLogUnknownActor = 'groupManagementLogUnknownActor';
-  static const groupManagementLogUnpinnedMessage = 'groupManagementLogUnpinnedMessage';
+  static const groupManagementLogTitleChannel =
+      'groupManagementLogTitleChannel';
+  static const groupManagementLogUnknownActor =
+      'groupManagementLogUnknownActor';
+  static const groupManagementLogUnpinnedMessage =
+      'groupManagementLogUnpinnedMessage';
   static const groupManagementMembers = 'groupManagementMembers';
   static const groupManagementMembersSection = 'groupManagementMembersSection';
-  static const groupManagementNoEditInfoPermission = 'groupManagementNoEditInfoPermission';
-  static const groupManagementNoEditInfoPermissionChannel = 'groupManagementNoEditInfoPermissionChannel';
+  static const groupManagementNoEditInfoPermission =
+      'groupManagementNoEditInfoPermission';
+  static const groupManagementNoEditInfoPermissionChannel =
+      'groupManagementNoEditInfoPermissionChannel';
   static const groupManagementNotSet = 'groupManagementNotSet';
-  static const groupManagementPermissionCreateTopics = 'groupManagementPermissionCreateTopics';
-  static const groupManagementPermissionEditGroupInfo = 'groupManagementPermissionEditGroupInfo';
-  static const groupManagementPermissionEditOwnTag = 'groupManagementPermissionEditOwnTag';
-  static const groupManagementPermissionLinkPreviews = 'groupManagementPermissionLinkPreviews';
-  static const groupManagementPermissionPinMessages = 'groupManagementPermissionPinMessages';
-  static const groupManagementPermissionSendFiles = 'groupManagementPermissionSendFiles';
-  static const groupManagementPermissionSendMessages = 'groupManagementPermissionSendMessages';
-  static const groupManagementPermissionSendMusic = 'groupManagementPermissionSendMusic';
-  static const groupManagementPermissionSendPhotos = 'groupManagementPermissionSendPhotos';
-  static const groupManagementPermissionSendPolls = 'groupManagementPermissionSendPolls';
-  static const groupManagementPermissionSendReactions = 'groupManagementPermissionSendReactions';
-  static const groupManagementPermissionSendStickersAndGifs = 'groupManagementPermissionSendStickersAndGifs';
-  static const groupManagementPermissionSendVideoMessages = 'groupManagementPermissionSendVideoMessages';
-  static const groupManagementPermissionSendVideos = 'groupManagementPermissionSendVideos';
-  static const groupManagementPermissionSendVoice = 'groupManagementPermissionSendVoice';
-  static const groupManagementPermissionSetFailed = 'groupManagementPermissionSetFailed';
-  static const groupManagementPostingPermissions = 'groupManagementPostingPermissions';
+  static const groupManagementPermissionCreateTopics =
+      'groupManagementPermissionCreateTopics';
+  static const groupManagementPermissionEditGroupInfo =
+      'groupManagementPermissionEditGroupInfo';
+  static const groupManagementPermissionEditOwnTag =
+      'groupManagementPermissionEditOwnTag';
+  static const groupManagementPermissionLinkPreviews =
+      'groupManagementPermissionLinkPreviews';
+  static const groupManagementPermissionPinMessages =
+      'groupManagementPermissionPinMessages';
+  static const groupManagementPermissionSendFiles =
+      'groupManagementPermissionSendFiles';
+  static const groupManagementPermissionSendMessages =
+      'groupManagementPermissionSendMessages';
+  static const groupManagementPermissionSendMusic =
+      'groupManagementPermissionSendMusic';
+  static const groupManagementPermissionSendPhotos =
+      'groupManagementPermissionSendPhotos';
+  static const groupManagementPermissionSendPolls =
+      'groupManagementPermissionSendPolls';
+  static const groupManagementPermissionSendReactions =
+      'groupManagementPermissionSendReactions';
+  static const groupManagementPermissionSendStickersAndGifs =
+      'groupManagementPermissionSendStickersAndGifs';
+  static const groupManagementPermissionSendVideoMessages =
+      'groupManagementPermissionSendVideoMessages';
+  static const groupManagementPermissionSendVideos =
+      'groupManagementPermissionSendVideos';
+  static const groupManagementPermissionSendVoice =
+      'groupManagementPermissionSendVoice';
+  static const groupManagementPermissionSetFailed =
+      'groupManagementPermissionSetFailed';
+  static const groupManagementPostingPermissions =
+      'groupManagementPostingPermissions';
   static const groupManagementPublicUsername = 'groupManagementPublicUsername';
   static const groupManagementReadOnly = 'groupManagementReadOnly';
   static const groupManagementSetFailed = 'groupManagementSetFailed';
-  static const groupManagementUpgradeConfirmMessage = 'groupManagementUpgradeConfirmMessage';
-  static const groupManagementUpgradeConfirmTitle = 'groupManagementUpgradeConfirmTitle';
+  static const groupManagementUpgradeConfirmMessage =
+      'groupManagementUpgradeConfirmMessage';
+  static const groupManagementUpgradeConfirmTitle =
+      'groupManagementUpgradeConfirmTitle';
   static const groupManagementUpgradeFailed = 'groupManagementUpgradeFailed';
-  static const groupManagementUpgradeToSupergroup = 'groupManagementUpgradeToSupergroup';
-  static const groupManagementUsernameUnavailableOrForbidden = 'groupManagementUsernameUnavailableOrForbidden';
+  static const groupManagementUpgradeToSupergroup =
+      'groupManagementUpgradeToSupergroup';
+  static const groupManagementUsernameUnavailableOrForbidden =
+      'groupManagementUsernameUnavailableOrForbidden';
   static const imageEditAdd = 'imageEditAdd';
   static const imageEditAddText = 'imageEditAddText';
   static const imageEditBrush = 'imageEditBrush';
-  static const imageEditCaptionInputPlaceholder = 'imageEditCaptionInputPlaceholder';
+  static const imageEditCaptionInputPlaceholder =
+      'imageEditCaptionInputPlaceholder';
   static const imageEditCrop = 'imageEditCrop';
   static const imageEditCropAvatar = 'imageEditCropAvatar';
-  static const imageEditDescriptionPlaceholder = 'imageEditDescriptionPlaceholder';
+  static const imageEditDescriptionPlaceholder =
+      'imageEditDescriptionPlaceholder';
   static const imageEditObscure = 'imageEditObscure';
   static const imageEditProcessing = 'imageEditProcessing';
   static const imageEditResetCrop = 'imageEditResetCrop';
@@ -2089,11 +2346,13 @@ abstract final class AppStringKeys {
   static const instantViewShowMore = 'instantViewShowMore';
   static const instantViewShowLess = 'instantViewShowLess';
   static const instantViewRetry = 'instantViewRetry';
-  static const keywordBlockerAddFromMessageTitle = 'keywordBlockerAddFromMessageTitle';
+  static const keywordBlockerAddFromMessageTitle =
+      'keywordBlockerAddFromMessageTitle';
   static const keywordBlockerDescription = 'keywordBlockerDescription';
   static const keywordBlockerDownload = 'keywordBlockerDownload';
   static const keywordBlockerDownloadFailed = 'keywordBlockerDownloadFailed';
-  static const keywordBlockerInputPlaceholder = 'keywordBlockerInputPlaceholder';
+  static const keywordBlockerInputPlaceholder =
+      'keywordBlockerInputPlaceholder';
   static const keywordBlockerListUrl = 'keywordBlockerListUrl';
   static const keywordBlockerRuleAdded = 'keywordBlockerRuleAdded';
   static const keywordBlockerRulesAdded = 'keywordBlockerRulesAdded';
@@ -2103,30 +2362,38 @@ abstract final class AppStringKeys {
   static const languageTitle = 'languageTitle';
   static const linkBrowserAddress = 'linkBrowserAddress';
   static const linkBrowserAskEveryTime = 'linkBrowserAskEveryTime';
-  static const linkBrowserAskEveryTimeDescription = 'linkBrowserAskEveryTimeDescription';
+  static const linkBrowserAskEveryTimeDescription =
+      'linkBrowserAskEveryTimeDescription';
   static const linkBrowserBack = 'linkBrowserBack';
   static const linkBrowserDefaultBrowser = 'linkBrowserDefaultBrowser';
-  static const linkBrowserDefaultBrowserDescription = 'linkBrowserDefaultBrowserDescription';
+  static const linkBrowserDefaultBrowserDescription =
+      'linkBrowserDefaultBrowserDescription';
   static const linkBrowserForward = 'linkBrowserForward';
   static const linkBrowserMithkaBrowser = 'linkBrowserMithkaBrowser';
-  static const linkBrowserMithkaBrowserDescription = 'linkBrowserMithkaBrowserDescription';
-  static const linkBrowserOpenInDefaultBrowser = 'linkBrowserOpenInDefaultBrowser';
+  static const linkBrowserMithkaBrowserDescription =
+      'linkBrowserMithkaBrowserDescription';
+  static const linkBrowserOpenInDefaultBrowser =
+      'linkBrowserOpenInDefaultBrowser';
   static const linkBrowserOpenLinkWith = 'linkBrowserOpenLinkWith';
   static const linkBrowserOpenLinksIn = 'linkBrowserOpenLinksIn';
   static const linkBrowserReload = 'linkBrowserReload';
   static const linkBrowserTitle = 'linkBrowserTitle';
   static const linkHandlerGroupLabel = 'linkHandlerGroupLabel';
   static const linkHandlerJoin = 'linkHandlerJoin';
-  static const linkHandlerJoinNamedGroupQuestion = 'linkHandlerJoinNamedGroupQuestion';
-  static const linkHandlerOpenTelegramLinkFailed = 'linkHandlerOpenTelegramLinkFailed';
+  static const linkHandlerJoinNamedGroupQuestion =
+      'linkHandlerJoinNamedGroupQuestion';
+  static const linkHandlerOpenTelegramLinkFailed =
+      'linkHandlerOpenTelegramLinkFailed';
   static const linkHandlerQrLoginWarning = 'linkHandlerQrLoginWarning';
-  static const linkHandlerUnsupportedTelegramLink = 'linkHandlerUnsupportedTelegramLink';
+  static const linkHandlerUnsupportedTelegramLink =
+      'linkHandlerUnsupportedTelegramLink';
   static const linkLogInToOpen = 'linkLogInToOpen';
   static const linkNotTelegramLink = 'linkNotTelegramLink';
   static const linkOpenTmeInMithka = 'linkOpenTmeInMithka';
   static const linkOpenTmeInMithkaHint = 'linkOpenTmeInMithkaHint';
   static const listSeparator = 'listSeparator';
-  static const locationDetailFetchingLocation = 'locationDetailFetchingLocation';
+  static const locationDetailFetchingLocation =
+      'locationDetailFetchingLocation';
   static const locationPickerDragMapToChoose = 'locationPickerDragMapToChoose';
   static const botApiPrivacyWarning = 'botApiPrivacyWarning';
   static const botApiBotToBotWarning = 'botApiBotToBotWarning';
@@ -2148,7 +2415,8 @@ abstract final class AppStringKeys {
   static const loginCodeSentByPhoneCall = 'loginCodeSentByPhoneCall';
   static const loginCodeSentBySms = 'loginCodeSentBySms';
   static const loginCodeSentFallback = 'loginCodeSentFallback';
-  static const loginCodeSentToTelegramDevices = 'loginCodeSentToTelegramDevices';
+  static const loginCodeSentToTelegramDevices =
+      'loginCodeSentToTelegramDevices';
   static const loginCodeWillBeSentToNumber = 'loginCodeWillBeSentToNumber';
   static const loginCompleteRegistration = 'loginCompleteRegistration';
   static const loginConfigureCustomApi = 'loginConfigureCustomApi';
@@ -2159,7 +2427,8 @@ abstract final class AppStringKeys {
   static const loginMethodQrCode = 'loginMethodQrCode';
   static const loginNewAccountNicknamePrompt = 'loginNewAccountNicknamePrompt';
   static const loginPasswordHint = 'loginPasswordHint';
-  static const loginPhoneNumberWithCountryCode = 'loginPhoneNumberWithCountryCode';
+  static const loginPhoneNumberWithCountryCode =
+      'loginPhoneNumberWithCountryCode';
   static const loginQrCodeSubtitle = 'loginQrCodeSubtitle';
   static const loginQrCodeTitle = 'loginQrCodeTitle';
   static const loginReenterPhoneNumber = 'loginReenterPhoneNumber';
@@ -2168,9 +2437,12 @@ abstract final class AppStringKeys {
   static const loginSubmit = 'loginSubmit';
   static const loginSwitchAccount = 'loginSwitchAccount';
   static const loginTelegramAccountTitle = 'loginTelegramAccountTitle';
-  static const loginTelegramApiCredentialsMissing = 'loginTelegramApiCredentialsMissing';
-  static const loginTelegramApiPortalInstructions = 'loginTelegramApiPortalInstructions';
-  static const loginTelegramApiSecretsInstructions = 'loginTelegramApiSecretsInstructions';
+  static const loginTelegramApiCredentialsMissing =
+      'loginTelegramApiCredentialsMissing';
+  static const loginTelegramApiPortalInstructions =
+      'loginTelegramApiPortalInstructions';
+  static const loginTelegramApiSecretsInstructions =
+      'loginTelegramApiSecretsInstructions';
   static const loginTermsAccept = 'loginTermsAccept';
   static const loginTermsBody = 'loginTermsBody';
   static const loginTermsButton = 'loginTermsButton';
@@ -2196,7 +2468,8 @@ abstract final class AppStringKeys {
   static const messageActionCopyMessageLink = 'messageActionCopyMessageLink';
   static const messageActionCopyLinkFailed = 'messageActionCopyLinkFailed';
   static const messageActionDisplayOriginal = 'messageActionDisplayOriginal';
-  static const messageActionDisplayTranslation = 'messageActionDisplayTranslation';
+  static const messageActionDisplayTranslation =
+      'messageActionDisplayTranslation';
   static const messageActionEdit = 'messageActionEdit';
   static const messageActionFavorite = 'messageActionFavorite';
   static const messageActionForward = 'messageActionForward';
@@ -2219,7 +2492,8 @@ abstract final class AppStringKeys {
   static const messageActionUnsetTodo = 'messageActionUnsetTodo';
   static const messageBubbleCallCanceled = 'messageBubbleCallCanceled';
   static const messageBubbleCallDeclined = 'messageBubbleCallDeclined';
-  static const messageBubbleCallDeclinedByOther = 'messageBubbleCallDeclinedByOther';
+  static const messageBubbleCallDeclinedByOther =
+      'messageBubbleCallDeclinedByOther';
   static const messageBubbleCallDuration = 'messageBubbleCallDuration';
   static const messageBubbleCallMissed = 'messageBubbleCallMissed';
   static const messageBubbleCallNoAnswer = 'messageBubbleCallNoAnswer';
@@ -2229,7 +2503,8 @@ abstract final class AppStringKeys {
   static const messageBubbleBerryOrbit = 'messageBubbleBerryOrbit';
   static const messageBubbleArcticBlueprint = 'messageBubbleArcticBlueprint';
   static const messageBubbleEmberArcade = 'messageBubbleEmberArcade';
-  static const messageBubbleLilacConstellation = 'messageBubbleLilacConstellation';
+  static const messageBubbleLilacConstellation =
+      'messageBubbleLilacConstellation';
   static const messageBubbleForestFamiliar = 'messageBubbleForestFamiliar';
   static const messageBubbleInkWanderer = 'messageBubbleInkWanderer';
   static const messageBubblePixelCadet = 'messageBubblePixelCadet';
@@ -2250,21 +2525,27 @@ abstract final class AppStringKeys {
   static const messageBubbleGenreFoodArt = 'messageBubbleGenreFoodArt';
   static const messageBubbleGenreComicNoir = 'messageBubbleGenreComicNoir';
   static const messageBubbleGenreCustom = 'messageBubbleGenreCustom';
-  static const messageBubbleExperimentalNotice = 'messageBubbleExperimentalNotice';
+  static const messageBubbleExperimentalNotice =
+      'messageBubbleExperimentalNotice';
   static const messageBubbleCustom = 'messageBubbleCustom';
   static const messageBubbleCustomImport = 'messageBubbleCustomImport';
   static const messageBubbleCustomReplace = 'messageBubbleCustomReplace';
   static const messageBubbleCustomRemove = 'messageBubbleCustomRemove';
-  static const messageBubbleCustomDescription = 'messageBubbleCustomDescription';
+  static const messageBubbleCustomDescription =
+      'messageBubbleCustomDescription';
   static const messageBubbleCustomInvalidPng = 'messageBubbleCustomInvalidPng';
   static const messageBubbleCustomTooSmall = 'messageBubbleCustomTooSmall';
   static const messageBubbleCustomTooLarge = 'messageBubbleCustomTooLarge';
-  static const messageBubbleCustomImportFailed = 'messageBubbleCustomImportFailed';
-  static const messageBubbleCustomRemoveTitle = 'messageBubbleCustomRemoveTitle';
-  static const messageBubbleCustomRemoveMessage = 'messageBubbleCustomRemoveMessage';
+  static const messageBubbleCustomImportFailed =
+      'messageBubbleCustomImportFailed';
+  static const messageBubbleCustomRemoveTitle =
+      'messageBubbleCustomRemoveTitle';
+  static const messageBubbleCustomRemoveMessage =
+      'messageBubbleCustomRemoveMessage';
   static const messageBubblePreviewLong = 'messageBubblePreviewLong';
   static const messageBubblePreviewShort = 'messageBubblePreviewShort';
-  static const messageBubbleStretchDescription = 'messageBubbleStretchDescription';
+  static const messageBubbleStretchDescription =
+      'messageBubbleStretchDescription';
   static const messageBubbleCollapse = 'messageBubbleCollapse';
   static const messageBubbleExpandQuote = 'messageBubbleExpandQuote';
   static const messageBubbleForwardedFrom = 'messageBubbleForwardedFrom';
@@ -2317,10 +2598,12 @@ abstract final class AppStringKeys {
   static const momentsReplyUnavailable = 'momentsReplyUnavailable';
   static const momentsSearchChannelPosts = 'momentsSearchChannelPosts';
   static const momentsSearching = 'momentsSearching';
-  static const momentsSearchJoinedChannelPosts = 'momentsSearchJoinedChannelPosts';
+  static const momentsSearchJoinedChannelPosts =
+      'momentsSearchJoinedChannelPosts';
   static const momentsSelectChannel = 'momentsSelectChannel';
   static const momentsSending = 'momentsSending';
-  static const momentsShareSomethingPlaceholder = 'momentsShareSomethingPlaceholder';
+  static const momentsShareSomethingPlaceholder =
+      'momentsShareSomethingPlaceholder';
   static const momentsStories = 'momentsStories';
   static const sharedMediaMinDuration = 'sharedMediaMinDuration';
   static const storiesActiveCount = 'storiesActiveCount';
@@ -2341,14 +2624,19 @@ abstract final class AppStringKeys {
   static const storyManagementActions = 'storyManagementActions';
   static const storyManagementActive = 'storyManagementActive';
   static const storyManagementAlbumCount = 'storyManagementAlbumCount';
-  static const storyManagementAlbumOpenFailed = 'storyManagementAlbumOpenFailed';
+  static const storyManagementAlbumOpenFailed =
+      'storyManagementAlbumOpenFailed';
   static const storyManagementAlbums = 'storyManagementAlbums';
   static const storyManagementArchive = 'storyManagementArchive';
   static const storyManagementArchivedCount = 'storyManagementArchivedCount';
-  static const storyManagementEmptyActiveDescription = 'storyManagementEmptyActiveDescription';
-  static const storyManagementEmptyActiveTitle = 'storyManagementEmptyActiveTitle';
-  static const storyManagementEmptyArchiveDescription = 'storyManagementEmptyArchiveDescription';
-  static const storyManagementEmptyArchiveTitle = 'storyManagementEmptyArchiveTitle';
+  static const storyManagementEmptyActiveDescription =
+      'storyManagementEmptyActiveDescription';
+  static const storyManagementEmptyActiveTitle =
+      'storyManagementEmptyActiveTitle';
+  static const storyManagementEmptyArchiveDescription =
+      'storyManagementEmptyArchiveDescription';
+  static const storyManagementEmptyArchiveTitle =
+      'storyManagementEmptyArchiveTitle';
   static const storyManagementHoursLeft = 'storyManagementHoursLeft';
   static const storyManagementLive = 'storyManagementLive';
   static const storyManagementLoadFailed = 'storyManagementLoadFailed';
@@ -2366,7 +2654,8 @@ abstract final class AppStringKeys {
   static const musicPlayerDownload = 'musicPlayerDownload';
   static const musicPlayerEmptyPlaylist = 'musicPlayerEmptyPlaylist';
   static const musicPlayerModeRepeatOne = 'musicPlayerModeRepeatOne';
-  static const musicPlayerModeReverseSequence = 'musicPlayerModeReverseSequence';
+  static const musicPlayerModeReverseSequence =
+      'musicPlayerModeReverseSequence';
   static const musicPlayerModeSequence = 'musicPlayerModeSequence';
   static const musicPlayerModeShuffle = 'musicPlayerModeShuffle';
   static const musicPlayerNextTrack = 'musicPlayerNextTrack';
@@ -2376,13 +2665,16 @@ abstract final class AppStringKeys {
   static const musicPlayerPlayedChats = 'musicPlayerPlayedChats';
   static const musicPlayerPlaylistAddFailed = 'musicPlayerPlaylistAddFailed';
   static const musicPlayerPlaylistCreated = 'musicPlayerPlaylistCreated';
-  static const musicPlayerPlaylistCreateFailed = 'musicPlayerPlaylistCreateFailed';
+  static const musicPlayerPlaylistCreateFailed =
+      'musicPlayerPlaylistCreateFailed';
   static const musicPlayerPlaylistLoadFailed = 'musicPlayerPlaylistLoadFailed';
   static const musicPlayerPlaylistName = 'musicPlayerPlaylistName';
   static const musicPlayerPlaylists = 'musicPlayerPlaylists';
   static const musicPlayerPreviousTrack = 'musicPlayerPreviousTrack';
-  static const musicPlayerQueueTitleWithCount = 'musicPlayerQueueTitleWithCount';
-  static const musicPlayerRemovedFromPlaylist = 'musicPlayerRemovedFromPlaylist';
+  static const musicPlayerQueueTitleWithCount =
+      'musicPlayerQueueTitleWithCount';
+  static const musicPlayerRemovedFromPlaylist =
+      'musicPlayerRemovedFromPlaylist';
   static const musicPlayerRemoveFromPlaylist = 'musicPlayerRemoveFromPlaylist';
   static const musicPlayerShowPlaylist = 'musicPlayerShowPlaylist';
   static const musicPlayerStartFailed = 'musicPlayerStartFailed';
@@ -2390,33 +2682,49 @@ abstract final class AppStringKeys {
   static const myAlbumNoPhotos = 'myAlbumNoPhotos';
   static const netemoMusicLabel = 'netemoMusicLabel';
   static const notificationAllAccounts = 'notificationAllAccounts';
-  static const notificationAllAccountsDescription = 'notificationAllAccountsDescription';
-  static const notificationAllAccountsDescriptionOff = 'notificationAllAccountsDescriptionOff';
+  static const notificationAllAccountsDescription =
+      'notificationAllAccountsDescription';
+  static const notificationAllAccountsDescriptionOff =
+      'notificationAllAccountsDescriptionOff';
   static const notificationAllStories = 'notificationAllStories';
   static const notificationAccounts = 'notificationAccounts';
-  static const notificationAccountSelectionDescription = 'notificationAccountSelectionDescription';
+  static const notificationAccountSelectionDescription =
+      'notificationAccountSelectionDescription';
   static const notificationChannels = 'notificationChannels';
   static const notificationCurrentAccount = 'notificationCurrentAccount';
   static const notificationException = 'notificationException';
-  static const notificationExceptionChatValue1 = 'notificationExceptionChatValue1';
+  static const notificationExceptionChatValue1 =
+      'notificationExceptionChatValue1';
   static const notificationExceptionCustom = 'notificationExceptionCustom';
-  static const notificationExceptionCustomSound = 'notificationExceptionCustomSound';
+  static const notificationExceptionCustomSound =
+      'notificationExceptionCustomSound';
   static const notificationExceptionEmpty = 'notificationExceptionEmpty';
-  static const notificationExceptionLoadFailed = 'notificationExceptionLoadFailed';
-  static const notificationExceptionMentionsOff = 'notificationExceptionMentionsOff';
+  static const notificationExceptionLoadFailed =
+      'notificationExceptionLoadFailed';
+  static const notificationExceptionMentionsOff =
+      'notificationExceptionMentionsOff';
   static const notificationExceptionMuted = 'notificationExceptionMuted';
-  static const notificationExceptionPinnedOff = 'notificationExceptionPinnedOff';
-  static const notificationExceptionPreviewOff = 'notificationExceptionPreviewOff';
-  static const notificationExceptionPreviewOn = 'notificationExceptionPreviewOn';
+  static const notificationExceptionPinnedOff =
+      'notificationExceptionPinnedOff';
+  static const notificationExceptionPreviewOff =
+      'notificationExceptionPreviewOff';
+  static const notificationExceptionPreviewOn =
+      'notificationExceptionPreviewOn';
   static const notificationExceptionReset = 'notificationExceptionReset';
-  static const notificationExceptionResetFailed = 'notificationExceptionResetFailed';
+  static const notificationExceptionResetFailed =
+      'notificationExceptionResetFailed';
   static const notificationExceptionRetry = 'notificationExceptionRetry';
   static const notificationExceptionSoundOff = 'notificationExceptionSoundOff';
-  static const notificationExceptionStoriesMuted = 'notificationExceptionStoriesMuted';
-  static const notificationExceptionStoriesOn = 'notificationExceptionStoriesOn';
-  static const notificationExceptionStoryCustomSound = 'notificationExceptionStoryCustomSound';
-  static const notificationExceptionStoryPosterHidden = 'notificationExceptionStoryPosterHidden';
-  static const notificationExceptionStorySoundOff = 'notificationExceptionStorySoundOff';
+  static const notificationExceptionStoriesMuted =
+      'notificationExceptionStoriesMuted';
+  static const notificationExceptionStoriesOn =
+      'notificationExceptionStoriesOn';
+  static const notificationExceptionStoryCustomSound =
+      'notificationExceptionStoryCustomSound';
+  static const notificationExceptionStoryPosterHidden =
+      'notificationExceptionStoryPosterHidden';
+  static const notificationExceptionStorySoundOff =
+      'notificationExceptionStorySoundOff';
   static const notificationExceptionUnmuted = 'notificationExceptionUnmuted';
   static const notificationExceptions = 'notificationExceptions';
   static const notificationGroupMessages = 'notificationGroupMessages';
@@ -2426,9 +2734,11 @@ abstract final class AppStringKeys {
   static const notificationInAppSounds = 'notificationInAppSounds';
   static const notificationInAppVibrate = 'notificationInAppVibrate';
   static const notificationMentions = 'notificationMentions';
-  static const notificationMessageNotifications = 'notificationMessageNotifications';
+  static const notificationMessageNotifications =
+      'notificationMessageNotifications';
   static const notificationNamesOnLockScreen = 'notificationNamesOnLockScreen';
-  static const notificationNamesOnLockScreenDescription = 'notificationNamesOnLockScreenDescription';
+  static const notificationNamesOnLockScreenDescription =
+      'notificationNamesOnLockScreenDescription';
   static const notificationNewMessage = 'notificationNewMessage';
   static const notificationNoStories = 'notificationNoStories';
   static const notificationNotifications = 'notificationNotifications';
@@ -2439,15 +2749,18 @@ abstract final class AppStringKeys {
   static const notificationPrivateMessages = 'notificationPrivateMessages';
   static const notificationReactionMessages = 'notificationReactionMessages';
   static const notificationReactions = 'notificationReactions';
-  static const notificationShowNotificationsFrom = 'notificationShowNotificationsFrom';
+  static const notificationShowNotificationsFrom =
+      'notificationShowNotificationsFrom';
   static const notificationSelectedAccounts = 'notificationSelectedAccounts';
-  static const notificationSelectedAccountsDescription = 'notificationSelectedAccountsDescription';
+  static const notificationSelectedAccountsDescription =
+      'notificationSelectedAccountsDescription';
   static const notificationSound = 'notificationSound';
   static const notificationStories = 'notificationStories';
   static const notificationStoryPoster = 'notificationStoryPoster';
   static const notificationTitle = 'notificationTitle';
   static const notificationTopFive = 'notificationTopFive';
-  static const notificationTopFiveDescription = 'notificationTopFiveDescription';
+  static const notificationTopFiveDescription =
+      'notificationTopFiveDescription';
   static const pinnedMessagesCountTitle = 'pinnedMessagesCountTitle';
   static const pinnedMessagesEmpty = 'pinnedMessagesEmpty';
   static const pinnedMessagesHide = 'pinnedMessagesHide';
@@ -2457,7 +2770,8 @@ abstract final class AppStringKeys {
   static const pollComposerCreatePollTitle = 'pollComposerCreatePollTitle';
   static const pollComposerOptionLabel = 'pollComposerOptionLabel';
   static const pollComposerQuestionRequired = 'pollComposerQuestionRequired';
-  static const pollComposerSingleChoiceLimitHint = 'pollComposerSingleChoiceLimitHint';
+  static const pollComposerSingleChoiceLimitHint =
+      'pollComposerSingleChoiceLimitHint';
   static const premiumLabel = 'premiumLabel';
   static const passkeysAdded = 'passkeysAdded';
   static const passkeysAdd = 'passkeysAdd';
@@ -2479,8 +2793,10 @@ abstract final class AppStringKeys {
   static const privacyAddExceptions = 'privacyAddExceptions';
   static const privacyAddUsers = 'privacyAddUsers';
   static const privacyAlwaysShareWith = 'privacyAlwaysShareWith';
-  static const privacyAutoRevealRestrictedMedia = 'privacyAutoRevealRestrictedMedia';
-  static const privacyAutoRevealRestrictedMediaHint = 'privacyAutoRevealRestrictedMediaHint';
+  static const privacyAutoRevealRestrictedMedia =
+      'privacyAutoRevealRestrictedMedia';
+  static const privacyAutoRevealRestrictedMediaHint =
+      'privacyAutoRevealRestrictedMediaHint';
   static const privacyBio = 'privacyBio';
   static const privacyBirthDate = 'privacyBirthDate';
   static const privacyBlockedUsers = 'privacyBlockedUsers';
@@ -2489,8 +2805,10 @@ abstract final class AppStringKeys {
   static const privacyCurrentDevice = 'privacyCurrentDevice';
   static const privacyDangerZone = 'privacyDangerZone';
   static const privacyDeleteTelegramAccount = 'privacyDeleteTelegramAccount';
-  static const privacyDeleteTelegramAccountMessage = 'privacyDeleteTelegramAccountMessage';
-  static const privacyDeleteTelegramAccountOpen = 'privacyDeleteTelegramAccountOpen';
+  static const privacyDeleteTelegramAccountMessage =
+      'privacyDeleteTelegramAccountMessage';
+  static const privacyDeleteTelegramAccountOpen =
+      'privacyDeleteTelegramAccountOpen';
   static const privacyDeviceApp = 'privacyDeviceApp';
   static const privacyDisabled = 'privacyDisabled';
   static const privacyEnabled = 'privacyEnabled';
@@ -2512,13 +2830,16 @@ abstract final class AppStringKeys {
   static const privacyPhoneNumber = 'privacyPhoneNumber';
   static const privacyProfileAudio = 'privacyProfileAudio';
   static const privacyProfilePhoto = 'privacyProfilePhoto';
-  static const privacyProfilePhotoVisibilityHint = 'privacyProfilePhotoVisibilityHint';
+  static const privacyProfilePhotoVisibilityHint =
+      'privacyProfilePhotoVisibilityHint';
   static const privacyPublicPhotoHint = 'privacyPublicPhotoHint';
   static const privacyPublicPhotoRemoved = 'privacyPublicPhotoRemoved';
   static const privacyPublicPhotoUpdated = 'privacyPublicPhotoUpdated';
-  static const privacyPublicPhotoUpdateFailed = 'privacyPublicPhotoUpdateFailed';
+  static const privacyPublicPhotoUpdateFailed =
+      'privacyPublicPhotoUpdateFailed';
   static const privacyRemovePublicPhoto = 'privacyRemovePublicPhoto';
-  static const privacyRemovePublicPhotoQuestion = 'privacyRemovePublicPhotoQuestion';
+  static const privacyRemovePublicPhotoQuestion =
+      'privacyRemovePublicPhotoQuestion';
   static const privacyRetry = 'privacyRetry';
   static const privacyScanLoginQr = 'privacyScanLoginQr';
   static const privacyScanLoginQrSubtitle = 'privacyScanLoginQrSubtitle';
@@ -2528,10 +2849,13 @@ abstract final class AppStringKeys {
   static const privacySensitiveContent = 'privacySensitiveContent';
   static const privacyShowReadDate = 'privacyShowReadDate';
   static const privacyShowReadDateHint = 'privacyShowReadDateHint';
-  static const privacyTerminateAllOtherSessions = 'privacyTerminateAllOtherSessions';
+  static const privacyTerminateAllOtherSessions =
+      'privacyTerminateAllOtherSessions';
   static const privacyTerminateSession = 'privacyTerminateSession';
-  static const privacyTerminateSessionMessage = 'privacyTerminateSessionMessage';
-  static const privacyTerminateSessionQuestion = 'privacyTerminateSessionQuestion';
+  static const privacyTerminateSessionMessage =
+      'privacyTerminateSessionMessage';
+  static const privacyTerminateSessionQuestion =
+      'privacyTerminateSessionQuestion';
   static const privacyTwoStepVerification = 'privacyTwoStepVerification';
   static const privacyUnblock = 'privacyUnblock';
   static const privacyUpdatePublicPhoto = 'privacyUpdatePublicPhoto';
@@ -2562,39 +2886,59 @@ abstract final class AppStringKeys {
   static const profileDetailMonthDayDate = 'profileDetailMonthDayDate';
   static const profileDetailMusic = 'profileDetailMusic';
   static const profileDetailPosts = 'profileDetailPosts';
-  static const profileDetailRegistrationAroundValue1 = 'profileDetailRegistrationAroundValue1';
+  static const profileDetailRegistrationAroundValue1 =
+      'profileDetailRegistrationAroundValue1';
   static const profileDetailSendMessage = 'profileDetailSendMessage';
   static const profileDetailYearMonthDate = 'profileDetailYearMonthDate';
-  static const profileToolsAcceptGiftsFromChannels = 'profileToolsAcceptGiftsFromChannels';
-  static const profileToolsAcceptGiftsFromChannelsDescription = 'profileToolsAcceptGiftsFromChannelsDescription';
-  static const profileToolsAcceptLimitedGifts = 'profileToolsAcceptLimitedGifts';
-  static const profileToolsAcceptPremiumGifts = 'profileToolsAcceptPremiumGifts';
-  static const profileToolsAcceptPremiumGiftsDescription = 'profileToolsAcceptPremiumGiftsDescription';
-  static const profileToolsAcceptUnlimitedGifts = 'profileToolsAcceptUnlimitedGifts';
-  static const profileToolsAcceptUpgradedGifts = 'profileToolsAcceptUpgradedGifts';
-  static const profileToolsAcceptUpgradedGiftsDescription = 'profileToolsAcceptUpgradedGiftsDescription';
+  static const profileToolsAcceptGiftsFromChannels =
+      'profileToolsAcceptGiftsFromChannels';
+  static const profileToolsAcceptGiftsFromChannelsDescription =
+      'profileToolsAcceptGiftsFromChannelsDescription';
+  static const profileToolsAcceptLimitedGifts =
+      'profileToolsAcceptLimitedGifts';
+  static const profileToolsAcceptPremiumGifts =
+      'profileToolsAcceptPremiumGifts';
+  static const profileToolsAcceptPremiumGiftsDescription =
+      'profileToolsAcceptPremiumGiftsDescription';
+  static const profileToolsAcceptUnlimitedGifts =
+      'profileToolsAcceptUnlimitedGifts';
+  static const profileToolsAcceptUpgradedGifts =
+      'profileToolsAcceptUpgradedGifts';
+  static const profileToolsAcceptUpgradedGiftsDescription =
+      'profileToolsAcceptUpgradedGiftsDescription';
   static const profileToolsActionFailed = 'profileToolsActionFailed';
   static const profileToolsChooseProfileChat = 'profileToolsChooseProfileChat';
-  static const profileToolsCurrentPublicPhotoHistory = 'profileToolsCurrentPublicPhotoHistory';
+  static const profileToolsCurrentPublicPhotoHistory =
+      'profileToolsCurrentPublicPhotoHistory';
   static const profileToolsGiftsSection = 'profileToolsGiftsSection';
-  static const profileToolsGiftSettingsUpdated = 'profileToolsGiftSettingsUpdated';
-  static const profileToolsKeepGiftActionsVisible = 'profileToolsKeepGiftActionsVisible';
-  static const profileToolsLimitedGiftsDescription = 'profileToolsLimitedGiftsDescription';
+  static const profileToolsGiftSettingsUpdated =
+      'profileToolsGiftSettingsUpdated';
+  static const profileToolsKeepGiftActionsVisible =
+      'profileToolsKeepGiftActionsVisible';
+  static const profileToolsLimitedGiftsDescription =
+      'profileToolsLimitedGiftsDescription';
   static const profileToolsLoadFailed = 'profileToolsLoadFailed';
-  static const profileToolsManageProfilePhotos = 'profileToolsManageProfilePhotos';
-  static const profileToolsPersonalChatSection = 'profileToolsPersonalChatSection';
+  static const profileToolsManageProfilePhotos =
+      'profileToolsManageProfilePhotos';
+  static const profileToolsPersonalChatSection =
+      'profileToolsPersonalChatSection';
   static const profileToolsPhotoChatSummary = 'profileToolsPhotoChatSummary';
   static const profileToolsPremiumRequired = 'profileToolsPremiumRequired';
   static const profileToolsProfileChatId = 'profileToolsProfileChatId';
-  static const profileToolsProfileChatRemoved = 'profileToolsProfileChatRemoved';
-  static const profileToolsProfileChatUpdated = 'profileToolsProfileChatUpdated';
-  static const profileToolsProfilePhotosSection = 'profileToolsProfilePhotosSection';
+  static const profileToolsProfileChatRemoved =
+      'profileToolsProfileChatRemoved';
+  static const profileToolsProfileChatUpdated =
+      'profileToolsProfileChatUpdated';
+  static const profileToolsProfilePhotosSection =
+      'profileToolsProfilePhotosSection';
   static const profileToolsRefresh = 'profileToolsRefresh';
-  static const profileToolsRegularGiftsWithoutSupplyLimit = 'profileToolsRegularGiftsWithoutSupplyLimit';
+  static const profileToolsRegularGiftsWithoutSupplyLimit =
+      'profileToolsRegularGiftsWithoutSupplyLimit';
   static const profileToolsRemoveProfileChat = 'profileToolsRemoveProfileChat';
   static const profileToolsShowChatOnProfile = 'profileToolsShowChatOnProfile';
   static const profileToolsShowGiftButton = 'profileToolsShowGiftButton';
-  static const profileToolsStopShowingProfileChat = 'profileToolsStopShowingProfileChat';
+  static const profileToolsStopShowingProfileChat =
+      'profileToolsStopShowingProfileChat';
   static const profileToolsTitle = 'profileToolsTitle';
   static const profilePhotoDeleteFailed = 'profilePhotoDeleteFailed';
   static const profilePhotoDeleteMessage = 'profilePhotoDeleteMessage';
@@ -2673,7 +3017,8 @@ abstract final class AppStringKeys {
   static const richTextBlockHeading = 'richTextBlockHeading';
   static const richTextBlockList = 'richTextBlockList';
   static const richTextBlockMap = 'richTextBlockMap';
-  static const richTextBlockMathematicalExpression = 'richTextBlockMathematicalExpression';
+  static const richTextBlockMathematicalExpression =
+      'richTextBlockMathematicalExpression';
   static const richTextBlockParagraph = 'richTextBlockParagraph';
   static const richTextBlockPhoto = 'richTextBlockPhoto';
   static const richTextBlockPreformatted = 'richTextBlockPreformatted';
@@ -2687,32 +3032,48 @@ abstract final class AppStringKeys {
   static const richTextComposerAddRow = 'richTextComposerAddRow';
   static const richTextComposerAnchorName = 'richTextComposerAnchorName';
   static const richTextComposerButtonAdd = 'richTextComposerButtonAdd';
-  static const richTextComposerButtonDefaultLabel = 'richTextComposerButtonDefaultLabel';
+  static const richTextComposerButtonDefaultLabel =
+      'richTextComposerButtonDefaultLabel';
   static const richTextComposerButtonInvalid = 'richTextComposerButtonInvalid';
   static const richTextComposerButtonLabel = 'richTextComposerButtonLabel';
   static const richTextComposerButtonRemove = 'richTextComposerButtonRemove';
-  static const richTextComposerButtonStyleDanger = 'richTextComposerButtonStyleDanger';
-  static const richTextComposerButtonStyleDefault = 'richTextComposerButtonStyleDefault';
-  static const richTextComposerButtonStylePrimary = 'richTextComposerButtonStylePrimary';
-  static const richTextComposerButtonStyleSuccess = 'richTextComposerButtonStyleSuccess';
+  static const richTextComposerButtonStyleDanger =
+      'richTextComposerButtonStyleDanger';
+  static const richTextComposerButtonStyleDefault =
+      'richTextComposerButtonStyleDefault';
+  static const richTextComposerButtonStylePrimary =
+      'richTextComposerButtonStylePrimary';
+  static const richTextComposerButtonStyleSuccess =
+      'richTextComposerButtonStyleSuccess';
   static const richTextComposerButtonUrl = 'richTextComposerButtonUrl';
-  static const richTextComposerContentPlaceholder = 'richTextComposerContentPlaceholder';
-  static const richTextComposerDetailsContent = 'richTextComposerDetailsContent';
+  static const richTextComposerContentPlaceholder =
+      'richTextComposerContentPlaceholder';
+  static const richTextComposerDetailsContent =
+      'richTextComposerDetailsContent';
   static const richTextComposerDetailsOpen = 'richTextComposerDetailsOpen';
-  static const richTextComposerDetailsSummary = 'richTextComposerDetailsSummary';
+  static const richTextComposerDetailsSummary =
+      'richTextComposerDetailsSummary';
   static const richTextComposerFormatBold = 'richTextComposerFormatBold';
-  static const richTextComposerFormatBoldMark = 'richTextComposerFormatBoldMark';
+  static const richTextComposerFormatBoldMark =
+      'richTextComposerFormatBoldMark';
   static const richTextComposerFormatCode = 'richTextComposerFormatCode';
   static const richTextComposerFormatItalic = 'richTextComposerFormatItalic';
-  static const richTextComposerFormatItalicMark = 'richTextComposerFormatItalicMark';
+  static const richTextComposerFormatItalicMark =
+      'richTextComposerFormatItalicMark';
   static const richTextComposerFormatMarked = 'richTextComposerFormatMarked';
   static const richTextComposerFormatSpoiler = 'richTextComposerFormatSpoiler';
-  static const richTextComposerFormatStrikethrough = 'richTextComposerFormatStrikethrough';
-  static const richTextComposerFormatStrikethroughMark = 'richTextComposerFormatStrikethroughMark';
-  static const richTextComposerFormatSubscript = 'richTextComposerFormatSubscript';
-  static const richTextComposerFormatSuperscript = 'richTextComposerFormatSuperscript';
-  static const richTextComposerFormatUnderline = 'richTextComposerFormatUnderline';
-  static const richTextComposerFormatUnderlineMark = 'richTextComposerFormatUnderlineMark';
+  static const richTextComposerFormatStrikethrough =
+      'richTextComposerFormatStrikethrough';
+  static const richTextComposerFormatStrikethroughMark =
+      'richTextComposerFormatStrikethroughMark';
+  static const richTextComposerFormatSubscript =
+      'richTextComposerFormatSubscript';
+  static const richTextComposerFormatSuperscript =
+      'richTextComposerFormatSuperscript';
+  static const richTextComposerFormatUnderline =
+      'richTextComposerFormatUnderline';
+  static const richTextComposerFormatUnderlineMark =
+      'richTextComposerFormatUnderlineMark';
   static const richTextComposerInsert = 'richTextComposerInsert';
   static const richTextComposerInsertTable = 'richTextComposerInsertTable';
   static const richTextComposerLimitExceeded = 'richTextComposerLimitExceeded';
@@ -2729,7 +3090,8 @@ abstract final class AppStringKeys {
   static const richTextRelayBotConfigure = 'richTextRelayBotConfigure';
   static const richTextRelayBotConfigured = 'richTextRelayBotConfigured';
   static const richTextRelayBotConnected = 'richTextRelayBotConnected';
-  static const richTextRelayBotCreateDescription = 'richTextRelayBotCreateDescription';
+  static const richTextRelayBotCreateDescription =
+      'richTextRelayBotCreateDescription';
   static const richTextRelayBotDescription = 'richTextRelayBotDescription';
   static const richTextRelayBotNotConfigured = 'richTextRelayBotNotConfigured';
   static const richTextRelayBotOpenBotFather = 'richTextRelayBotOpenBotFather';
@@ -2737,13 +3099,17 @@ abstract final class AppStringKeys {
   static const richTextRelayBotRemoved = 'richTextRelayBotRemoved';
   static const richTextRelayBotSave = 'richTextRelayBotSave';
   static const richTextRelayBotSaved = 'richTextRelayBotSaved';
-  static const richTextRelayBotSetupDescription = 'richTextRelayBotSetupDescription';
+  static const richTextRelayBotSetupDescription =
+      'richTextRelayBotSetupDescription';
   static const richTextRelayBotSetupTitle = 'richTextRelayBotSetupTitle';
   static const richTextRelayBotStartRequired = 'richTextRelayBotStartRequired';
   static const richTextRelayBotTitle = 'richTextRelayBotTitle';
-  static const richTextRelayForwardedWithSender = 'richTextRelayForwardedWithSender';
-  static const richTextRelayMediaPremiumRequired = 'richTextRelayMediaPremiumRequired';
-  static const richTextRelayPremiumOrBotRequired = 'richTextRelayPremiumOrBotRequired';
+  static const richTextRelayForwardedWithSender =
+      'richTextRelayForwardedWithSender';
+  static const richTextRelayMediaPremiumRequired =
+      'richTextRelayMediaPremiumRequired';
+  static const richTextRelayPremiumOrBotRequired =
+      'richTextRelayPremiumOrBotRequired';
   static const richTextRelayProgressCompose = 'richTextRelayProgressCompose';
   static const richTextRelayProgressForward = 'richTextRelayProgressForward';
   static const richTextRelayProgressUpload = 'richTextRelayProgressUpload';
@@ -2767,7 +3133,8 @@ abstract final class AppStringKeys {
   static const savedMessages = 'savedMessages';
   static const savedMessagesClear = 'savedMessagesClear';
   static const savedMessagesClearDescription = 'savedMessagesClearDescription';
-  static const savedMessagesClearFinalQuestion = 'savedMessagesClearFinalQuestion';
+  static const savedMessagesClearFinalQuestion =
+      'savedMessagesClearFinalQuestion';
   static const savedMessagesClearQuestion = 'savedMessagesClearQuestion';
   static const secretChatClosed = 'secretChatClosed';
   static const secretChatSelfDestructTitle = 'secretChatSelfDestructTitle';
@@ -2778,11 +3145,14 @@ abstract final class AppStringKeys {
   static const secretChatWaiting = 'secretChatWaiting';
   static const sensitiveContentChoiceEnable = 'sensitiveContentChoiceEnable';
   static const sensitiveContentChoiceKeepOff = 'sensitiveContentChoiceKeepOff';
-  static const sensitiveContentChoiceRevealOnce = 'sensitiveContentChoiceRevealOnce';
-  static const sensitiveContentUnblockConfirm = 'sensitiveContentUnblockConfirm';
+  static const sensitiveContentChoiceRevealOnce =
+      'sensitiveContentChoiceRevealOnce';
+  static const sensitiveContentUnblockConfirm =
+      'sensitiveContentUnblockConfirm';
   static const sensitiveContentUnblockDone = 'sensitiveContentUnblockDone';
   static const sensitiveContentUnblockFailed = 'sensitiveContentUnblockFailed';
-  static const sensitiveContentUnblockMessage = 'sensitiveContentUnblockMessage';
+  static const sensitiveContentUnblockMessage =
+      'sensitiveContentUnblockMessage';
   static const sensitiveContentUnblockTitle = 'sensitiveContentUnblockTitle';
   static const searchHistoryClearAction = 'searchHistoryClearAction';
   static const searchHistoryClearMessage = 'searchHistoryClearMessage';
@@ -2821,11 +3191,13 @@ abstract final class AppStringKeys {
   static const desktopHotkeysResetDefaults = 'desktopHotkeysResetDefaults';
   static const desktopHotkeysSendSection = 'desktopHotkeysSendSection';
   static const desktopHotkeysEnterSendDetail = 'desktopHotkeysEnterSendDetail';
-  static const desktopHotkeysControlEnterDetail = 'desktopHotkeysControlEnterDetail';
+  static const desktopHotkeysControlEnterDetail =
+      'desktopHotkeysControlEnterDetail';
   static const desktopHotkeysRecordPrompt = 'desktopHotkeysRecordPrompt';
   static const desktopHotkeysRecordHint = 'desktopHotkeysRecordHint';
   static const desktopHotkeysConflict = 'desktopHotkeysConflict';
-  static const desktopHotkeysRequiresModifier = 'desktopHotkeysRequiresModifier';
+  static const desktopHotkeysRequiresModifier =
+      'desktopHotkeysRequiresModifier';
   static const sharedMediaCacheDeleted = 'sharedMediaCacheDeleted';
   static const sharedMediaCacheDeleteFailed = 'sharedMediaCacheDeleteFailed';
   static const sharedMediaChatFiles = 'sharedMediaChatFiles';
@@ -2837,7 +3209,8 @@ abstract final class AppStringKeys {
   static const sharedMediaFilterDownloaded = 'sharedMediaFilterDownloaded';
   static const sharedMediaFilterDownloading = 'sharedMediaFilterDownloading';
   static const sharedMediaFilterPartial = 'sharedMediaFilterPartial';
-  static const sharedMediaFilterNotDownloaded = 'sharedMediaFilterNotDownloaded';
+  static const sharedMediaFilterNotDownloaded =
+      'sharedMediaFilterNotDownloaded';
   static const sharedMediaFromSource = 'sharedMediaFromSource';
   static const sharedMediaLinks = 'sharedMediaLinks';
   static const sharedMediaNoMatches = 'sharedMediaNoMatches';
@@ -2866,35 +3239,42 @@ abstract final class AppStringKeys {
   static const stickerSetDetailTitle = 'stickerSetDetailTitle';
   static const stickerStoreRecent = 'stickerStoreRecent';
   static const stickerStudioActionEditEmoji = 'stickerStudioActionEditEmoji';
-  static const stickerStudioActionEditKeywords = 'stickerStudioActionEditKeywords';
+  static const stickerStudioActionEditKeywords =
+      'stickerStudioActionEditKeywords';
   static const stickerStudioActionEditMask = 'stickerStudioActionEditMask';
-  static const stickerStudioActionMoveEarlier = 'stickerStudioActionMoveEarlier';
+  static const stickerStudioActionMoveEarlier =
+      'stickerStudioActionMoveEarlier';
   static const stickerStudioActionMoveLater = 'stickerStudioActionMoveLater';
   static const stickerStudioActionRemove = 'stickerStudioActionRemove';
   static const stickerStudioActionReplace = 'stickerStudioActionReplace';
-  static const stickerStudioActionUseThumbnail = 'stickerStudioActionUseThumbnail';
+  static const stickerStudioActionUseThumbnail =
+      'stickerStudioActionUseThumbnail';
   static const stickerStudioAddSource = 'stickerStudioAddSource';
   static const stickerStudioAnchorMask = 'stickerStudioAnchorMask';
   static const stickerStudioChoose = 'stickerStudioChoose';
-  static const stickerStudioChooseSourceFirst = 'stickerStudioChooseSourceFirst';
+  static const stickerStudioChooseSourceFirst =
+      'stickerStudioChooseSourceFirst';
   static const stickerStudioCreate = 'stickerStudioCreate';
   static const stickerStudioCreateFailed = 'stickerStudioCreateFailed';
   static const stickerStudioCreateSubtitle = 'stickerStudioCreateSubtitle';
-  static const stickerStudioCustomEmojiThumbnailRemove = 'stickerStudioCustomEmojiThumbnailRemove';
+  static const stickerStudioCustomEmojiThumbnailRemove =
+      'stickerStudioCustomEmojiThumbnailRemove';
   static const stickerStudioDelete = 'stickerStudioDelete';
   static const stickerStudioDeleteFailed = 'stickerStudioDeleteFailed';
   static const stickerStudioDone = 'stickerStudioDone';
   static const stickerStudioLinkCopied = 'stickerStudioLinkCopied';
   static const stickerStudioLinkInvalid = 'stickerStudioLinkInvalid';
   static const stickerStudioLinkPrefixEmoji = 'stickerStudioLinkPrefixEmoji';
-  static const stickerStudioLinkPrefixStickers = 'stickerStudioLinkPrefixStickers';
+  static const stickerStudioLinkPrefixStickers =
+      'stickerStudioLinkPrefixStickers';
   static const stickerStudioMaskBadge = 'stickerStudioMaskBadge';
   static const stickerStudioDeleteMessage = 'stickerStudioDeleteMessage';
   static const stickerStudioDeleteTitle = 'stickerStudioDeleteTitle';
   static const stickerStudioEmpty = 'stickerStudioEmpty';
   static const stickerStudioEmptySet = 'stickerStudioEmptySet';
   static const stickerStudioFieldKeywords = 'stickerStudioFieldKeywords';
-  static const stickerStudioFieldMatchingEmoji = 'stickerStudioFieldMatchingEmoji';
+  static const stickerStudioFieldMatchingEmoji =
+      'stickerStudioFieldMatchingEmoji';
   static const stickerStudioFieldShortName = 'stickerStudioFieldShortName';
   static const stickerStudioFieldTitle = 'stickerStudioFieldTitle';
   static const stickerStudioFormatFile = 'stickerStudioFormatFile';
@@ -2907,8 +3287,10 @@ abstract final class AppStringKeys {
   static const stickerStudioLoadFailed = 'stickerStudioLoadFailed';
   static const stickerStudioLoadOwnedFailed = 'stickerStudioLoadOwnedFailed';
   static const stickerStudioMaskPlacement = 'stickerStudioMaskPlacement';
-  static const stickerStudioMaskPlacementValue = 'stickerStudioMaskPlacementValue';
-  static const stickerStudioMatchingEmojiHint = 'stickerStudioMatchingEmojiHint';
+  static const stickerStudioMaskPlacementValue =
+      'stickerStudioMaskPlacementValue';
+  static const stickerStudioMatchingEmojiHint =
+      'stickerStudioMatchingEmojiHint';
   static const stickerStudioNameAvailable = 'stickerStudioNameAvailable';
   static const stickerStudioNameChecking = 'stickerStudioNameChecking';
   static const stickerStudioNameUnavailable = 'stickerStudioNameUnavailable';
@@ -2918,9 +3300,12 @@ abstract final class AppStringKeys {
   static const stickerStudioRemove = 'stickerStudioRemove';
   static const stickerStudioRefresh = 'stickerStudioRefresh';
   static const stickerStudioRemoveMessage = 'stickerStudioRemoveMessage';
-  static const stickerStudioRemoveSelectedFailed = 'stickerStudioRemoveSelectedFailed';
-  static const stickerStudioRemoveSelectedMessage = 'stickerStudioRemoveSelectedMessage';
-  static const stickerStudioRemoveSelectedTitle = 'stickerStudioRemoveSelectedTitle';
+  static const stickerStudioRemoveSelectedFailed =
+      'stickerStudioRemoveSelectedFailed';
+  static const stickerStudioRemoveSelectedMessage =
+      'stickerStudioRemoveSelectedMessage';
+  static const stickerStudioRemoveSelectedTitle =
+      'stickerStudioRemoveSelectedTitle';
   static const stickerStudioRemoveSticker = 'stickerStudioRemoveSticker';
   static const stickerStudioRemoveThumbnail = 'stickerStudioRemoveThumbnail';
   static const stickerStudioRename = 'stickerStudioRename';
@@ -2936,8 +3321,10 @@ abstract final class AppStringKeys {
   static const stickerStudioSetTitleHint = 'stickerStudioSetTitleHint';
   static const stickerStudioSetType = 'stickerStudioSetType';
   static const stickerStudioShortNameSuggest = 'stickerStudioShortNameSuggest';
-  static const stickerStudioSourceGenericNote = 'stickerStudioSourceGenericNote';
-  static const stickerStudioSourceNeedsChanges = 'stickerStudioSourceNeedsChanges';
+  static const stickerStudioSourceGenericNote =
+      'stickerStudioSourceGenericNote';
+  static const stickerStudioSourceNeedsChanges =
+      'stickerStudioSourceNeedsChanges';
   static const stickerStudioSourceSpecNote = 'stickerStudioSourceSpecNote';
   static const stickerStudioSourceTitle = 'stickerStudioSourceTitle';
   static const stickerStudioSourceWebmNote = 'stickerStudioSourceWebmNote';
@@ -2945,32 +3332,50 @@ abstract final class AppStringKeys {
   static const stickerStudioTitle = 'stickerStudioTitle';
   static const stickerStudioTitleInvalid = 'stickerStudioTitleInvalid';
   static const stickerStudioTypeCustomEmoji = 'stickerStudioTypeCustomEmoji';
-  static const stickerStudioTypeCustomEmojiDetail = 'stickerStudioTypeCustomEmojiDetail';
+  static const stickerStudioTypeCustomEmojiDetail =
+      'stickerStudioTypeCustomEmojiDetail';
   static const stickerStudioTypeMask = 'stickerStudioTypeMask';
   static const stickerStudioTypeMaskDetail = 'stickerStudioTypeMaskDetail';
   static const stickerStudioTypeRegular = 'stickerStudioTypeRegular';
-  static const stickerStudioTypeRegularDetail = 'stickerStudioTypeRegularDetail';
+  static const stickerStudioTypeRegularDetail =
+      'stickerStudioTypeRegularDetail';
   static const stickerStudioUntitled = 'stickerStudioUntitled';
   static const stickerStudioUpdateFailed = 'stickerStudioUpdateFailed';
-  static const stickerStudioValidationAddSticker = 'stickerStudioValidationAddSticker';
-  static const stickerStudioValidationAnimatedCanvas = 'stickerStudioValidationAnimatedCanvas';
-  static const stickerStudioValidationAnimatedDuration = 'stickerStudioValidationAnimatedDuration';
-  static const stickerStudioValidationAnimatedSize = 'stickerStudioValidationAnimatedSize';
-  static const stickerStudioValidationExtension = 'stickerStudioValidationExtension';
-  static const stickerStudioValidationFileMissing = 'stickerStudioValidationFileMissing';
+  static const stickerStudioValidationAddSticker =
+      'stickerStudioValidationAddSticker';
+  static const stickerStudioValidationAnimatedCanvas =
+      'stickerStudioValidationAnimatedCanvas';
+  static const stickerStudioValidationAnimatedDuration =
+      'stickerStudioValidationAnimatedDuration';
+  static const stickerStudioValidationAnimatedSize =
+      'stickerStudioValidationAnimatedSize';
+  static const stickerStudioValidationExtension =
+      'stickerStudioValidationExtension';
+  static const stickerStudioValidationFileMissing =
+      'stickerStudioValidationFileMissing';
   static const stickerStudioValidationImage = 'stickerStudioValidationImage';
-  static const stickerStudioValidationKeywordsCharacters = 'stickerStudioValidationKeywordsCharacters';
-  static const stickerStudioValidationKeywordsCount = 'stickerStudioValidationKeywordsCount';
-  static const stickerStudioValidationMaskFormat = 'stickerStudioValidationMaskFormat';
-  static const stickerStudioValidationMaskOnly = 'stickerStudioValidationMaskOnly';
-  static const stickerStudioValidationMaskScale = 'stickerStudioValidationMaskScale';
-  static const stickerStudioValidationMatchingEmoji = 'stickerStudioValidationMatchingEmoji';
-  static const stickerStudioValidationMatchingEmojiCount = 'stickerStudioValidationMatchingEmojiCount';
-  static const stickerStudioValidationStaticDimensions = 'stickerStudioValidationStaticDimensions';
-  static const stickerStudioValidationStaticSize = 'stickerStudioValidationStaticSize';
+  static const stickerStudioValidationKeywordsCharacters =
+      'stickerStudioValidationKeywordsCharacters';
+  static const stickerStudioValidationKeywordsCount =
+      'stickerStudioValidationKeywordsCount';
+  static const stickerStudioValidationMaskFormat =
+      'stickerStudioValidationMaskFormat';
+  static const stickerStudioValidationMaskOnly =
+      'stickerStudioValidationMaskOnly';
+  static const stickerStudioValidationMaskScale =
+      'stickerStudioValidationMaskScale';
+  static const stickerStudioValidationMatchingEmoji =
+      'stickerStudioValidationMatchingEmoji';
+  static const stickerStudioValidationMatchingEmojiCount =
+      'stickerStudioValidationMatchingEmojiCount';
+  static const stickerStudioValidationStaticDimensions =
+      'stickerStudioValidationStaticDimensions';
+  static const stickerStudioValidationStaticSize =
+      'stickerStudioValidationStaticSize';
   static const stickerStudioValidationTgs = 'stickerStudioValidationTgs';
   static const stickerStudioValidationVideo = 'stickerStudioValidationVideo';
-  static const stickerStudioValidationVideoSize = 'stickerStudioValidationVideoSize';
+  static const stickerStudioValidationVideoSize =
+      'stickerStudioValidationVideoSize';
   static const stickerStudioVerticalShift = 'stickerStudioVerticalShift';
   static const stickerViewerInCollection = 'stickerViewerInCollection';
   static const stickerViewerView = 'stickerViewerView';
@@ -3015,8 +3420,10 @@ abstract final class AppStringKeys {
   static const tabMoments = 'tabMoments';
   static const tabSelectChannelContent = 'tabSelectChannelContent';
   static const tabSelectContact = 'tabSelectContact';
-  static const tdMessageAutoDeleteTimerChanged = 'tdMessageAutoDeleteTimerChanged';
-  static const tdMessageAutoDeleteTimerDisabled = 'tdMessageAutoDeleteTimerDisabled';
+  static const tdMessageAutoDeleteTimerChanged =
+      'tdMessageAutoDeleteTimerChanged';
+  static const tdMessageAutoDeleteTimerDisabled =
+      'tdMessageAutoDeleteTimerDisabled';
   static const tdMessageBoostedGroup = 'tdMessageBoostedGroup';
   static const tdMessageChecklist = 'tdMessageChecklist';
   static const tdMessageWidget = 'tdMessageWidget';
@@ -3099,15 +3506,18 @@ abstract final class AppStringKeys {
   static const tdMessageChannelNameChanged = 'tdMessageChannelNameChanged';
   static const tdMessageChannelPhotoDeleted = 'tdMessageChannelPhotoDeleted';
   static const tdMessageChannelPhotoUpdated = 'tdMessageChannelPhotoUpdated';
-  static const tdMessageChannelVideoChatEnded = 'tdMessageChannelVideoChatEnded';
-  static const tdMessageChannelVideoChatStarted = 'tdMessageChannelVideoChatStarted';
+  static const tdMessageChannelVideoChatEnded =
+      'tdMessageChannelVideoChatEnded';
+  static const tdMessageChannelVideoChatStarted =
+      'tdMessageChannelVideoChatStarted';
   static const tdMessageGroupCreated = 'tdMessageGroupCreated';
   static const tdMessageGroupNameChanged = 'tdMessageGroupNameChanged';
   static const tdMessageGroupPhotoDeleted = 'tdMessageGroupPhotoDeleted';
   static const tdMessageGroupPhotoUpdated = 'tdMessageGroupPhotoUpdated';
   static const tdMessageGroupUpgraded = 'tdMessageGroupUpgraded';
   static const tdMessageGroupVideoChatEnded = 'tdMessageGroupVideoChatEnded';
-  static const tdMessageGroupVideoChatStarted = 'tdMessageGroupVideoChatStarted';
+  static const tdMessageGroupVideoChatStarted =
+      'tdMessageGroupVideoChatStarted';
   static const tdMessageHoursDuration = 'tdMessageHoursDuration';
   static const tdMessageJoinedChannel = 'tdMessageJoinedChannel';
   static const tdMessageJoinedChannelByLink = 'tdMessageJoinedChannelByLink';
@@ -3116,13 +3526,15 @@ abstract final class AppStringKeys {
   static const tdMessageLastSeenTodayTime = 'tdMessageLastSeenTodayTime';
   static const tdMessageLastSeenUnknown = 'tdMessageLastSeenUnknown';
   static const tdMessageLastSeenYearMonthDay = 'tdMessageLastSeenYearMonthDay';
-  static const tdMessageLastSeenYesterdayTime = 'tdMessageLastSeenYesterdayTime';
+  static const tdMessageLastSeenYesterdayTime =
+      'tdMessageLastSeenYesterdayTime';
   static const tdMessageMemberLeftChannel = 'tdMessageMemberLeftChannel';
   static const tdMessageMemberLeftGroup = 'tdMessageMemberLeftGroup';
   static const tdMessageMessagePinned = 'tdMessageMessagePinned';
   static const tdMessageMinutesDuration = 'tdMessageMinutesDuration';
   static const tdMessageMusic = 'tdMessageMusic';
-  static const tdMessageNewMemberJoinedChannel = 'tdMessageNewMemberJoinedChannel';
+  static const tdMessageNewMemberJoinedChannel =
+      'tdMessageNewMemberJoinedChannel';
   static const tdMessageNewMemberJoinedGroup = 'tdMessageNewMemberJoinedGroup';
   static const tdMessageNoAudio = 'tdMessageNoAudio';
   static const tdMessageNoFiles = 'tdMessageNoFiles';
@@ -3132,21 +3544,26 @@ abstract final class AppStringKeys {
   static const tdMessageNoStickers = 'tdMessageNoStickers';
   static const tdMessageNoVoice = 'tdMessageNoVoice';
   static const tdMessagePaidContent = 'tdMessagePaidContent';
-  static const tdMessagePaidMessagePriceChanged = 'tdMessagePaidMessagePriceChanged';
+  static const tdMessagePaidMessagePriceChanged =
+      'tdMessagePaidMessagePriceChanged';
   static const tdMessagePaidMessagesDisabled = 'tdMessagePaidMessagesDisabled';
-  static const tdMessagePaidMessageSettingsChanged = 'tdMessagePaidMessageSettingsChanged';
+  static const tdMessagePaidMessageSettingsChanged =
+      'tdMessagePaidMessageSettingsChanged';
   static const tdMessagePhotoVideo = 'tdMessagePhotoVideo';
   static const tdMessagePoll = 'tdMessagePoll';
   static const tdMessageProduct = 'tdMessageProduct';
-  static const tdMessageProtectedContentDisabled = 'tdMessageProtectedContentDisabled';
-  static const tdMessageProtectedContentEnabled = 'tdMessageProtectedContentEnabled';
+  static const tdMessageProtectedContentDisabled =
+      'tdMessageProtectedContentDisabled';
+  static const tdMessageProtectedContentEnabled =
+      'tdMessageProtectedContentEnabled';
   static const tdMessageSecondsDuration = 'tdMessageSecondsDuration';
   static const tdMessageSticker = 'tdMessageSticker';
   static const tdMessageStickerPreview = 'tdMessageStickerPreview';
   static const tdMessageStickerWithEmoji = 'tdMessageStickerWithEmoji';
   static const tdMessageSubmission = 'tdMessageSubmission';
   static const tdMessageSystemMessage = 'tdMessageSystemMessage';
-  static const tdMessageUnsupportedCurrentVersion = 'tdMessageUnsupportedCurrentVersion';
+  static const tdMessageUnsupportedCurrentVersion =
+      'tdMessageUnsupportedCurrentVersion';
   static const tdMessageUserJoinedTelegram = 'tdMessageUserJoinedTelegram';
   static const tdMessageVideoCall = 'tdMessageVideoCall';
   static const tdMessageVideoMessage = 'tdMessageVideoMessage';
@@ -3158,15 +3575,19 @@ abstract final class AppStringKeys {
   static const themeEnablePromptAction = 'themeEnablePromptAction';
   static const themeEnablePromptMessage = 'themeEnablePromptMessage';
   static const themeEnablePromptTitle = 'themeEnablePromptTitle';
-  static const themeGroupAssistantSecondPageFirst = 'themeGroupAssistantSecondPageFirst';
+  static const themeGroupAssistantSecondPageFirst =
+      'themeGroupAssistantSecondPageFirst';
   static const themeGroupAssistantSortByTime = 'themeGroupAssistantSortByTime';
-  static const themeGroupAssistantTopCollapsed = 'themeGroupAssistantTopCollapsed';
+  static const themeGroupAssistantTopCollapsed =
+      'themeGroupAssistantTopCollapsed';
   static const themeModeDark = 'themeModeDark';
   static const themeModeLight = 'themeModeLight';
   static const themeNightName = 'themeNightName';
   static const themePingFangHongKong = 'themePingFangHongKong';
-  static const themePingFangSimplifiedChinese = 'themePingFangSimplifiedChinese';
-  static const themePingFangTraditionalChinese = 'themePingFangTraditionalChinese';
+  static const themePingFangSimplifiedChinese =
+      'themePingFangSimplifiedChinese';
+  static const themePingFangTraditionalChinese =
+      'themePingFangTraditionalChinese';
   static const themeSystemMonospace = 'themeSystemMonospace';
   static const themeUnreadChatCount = 'themeUnreadChatCount';
   static const themeUnreadCountCapAt99 = 'themeUnreadCountCapAt99';
@@ -3231,49 +3652,76 @@ abstract final class AppStringKeys {
   static const transferBoostTitle = 'transferBoostTitle';
   static const transferBoostUpload = 'transferBoostUpload';
   static const transferBoostUploadSection = 'transferBoostUploadSection';
-  static const translationInternalNoExternalApi = 'translationInternalNoExternalApi';
+  static const translationInternalNoExternalApi =
+      'translationInternalNoExternalApi';
   static const translationDisplayBoth = 'translationDisplayBoth';
   static const translationDisplayQuote = 'translationDisplayQuote';
-  static const translationDisplayTranslatedOnly = 'translationDisplayTranslatedOnly';
-  static const translationAiProviderUnavailable = 'translationAiProviderUnavailable';
-  static const translationLibreTranslateNoResult = 'translationLibreTranslateNoResult';
-  static const translationLibreTranslateUrlRequired = 'translationLibreTranslateUrlRequired';
+  static const translationDisplayTranslatedOnly =
+      'translationDisplayTranslatedOnly';
+  static const translationAiProviderUnavailable =
+      'translationAiProviderUnavailable';
+  static const translationLibreTranslateNoResult =
+      'translationLibreTranslateNoResult';
+  static const translationLibreTranslateUrlRequired =
+      'translationLibreTranslateUrlRequired';
   static const translationLingvaNoResult = 'translationLingvaNoResult';
-  static const translationGoogleCloudApiKeyRequired = 'translationGoogleCloudApiKeyRequired';
+  static const translationGoogleCloudApiKeyRequired =
+      'translationGoogleCloudApiKeyRequired';
   static const translationGoogleCloudName = 'translationGoogleCloudName';
   static const translationGoogleCloudPrivacy = 'translationGoogleCloudPrivacy';
   static const translationMlKitLocal = 'translationMlKitLocal';
   static const translationMyMemoryNoResult = 'translationMyMemoryNoResult';
-  static const translationNativeCancelledOrTimedOut = 'translationNativeCancelledOrTimedOut';
-  static const translationNativeNoExternalApi = 'translationNativeNoExternalApi';
+  static const translationNativeCancelledOrTimedOut =
+      'translationNativeCancelledOrTimedOut';
+  static const translationNativeNoExternalApi =
+      'translationNativeNoExternalApi';
   static const translationNativeNoResult = 'translationNativeNoResult';
-  static const translationServiceInvalidResponse = 'translationServiceInvalidResponse';
-  static const translationServiceReturnedStatus = 'translationServiceReturnedStatus';
+  static const translationServiceInvalidResponse =
+      'translationServiceInvalidResponse';
+  static const translationServiceReturnedStatus =
+      'translationServiceReturnedStatus';
   static const translationServiceUrlInvalid = 'translationServiceUrlInvalid';
   static const translationSettingsService = 'translationSettingsService';
-  static const translationSettingsAiDescription = 'translationSettingsAiDescription';
+  static const translationSettingsAiDescription =
+      'translationSettingsAiDescription';
   static const translationSettingsAiEnabled = 'translationSettingsAiEnabled';
   static const translationSettingsAiProvider = 'translationSettingsAiProvider';
   static const translationSettingsAiPrompt = 'translationSettingsAiPrompt';
-  static const translationSettingsAiPromptCustom = 'translationSettingsAiPromptCustom';
-  static const translationSettingsAiPromptDefault = 'translationSettingsAiPromptDefault';
-  static const translationSettingsAiPromptDescription = 'translationSettingsAiPromptDescription';
-  static const translationSettingsAiPromptEmpty = 'translationSettingsAiPromptEmpty';
-  static const translationSettingsAiPromptReset = 'translationSettingsAiPromptReset';
-  static const translationSettingsAiPromptSave = 'translationSettingsAiPromptSave';
+  static const translationSettingsAiPromptCustom =
+      'translationSettingsAiPromptCustom';
+  static const translationSettingsAiPromptDefault =
+      'translationSettingsAiPromptDefault';
+  static const translationSettingsAiPromptDescription =
+      'translationSettingsAiPromptDescription';
+  static const translationSettingsAiPromptEmpty =
+      'translationSettingsAiPromptEmpty';
+  static const translationSettingsAiPromptReset =
+      'translationSettingsAiPromptReset';
+  static const translationSettingsAiPromptSave =
+      'translationSettingsAiPromptSave';
   static const translationSettingsAiSection = 'translationSettingsAiSection';
-  static const translationSettingsShowTranslateButton = 'translationSettingsShowTranslateButton';
-  static const translationSettingsDoNotTranslate = 'translationSettingsDoNotTranslate';
-  static const translationSettingsDisplayStyle = 'translationSettingsDisplayStyle';
-  static const translationSettingsLanguageCount = 'translationSettingsLanguageCount';
+  static const translationSettingsShowTranslateButton =
+      'translationSettingsShowTranslateButton';
+  static const translationSettingsDoNotTranslate =
+      'translationSettingsDoNotTranslate';
+  static const translationSettingsDisplayStyle =
+      'translationSettingsDisplayStyle';
+  static const translationSettingsLanguageCount =
+      'translationSettingsLanguageCount';
   static const translationSettingsNone = 'translationSettingsNone';
-  static const translationSettingsFallbackDescription = 'translationSettingsFallbackDescription';
-  static const translationSettingsOptionsSection = 'translationSettingsOptionsSection';
-  static const translationSettingsOptionUnavailable = 'translationSettingsOptionUnavailable';
-  static const translationSettingsTargetLanguage = 'translationSettingsTargetLanguage';
-  static const translationSettingsStandardSection = 'translationSettingsStandardSection';
+  static const translationSettingsFallbackDescription =
+      'translationSettingsFallbackDescription';
+  static const translationSettingsOptionsSection =
+      'translationSettingsOptionsSection';
+  static const translationSettingsOptionUnavailable =
+      'translationSettingsOptionUnavailable';
+  static const translationSettingsTargetLanguage =
+      'translationSettingsTargetLanguage';
+  static const translationSettingsStandardSection =
+      'translationSettingsStandardSection';
   static const translationSettingsTitle = 'translationSettingsTitle';
-  static const translationSettingsTranslateChats = 'translationSettingsTranslateChats';
+  static const translationSettingsTranslateChats =
+      'translationSettingsTranslateChats';
   static const translationSystem = 'translationSystem';
   static const translationTelegram = 'translationTelegram';
   static const updateAction = 'updateAction';
@@ -3290,21 +3738,31 @@ abstract final class AppStringKeys {
   static const updateStageStaging = 'updateStageStaging';
   static const updateStageVerifying = 'updateStageVerifying';
   static const videoPlaybackFinishedAsk = 'videoPlaybackFinishedAsk';
-  static const videoPlaybackFinishedAutoplayNext = 'videoPlaybackFinishedAutoplayNext';
+  static const videoPlaybackFinishedAutoplayNext =
+      'videoPlaybackFinishedAutoplayNext';
   static const videoPlaybackFinishedReplay = 'videoPlaybackFinishedReplay';
-  static const videoPlaybackFinishedReturnToChat = 'videoPlaybackFinishedReturnToChat';
+  static const videoPlaybackFinishedReturnToChat =
+      'videoPlaybackFinishedReturnToChat';
   static const videoPlaybackHorizontalSwipe = 'videoPlaybackHorizontalSwipe';
-  static const videoPlaybackLeftVerticalSwipe = 'videoPlaybackLeftVerticalSwipe';
-  static const videoPlaybackRightVerticalSwipe = 'videoPlaybackRightVerticalSwipe';
-  static const videoPlaybackAndroidCompatibility = 'videoPlaybackAndroidCompatibility';
-  static const videoPlaybackAndroidCompatibilityHint = 'videoPlaybackAndroidCompatibilityHint';
+  static const videoPlaybackLeftVerticalSwipe =
+      'videoPlaybackLeftVerticalSwipe';
+  static const videoPlaybackRightVerticalSwipe =
+      'videoPlaybackRightVerticalSwipe';
+  static const videoPlaybackAndroidCompatibility =
+      'videoPlaybackAndroidCompatibility';
+  static const videoPlaybackAndroidCompatibilityHint =
+      'videoPlaybackAndroidCompatibilityHint';
   static const videoPlaybackSettingsTitle = 'videoPlaybackSettingsTitle';
-  static const videoPlaybackSwipeAdjustBrightness = 'videoPlaybackSwipeAdjustBrightness';
-  static const videoPlaybackSwipeAdjustProgress = 'videoPlaybackSwipeAdjustProgress';
-  static const videoPlaybackSwipeAdjustVolume = 'videoPlaybackSwipeAdjustVolume';
+  static const videoPlaybackSwipeAdjustBrightness =
+      'videoPlaybackSwipeAdjustBrightness';
+  static const videoPlaybackSwipeAdjustProgress =
+      'videoPlaybackSwipeAdjustProgress';
+  static const videoPlaybackSwipeAdjustVolume =
+      'videoPlaybackSwipeAdjustVolume';
   static const videoPlaybackSwipeChangeVideo = 'videoPlaybackSwipeChangeVideo';
   static const videoPlaybackSwipeDisabled = 'videoPlaybackSwipeDisabled';
-  static const videoPlaybackSwipeSkipTenSeconds = 'videoPlaybackSwipeSkipTenSeconds';
+  static const videoPlaybackSwipeSkipTenSeconds =
+      'videoPlaybackSwipeSkipTenSeconds';
   static const videoPlaybackWhenFinished = 'videoPlaybackWhenFinished';
   static const videoPlayerCachedLocally = 'videoPlayerCachedLocally';
   static const videoPlayerCannotPlay = 'videoPlayerCannotPlay';
@@ -3316,9 +3774,11 @@ abstract final class AppStringKeys {
   static const videoPlayerNextVideo = 'videoPlayerNextVideo';
   static const videoPlayerNoNextVideo = 'videoPlayerNoNextVideo';
   static const videoPlayerNoPreviousVideo = 'videoPlayerNoPreviousVideo';
-  static const videoPlayerOrientationChangeFailed = 'videoPlayerOrientationChangeFailed';
+  static const videoPlayerOrientationChangeFailed =
+      'videoPlayerOrientationChangeFailed';
   static const videoPlayerPictureInPicture = 'videoPlayerPictureInPicture';
-  static const videoPlayerPictureInPictureFailed = 'videoPlayerPictureInPictureFailed';
+  static const videoPlayerPictureInPictureFailed =
+      'videoPlayerPictureInPictureFailed';
   static const videoPlayerPlayHorizontally = 'videoPlayerPlayHorizontally';
   static const videoPlayerPlaybackSpeed = 'videoPlayerPlaybackSpeed';
   static const videoPlayerPlayNext = 'videoPlayerPlayNext';
@@ -3326,11 +3786,13 @@ abstract final class AppStringKeys {
   static const videoPlayerReplay = 'videoPlayerReplay';
   static const videoPlayerReturnToChat = 'videoPlayerReturnToChat';
   static const videoPlayerSplitScreen = 'videoPlayerSplitScreen';
-  static const videoPlayerStreamingWhileDownloading = 'videoPlayerStreamingWhileDownloading';
+  static const videoPlayerStreamingWhileDownloading =
+      'videoPlayerStreamingWhileDownloading';
   static const videoPlayerSwipeFurther = 'videoPlayerSwipeFurther';
   static const videoPlayerToggleDisplayMode = 'videoPlayerToggleDisplayMode';
   static const videoPlayerUpNext = 'videoPlayerUpNext';
-  static const videoPlayerUseSystemOrientation = 'videoPlayerUseSystemOrientation';
+  static const videoPlayerUseSystemOrientation =
+      'videoPlayerUseSystemOrientation';
   static const videoPlayerWaitingForFile = 'videoPlayerWaitingForFile';
   static const blockingBlocklist = 'blockingBlocklist';
   static const blockingCountry = 'blockingCountry';
@@ -3338,10 +3800,13 @@ abstract final class AppStringKeys {
   static const blockingCountryOff = 'blockingCountryOff';
   static const blockingCountrySearch = 'blockingCountrySearch';
   static const blockingCountrySelected = 'blockingCountrySelected';
-  static const blockingExemptCommonPrivateGroup = 'blockingExemptCommonPrivateGroup';
-  static const blockingExemptNonDefaultAvatar = 'blockingExemptNonDefaultAvatar';
+  static const blockingExemptCommonPrivateGroup =
+      'blockingExemptCommonPrivateGroup';
+  static const blockingExemptNonDefaultAvatar =
+      'blockingExemptNonDefaultAvatar';
   static const blockingExemptPlainText = 'blockingExemptPlainText';
-  static const blockingExemptThreeCommonGroups = 'blockingExemptThreeCommonGroups';
+  static const blockingExemptThreeCommonGroups =
+      'blockingExemptThreeCommonGroups';
   static const blockingExemptions = 'blockingExemptions';
   static const blockingTitle = 'blockingTitle';
   static const messagePollVotes = 'messagePollVotes';
@@ -3388,32 +3853,49 @@ abstract final class AppStringKeys {
   static const channelDirectMessages = 'channelDirectMessages';
   static const channelDirectMessagesEmpty = 'channelDirectMessagesEmpty';
   static const channelDirectMessagesReload = 'channelDirectMessagesReload';
-  static const channelDirectMessagesUnknownSender = 'channelDirectMessagesUnknownSender';
+  static const channelDirectMessagesUnknownSender =
+      'channelDirectMessagesUnknownSender';
   static const channelDirectMessagesDraft = 'channelDirectMessagesDraft';
-  static const channelDirectMessagesNoMessages = 'channelDirectMessagesNoMessages';
+  static const channelDirectMessagesNoMessages =
+      'channelDirectMessagesNoMessages';
   static const channelDirectMessagesLoadMore = 'channelDirectMessagesLoadMore';
-  static const channelDirectMessagesStartConversation = 'channelDirectMessagesStartConversation';
-  static const channelDirectMessagesReplyHint = 'channelDirectMessagesReplyHint';
+  static const channelDirectMessagesStartConversation =
+      'channelDirectMessagesStartConversation';
+  static const channelDirectMessagesReplyHint =
+      'channelDirectMessagesReplyHint';
   static const channelDirectMessagesReplying = 'channelDirectMessagesReplying';
   static const channelDirectMessagesOlder = 'channelDirectMessagesOlder';
-  static const channelDirectMessagesRevenueLoading = 'channelDirectMessagesRevenueLoading';
+  static const channelDirectMessagesRevenueLoading =
+      'channelDirectMessagesRevenueLoading';
   static const channelDirectMessagesRevenue = 'channelDirectMessagesRevenue';
-  static const channelDirectMessagesRequirePayment = 'channelDirectMessagesRequirePayment';
-  static const channelDirectMessagesAllowFree = 'channelDirectMessagesAllowFree';
+  static const channelDirectMessagesRequirePayment =
+      'channelDirectMessagesRequirePayment';
+  static const channelDirectMessagesAllowFree =
+      'channelDirectMessagesAllowFree';
   static const channelDirectMessagesMarkRead = 'channelDirectMessagesMarkRead';
-  static const channelDirectMessagesMarkUnread = 'channelDirectMessagesMarkUnread';
-  static const channelDirectMessagesReadReactions = 'channelDirectMessagesReadReactions';
+  static const channelDirectMessagesMarkUnread =
+      'channelDirectMessagesMarkUnread';
+  static const channelDirectMessagesReadReactions =
+      'channelDirectMessagesReadReactions';
   static const channelDirectMessagesUnpinAll = 'channelDirectMessagesUnpinAll';
   static const channelDirectMessagesClear = 'channelDirectMessagesClear';
-  static const channelDirectMessagesClearRange = 'channelDirectMessagesClearRange';
-  static const channelDirectMessagesRangeStart = 'channelDirectMessagesRangeStart';
+  static const channelDirectMessagesClearRange =
+      'channelDirectMessagesClearRange';
+  static const channelDirectMessagesRangeStart =
+      'channelDirectMessagesRangeStart';
   static const channelDirectMessagesRangeEnd = 'channelDirectMessagesRangeEnd';
-  static const channelDirectMessagesClearRangeConfirm = 'channelDirectMessagesClearRangeConfirm';
-  static const channelDirectMessagesRefundTitle = 'channelDirectMessagesRefundTitle';
-  static const channelDirectMessagesRefundMessage = 'channelDirectMessagesRefundMessage';
-  static const channelDirectMessagesAllowAndRefund = 'channelDirectMessagesAllowAndRefund';
-  static const channelDirectMessagesAllowOnly = 'channelDirectMessagesAllowOnly';
-  static const channelDirectMessagesClearConfirm = 'channelDirectMessagesClearConfirm';
+  static const channelDirectMessagesClearRangeConfirm =
+      'channelDirectMessagesClearRangeConfirm';
+  static const channelDirectMessagesRefundTitle =
+      'channelDirectMessagesRefundTitle';
+  static const channelDirectMessagesRefundMessage =
+      'channelDirectMessagesRefundMessage';
+  static const channelDirectMessagesAllowAndRefund =
+      'channelDirectMessagesAllowAndRefund';
+  static const channelDirectMessagesAllowOnly =
+      'channelDirectMessagesAllowOnly';
+  static const channelDirectMessagesClearConfirm =
+      'channelDirectMessagesClearConfirm';
   static const suggestedPostPending = 'suggestedPostPending';
   static const suggestedPostApproved = 'suggestedPostApproved';
   static const suggestedPostApprovalFailed = 'suggestedPostApprovalFailed';
@@ -3447,161 +3929,248 @@ abstract final class AppStringKeys {
   static const suggestedPostInvalidAmount = 'suggestedPostInvalidAmount';
   static const suggestedPostAmountRange = 'suggestedPostAmountRange';
   static const suggestedPostScheduleRange = 'suggestedPostScheduleRange';
-  static const accountSecurityAccountInactivity = 'accountSecurityAccountInactivity';
-  static const accountSecurityCancelEmailChange = 'accountSecurityCancelEmailChange';
-  static const accountSecurityChangePhoneNumber = 'accountSecurityChangePhoneNumber';
-  static const accountSecurityConfirmNewPassword = 'accountSecurityConfirmNewPassword';
-  static const accountSecurityCurrentPassword = 'accountSecurityCurrentPassword';
-  static const accountSecurityDeleteAccountIfAwayFor = 'accountSecurityDeleteAccountIfAwayFor';
+  static const accountSecurityAccountInactivity =
+      'accountSecurityAccountInactivity';
+  static const accountSecurityCancelEmailChange =
+      'accountSecurityCancelEmailChange';
+  static const accountSecurityChangePhoneNumber =
+      'accountSecurityChangePhoneNumber';
+  static const accountSecurityConfirmNewPassword =
+      'accountSecurityConfirmNewPassword';
+  static const accountSecurityCurrentPassword =
+      'accountSecurityCurrentPassword';
+  static const accountSecurityDeleteAccountIfAwayFor =
+      'accountSecurityDeleteAccountIfAwayFor';
   static const accountSecurityDeleteAccount = 'accountSecurityDeleteAccount';
-  static const accountSecurityDeleteAccountVariant2 = 'accountSecurityDeleteAccountVariant2';
+  static const accountSecurityDeleteAccountVariant2 =
+      'accountSecurityDeleteAccountVariant2';
   static const accountSecurityNewPassword = 'accountSecurityNewPassword';
   static const accountSecurityNewPhoneNumber = 'accountSecurityNewPhoneNumber';
-  static const accountSecurityNewRecoveryEmail = 'accountSecurityNewRecoveryEmail';
+  static const accountSecurityNewRecoveryEmail =
+      'accountSecurityNewRecoveryEmail';
   static const accountSecurityPasswordHint = 'accountSecurityPasswordHint';
-  static const accountSecurityPasswordRecovery = 'accountSecurityPasswordRecovery';
-  static const accountSecurityPermanentlyDeleteTelegramAccount = 'accountSecurityPermanentlyDeleteTelegramAccount';
+  static const accountSecurityPasswordRecovery =
+      'accountSecurityPasswordRecovery';
+  static const accountSecurityPermanentlyDeleteTelegramAccount =
+      'accountSecurityPermanentlyDeleteTelegramAccount';
   static const accountSecurityReasonOptional = 'accountSecurityReasonOptional';
-  static const accountSecurityRecoverOrResetPassword = 'accountSecurityRecoverOrResetPassword';
-  static const accountSecurityRecoverPassword = 'accountSecurityRecoverPassword';
+  static const accountSecurityRecoverOrResetPassword =
+      'accountSecurityRecoverOrResetPassword';
+  static const accountSecurityRecoverPassword =
+      'accountSecurityRecoverPassword';
   static const accountSecurityRecoveryCode = 'accountSecurityRecoveryCode';
   static const accountSecurityRecoveryEmail = 'accountSecurityRecoveryEmail';
-  static const accountSecurityRecoveryEmailRecommended = 'accountSecurityRecoveryEmailRecommended';
+  static const accountSecurityRecoveryEmailRecommended =
+      'accountSecurityRecoveryEmailRecommended';
   static const accountSecurityRemovePassword = 'accountSecurityRemovePassword';
-  static const accountSecurityRemoveTwoStepPassword = 'accountSecurityRemoveTwoStepPassword';
-  static const accountSecuritySendRecoveryCode = 'accountSecuritySendRecoveryCode';
-  static const accountSecuritySendVerificationCode = 'accountSecuritySendVerificationCode';
-  static const accountSecurityTwoStepPassword = 'accountSecurityTwoStepPassword';
-  static const accountSecurityTwoStepPasswordIfEnabled = 'accountSecurityTwoStepPasswordIfEnabled';
-  static const accountSecurityTwoStepVerification = 'accountSecurityTwoStepVerification';
-  static const accountSecurityVerifyRecoveryEmail = 'accountSecurityVerifyRecoveryEmail';
-  static const autoDownloadSettingsAutomaticDownload = 'autoDownloadSettingsAutomaticDownload';
-  static const autoDownloadSettingsAutomaticMediaDownload = 'autoDownloadSettingsAutomaticMediaDownload';
-  static const autoDownloadSettingsFileSizeLimits = 'autoDownloadSettingsFileSizeLimits';
-  static const autoDownloadSettingsPreloadingAndCalls = 'autoDownloadSettingsPreloadingAndCalls';
-  static const autoDownloadSettingsTheseSettingsAreAppliedDirectlyToTDLibFor = 'autoDownloadSettingsTheseSettingsAreAppliedDirectlyToTDLibFor';
+  static const accountSecurityRemoveTwoStepPassword =
+      'accountSecurityRemoveTwoStepPassword';
+  static const accountSecuritySendRecoveryCode =
+      'accountSecuritySendRecoveryCode';
+  static const accountSecuritySendVerificationCode =
+      'accountSecuritySendVerificationCode';
+  static const accountSecurityTwoStepPassword =
+      'accountSecurityTwoStepPassword';
+  static const accountSecurityTwoStepPasswordIfEnabled =
+      'accountSecurityTwoStepPasswordIfEnabled';
+  static const accountSecurityTwoStepVerification =
+      'accountSecurityTwoStepVerification';
+  static const accountSecurityVerifyRecoveryEmail =
+      'accountSecurityVerifyRecoveryEmail';
+  static const autoDownloadSettingsAutomaticDownload =
+      'autoDownloadSettingsAutomaticDownload';
+  static const autoDownloadSettingsAutomaticMediaDownload =
+      'autoDownloadSettingsAutomaticMediaDownload';
+  static const autoDownloadSettingsFileSizeLimits =
+      'autoDownloadSettingsFileSizeLimits';
+  static const autoDownloadSettingsPreloadingAndCalls =
+      'autoDownloadSettingsPreloadingAndCalls';
+  static const autoDownloadSettingsTheseSettingsAreAppliedDirectlyToTDLibFor =
+      'autoDownloadSettingsTheseSettingsAreAppliedDirectlyToTDLibFor';
   static const businessSettingsAddInterval = 'businessSettingsAddInterval';
-  static const businessSettingsBusinessCapabilitiesCouldNotBeLoadedForThis = 'businessSettingsBusinessCapabilitiesCouldNotBeLoadedForThis';
-  static const businessSettingsChooseOptionalGreetingSticker = 'businessSettingsChooseOptionalGreetingSticker';
-  static const businessSettingsConnectedBotDescription = 'businessSettingsConnectedBotDescription';
-  static const businessSettingsGreetingSticker = 'businessSettingsGreetingSticker';
-  static const businessSettingsGreetingStickerSelected = 'businessSettingsGreetingStickerSelected';
+  static const businessSettingsBusinessCapabilitiesCouldNotBeLoadedForThis =
+      'businessSettingsBusinessCapabilitiesCouldNotBeLoadedForThis';
+  static const businessSettingsChooseOptionalGreetingSticker =
+      'businessSettingsChooseOptionalGreetingSticker';
+  static const businessSettingsConnectedBotDescription =
+      'businessSettingsConnectedBotDescription';
+  static const businessSettingsGreetingSticker =
+      'businessSettingsGreetingSticker';
+  static const businessSettingsGreetingStickerSelected =
+      'businessSettingsGreetingStickerSelected';
   static const businessSettingsLinkOpenCount = 'businessSettingsLinkOpenCount';
-  static const businessSettingsQuickRepliesDescription = 'businessSettingsQuickRepliesDescription';
-  static const businessSettingsTelegramBusinessToolsRequireTelegramPremiumYourProfile = 'businessSettingsTelegramBusinessToolsRequireTelegramPremiumYourProfile';
+  static const businessSettingsQuickRepliesDescription =
+      'businessSettingsQuickRepliesDescription';
+  static const businessSettingsTelegramBusinessToolsRequireTelegramPremiumYourProfile =
+      'businessSettingsTelegramBusinessToolsRequireTelegramPremiumYourProfile';
   static const businessToolsAddExcludedChat = 'businessToolsAddExcludedChat';
   static const businessToolsAddMessage = 'businessToolsAddMessage';
   static const businessToolsAddSelectedChat = 'businessToolsAddSelectedChat';
-  static const businessToolsAfterInactiveDays = 'businessToolsAfterInactiveDays';
+  static const businessToolsAfterInactiveDays =
+      'businessToolsAfterInactiveDays';
   static const businessToolsAlways = 'businessToolsAlways';
-  static const businessToolsAutomatedMessages = 'businessToolsAutomatedMessages';
-  static const businessToolsAutomatedMessagesUseOneOfYourQuickReply = 'businessToolsAutomatedMessagesUseOneOfYourQuickReply';
+  static const businessToolsAutomatedMessages =
+      'businessToolsAutomatedMessages';
+  static const businessToolsAutomatedMessagesUseOneOfYourQuickReply =
+      'businessToolsAutomatedMessagesUseOneOfYourQuickReply';
   static const businessToolsAwayMessage = 'businessToolsAwayMessage';
   static const businessToolsBotRights = 'businessToolsBotRights';
   static const businessToolsBotUsername = 'businessToolsBotUsername';
   static const businessToolsChatAccess = 'businessToolsChatAccess';
   static const businessToolsCheck = 'businessToolsCheck';
-  static const businessToolsChooseAnotherStickerSet = 'businessToolsChooseAnotherStickerSet';
-  static const businessToolsChoosePrivateChat = 'businessToolsChoosePrivateChat';
+  static const businessToolsChooseAnotherStickerSet =
+      'businessToolsChooseAnotherStickerSet';
+  static const businessToolsChoosePrivateChat =
+      'businessToolsChoosePrivateChat';
   static const businessToolsConnectedBot = 'businessToolsConnectedBot';
   static const businessToolsCreateQuickReply = 'businessToolsCreateQuickReply';
-  static const businessToolsCreateQuickReplyLocation = 'businessToolsCreateQuickReplyLocation';
-  static const businessToolsCreateReusableRepliesDescription = 'businessToolsCreateReusableRepliesDescription';
+  static const businessToolsCreateQuickReplyLocation =
+      'businessToolsCreateQuickReplyLocation';
+  static const businessToolsCreateReusableRepliesDescription =
+      'businessToolsCreateReusableRepliesDescription';
   static const businessToolsCustomSchedule = 'businessToolsCustomSchedule';
   static const businessToolsDeleteMessage = 'businessToolsDeleteMessage';
-  static const businessToolsDeleteMessageDescription = 'businessToolsDeleteMessageDescription';
+  static const businessToolsDeleteMessageDescription =
+      'businessToolsDeleteMessageDescription';
   static const businessToolsDeleteQuickReply = 'businessToolsDeleteQuickReply';
-  static const businessToolsDeleteQuickReplyVariant2 = 'businessToolsDeleteQuickReplyVariant2';
-  static const businessToolsDeleteQuickReplyDescription = 'businessToolsDeleteQuickReplyDescription';
+  static const businessToolsDeleteQuickReplyVariant2 =
+      'businessToolsDeleteQuickReplyVariant2';
+  static const businessToolsDeleteQuickReplyDescription =
+      'businessToolsDeleteQuickReplyDescription';
   static const businessToolsDisconnect = 'businessToolsDisconnect';
   static const businessToolsDisconnectBot = 'businessToolsDisconnectBot';
-  static const businessToolsDisconnectBotVariant2 = 'businessToolsDisconnectBotVariant2';
-  static const businessToolsDisconnectBotDescription = 'businessToolsDisconnectBotDescription';
+  static const businessToolsDisconnectBotVariant2 =
+      'businessToolsDisconnectBotVariant2';
+  static const businessToolsDisconnectBotDescription =
+      'businessToolsDisconnectBotDescription';
   static const businessToolsEditQuickReply = 'businessToolsEditQuickReply';
   static const businessToolsEnds = 'businessToolsEnds';
   static const businessToolsExistingChats = 'businessToolsExistingChats';
-  static const businessToolsExcludedChatCount = 'businessToolsExcludedChatCount';
+  static const businessToolsExcludedChatCount =
+      'businessToolsExcludedChatCount';
   static const businessToolsGreetingMessage = 'businessToolsGreetingMessage';
   static const businessToolsGreetingSticker = 'businessToolsGreetingSticker';
-  static const businessToolsInvertSelectedChats = 'businessToolsInvertSelectedChats';
+  static const businessToolsInvertSelectedChats =
+      'businessToolsInvertSelectedChats';
   static const businessToolsMessage = 'businessToolsMessage';
   static const businessToolsMessageCount = 'businessToolsMessageCount';
   static const businessToolsMessages = 'businessToolsMessages';
   static const businessToolsNewChats = 'businessToolsNewChats';
   static const businessToolsNewQuickReply = 'businessToolsNewQuickReply';
   static const businessToolsNoQuickReplies = 'businessToolsNoQuickReplies';
-  static const businessToolsNoQuickRepliesAvailable = 'businessToolsNoQuickRepliesAvailable';
-  static const businessToolsNoStickersInThisSet = 'businessToolsNoStickersInThisSet';
+  static const businessToolsNoQuickRepliesAvailable =
+      'businessToolsNoQuickRepliesAvailable';
+  static const businessToolsNoStickersInThisSet =
+      'businessToolsNoStickersInThisSet';
   static const businessToolsNonContacts = 'businessToolsNonContacts';
-  static const businessToolsOutsideOpeningHours = 'businessToolsOutsideOpeningHours';
-  static const businessToolsPauseBotInThisChat = 'businessToolsPauseBotInThisChat';
+  static const businessToolsOutsideOpeningHours =
+      'businessToolsOutsideOpeningHours';
+  static const businessToolsPauseBotInThisChat =
+      'businessToolsPauseBotInThisChat';
   static const businessToolsQuickReplies = 'businessToolsQuickReplies';
-  static const businessToolsQuickRepliesUnavailable = 'businessToolsQuickRepliesUnavailable';
-  static const businessToolsQuickRepliesUnavailableDescription = 'businessToolsQuickRepliesUnavailableDescription';
-  static const businessToolsQuickRepliesPremiumRequired = 'businessToolsQuickRepliesPremiumRequired';
+  static const businessToolsQuickRepliesUnavailable =
+      'businessToolsQuickRepliesUnavailable';
+  static const businessToolsQuickRepliesUnavailableDescription =
+      'businessToolsQuickRepliesUnavailableDescription';
+  static const businessToolsQuickRepliesPremiumRequired =
+      'businessToolsQuickRepliesPremiumRequired';
   static const businessToolsQuickReply = 'businessToolsQuickReply';
   static const businessToolsRecipients = 'businessToolsRecipients';
-  static const businessToolsRemoveFromThisChat = 'businessToolsRemoveFromThisChat';
+  static const businessToolsRemoveFromThisChat =
+      'businessToolsRemoveFromThisChat';
   static const businessToolsReusableResponse = 'businessToolsReusableResponse';
   static const businessToolsReplyToChat = 'businessToolsReplyToChat';
-  static const businessToolsRightChangeGiftSettings = 'businessToolsRightChangeGiftSettings';
-  static const businessToolsRightDeleteAllMessages = 'businessToolsRightDeleteAllMessages';
-  static const businessToolsRightDeleteSentMessages = 'businessToolsRightDeleteSentMessages';
-  static const businessToolsRightEditAccountBio = 'businessToolsRightEditAccountBio';
-  static const businessToolsRightEditAccountName = 'businessToolsRightEditAccountName';
-  static const businessToolsRightEditProfilePhoto = 'businessToolsRightEditProfilePhoto';
-  static const businessToolsRightEditUsername = 'businessToolsRightEditUsername';
-  static const businessToolsRightManageStories = 'businessToolsRightManageStories';
-  static const businessToolsRightReadMessages = 'businessToolsRightReadMessages';
-  static const businessToolsRightReplyToMessages = 'businessToolsRightReplyToMessages';
+  static const businessToolsRightChangeGiftSettings =
+      'businessToolsRightChangeGiftSettings';
+  static const businessToolsRightDeleteAllMessages =
+      'businessToolsRightDeleteAllMessages';
+  static const businessToolsRightDeleteSentMessages =
+      'businessToolsRightDeleteSentMessages';
+  static const businessToolsRightEditAccountBio =
+      'businessToolsRightEditAccountBio';
+  static const businessToolsRightEditAccountName =
+      'businessToolsRightEditAccountName';
+  static const businessToolsRightEditProfilePhoto =
+      'businessToolsRightEditProfilePhoto';
+  static const businessToolsRightEditUsername =
+      'businessToolsRightEditUsername';
+  static const businessToolsRightManageStories =
+      'businessToolsRightManageStories';
+  static const businessToolsRightReadMessages =
+      'businessToolsRightReadMessages';
+  static const businessToolsRightReplyToMessages =
+      'businessToolsRightReplyToMessages';
   static const businessToolsRightSellGifts = 'businessToolsRightSellGifts';
-  static const businessToolsRightTransferOrUpgradeGifts = 'businessToolsRightTransferOrUpgradeGifts';
-  static const businessToolsRightTransferStars = 'businessToolsRightTransferStars';
-  static const businessToolsRightViewGiftsAndStars = 'businessToolsRightViewGiftsAndStars';
+  static const businessToolsRightTransferOrUpgradeGifts =
+      'businessToolsRightTransferOrUpgradeGifts';
+  static const businessToolsRightTransferStars =
+      'businessToolsRightTransferStars';
+  static const businessToolsRightViewGiftsAndStars =
+      'businessToolsRightViewGiftsAndStars';
   static const businessToolsSchedule = 'businessToolsSchedule';
   static const businessToolsSelectedBot = 'businessToolsSelectedBot';
-  static const businessToolsSelectedChatCount = 'businessToolsSelectedChatCount';
-  static const businessToolsSendAfterNoActivityFor = 'businessToolsSendAfterNoActivityFor';
+  static const businessToolsSelectedChatCount =
+      'businessToolsSelectedChatCount';
+  static const businessToolsSendAfterNoActivityFor =
+      'businessToolsSendAfterNoActivityFor';
   static const businessToolsSendAwayMessage = 'businessToolsSendAwayMessage';
-  static const businessToolsSendGreetingMessage = 'businessToolsSendGreetingMessage';
-  static const businessToolsSendOnlyWhileOffline = 'businessToolsSendOnlyWhileOffline';
+  static const businessToolsSendGreetingMessage =
+      'businessToolsSendGreetingMessage';
+  static const businessToolsSendOnlyWhileOffline =
+      'businessToolsSendOnlyWhileOffline';
   static const businessToolsShortcut = 'businessToolsShortcut';
   static const businessToolsStarts = 'businessToolsStarts';
   static const callsRefreshCalls = 'callsRefreshCalls';
-  static const channelDirectMessagesRefreshDirectMessages = 'channelDirectMessagesRefreshDirectMessages';
+  static const channelDirectMessagesRefreshDirectMessages =
+      'channelDirectMessagesRefreshDirectMessages';
   static const chatAddPollOption = 'chatAddPollOption';
-  static const chatAdministratorEditTransferOwnership = 'chatAdministratorEditTransferOwnership';
+  static const chatAdministratorEditTransferOwnership =
+      'chatAdministratorEditTransferOwnership';
   static const chatFolderManagementAllChats = 'chatFolderManagementAllChats';
-  static const chatFolderManagementDeleteFolder = 'chatFolderManagementDeleteFolder';
-  static const chatFolderManagementDeleteThisInviteLink = 'chatFolderManagementDeleteThisInviteLink';
-  static const chatFolderManagementFolderInviteLinks = 'chatFolderManagementFolderInviteLinks';
+  static const chatFolderManagementDeleteFolder =
+      'chatFolderManagementDeleteFolder';
+  static const chatFolderManagementDeleteThisInviteLink =
+      'chatFolderManagementDeleteThisInviteLink';
+  static const chatFolderManagementFolderInviteLinks =
+      'chatFolderManagementFolderInviteLinks';
   static const chatFolderManagementKeepChats = 'chatFolderManagementKeepChats';
-  static const chatFolderManagementNoInviteLinksYet = 'chatFolderManagementNoInviteLinksYet';
-  static const chatFolderManagementOptionalLinkName = 'chatFolderManagementOptionalLinkName';
-  static const chatFolderManagementThisFolderHasNoChatsThatCanBe = 'chatFolderManagementThisFolderHasNoChatsThatCanBe';
+  static const chatFolderManagementNoInviteLinksYet =
+      'chatFolderManagementNoInviteLinksYet';
+  static const chatFolderManagementOptionalLinkName =
+      'chatFolderManagementOptionalLinkName';
+  static const chatFolderManagementThisFolderHasNoChatsThatCanBe =
+      'chatFolderManagementThisFolderHasNoChatsThatCanBe';
   static const chatInputBarAnswerGuestQuery = 'chatInputBarAnswerGuestQuery';
   static const chatInputBarAutomationStatus = 'chatInputBarAutomationStatus';
   static const chatInputBarBotName = 'chatInputBarBotName';
   static const chatInputBarBotTools = 'chatInputBarBotTools';
   static const chatInputBarCreateBotTopic = 'chatInputBarCreateBotTopic';
   static const chatInputBarCreateManagedBot = 'chatInputBarCreateManagedBot';
-  static const chatInputBarErrorMessageOptional = 'chatInputBarErrorMessageOptional';
+  static const chatInputBarErrorMessageOptional =
+      'chatInputBarErrorMessageOptional';
   static const chatInputBarGuestQueries = 'chatInputBarGuestQueries';
-  static const chatInputBarLoadMoreGIFResults = 'chatInputBarLoadMoreGIFResults';
-  static const chatInputBarNoAdditionalToolsAreAvailableForThisBot = 'chatInputBarNoAdditionalToolsAreAvailableForThisBot';
+  static const chatInputBarLoadMoreGIFResults =
+      'chatInputBarLoadMoreGIFResults';
+  static const chatInputBarNoAdditionalToolsAreAvailableForThisBot =
+      'chatInputBarNoAdditionalToolsAreAvailableForThisBot';
   static const chatInputBarNoInlineResults = 'chatInputBarNoInlineResults';
   static const chatInputBarOpenBotMenu = 'chatInputBarOpenBotMenu';
-  static const chatInputBarPendingUpdateCount = 'chatInputBarPendingUpdateCount';
+  static const chatInputBarPendingUpdateCount =
+      'chatInputBarPendingUpdateCount';
   static const chatInputBarReply = 'chatInputBarReply';
-  static const chatInputBarSearchingInlineResults = 'chatInputBarSearchingInlineResults';
+  static const chatInputBarSearchingInlineResults =
+      'chatInputBarSearchingInlineResults';
   static const chatInputBarTopicName = 'chatInputBarTopicName';
   static const chatInputBarUseInlineMode = 'chatInputBarUseInlineMode';
   static const chatMembersMemberTag = 'chatMembersMemberTag';
-  static const checklistComposerAllowOthersToAddTasks = 'checklistComposerAllowOthersToAddTasks';
-  static const checklistComposerAllowOthersToMarkTasks = 'checklistComposerAllowOthersToMarkTasks';
+  static const checklistComposerAllowOthersToAddTasks =
+      'checklistComposerAllowOthersToAddTasks';
+  static const checklistComposerAllowOthersToMarkTasks =
+      'checklistComposerAllowOthersToMarkTasks';
   static const diagnosticBreadcrumbsUnknown = 'diagnosticBreadcrumbsUnknown';
   static const downloadsClearActiveDownloads = 'downloadsClearActiveDownloads';
-  static const downloadsClearCompletedDownloads = 'downloadsClearCompletedDownloads';
+  static const downloadsClearCompletedDownloads =
+      'downloadsClearCompletedDownloads';
   static const downloadsFilterActive = 'downloadsFilterActive';
   static const downloadsTasks = 'downloadsTasks';
   static const downloadsCacheHint = 'downloadsCacheHint';
@@ -3612,13 +4181,15 @@ abstract final class AppStringKeys {
   static const downloadsRetained = 'downloadsRetained';
   static const downloadsRetainedHint = 'downloadsRetainedHint';
   static const downloadsRemoveRetained = 'downloadsRemoveRetained';
-  static const downloadsRemoveRetainedConfirm = 'downloadsRemoveRetainedConfirm';
+  static const downloadsRemoveRetainedConfirm =
+      'downloadsRemoveRetainedConfirm';
   static const downloadsRetainedUnavailable = 'downloadsRetainedUnavailable';
   static const downloadsNoRetained = 'downloadsNoRetained';
   static const sharedMediaFilterCached = 'sharedMediaFilterCached';
   static const downloadsFilterAll = 'downloadsFilterAll';
   static const downloadsFilterCompleted = 'downloadsFilterCompleted';
-  static const downloadsKeepTheCachedFileOrDeleteItFrom = 'downloadsKeepTheCachedFileOrDeleteItFrom';
+  static const downloadsKeepTheCachedFileOrDeleteItFrom =
+      'downloadsKeepTheCachedFileOrDeleteItFrom';
   static const downloadsMediaAnimation = 'downloadsMediaAnimation';
   static const downloadsMediaPhoto = 'downloadsMediaPhoto';
   static const downloadsMediaTelegramMedia = 'downloadsMediaTelegramMedia';
@@ -3632,77 +4203,116 @@ abstract final class AppStringKeys {
   static const downloadsPausedProgress = 'downloadsPausedProgress';
   static const downloadsRefreshDownloads = 'downloadsRefreshDownloads';
   static const downloadsRemoveAndDeleteFile = 'downloadsRemoveAndDeleteFile';
-  static const downloadsRemoveAndKeepCachedFile = 'downloadsRemoveAndKeepCachedFile';
+  static const downloadsRemoveAndKeepCachedFile =
+      'downloadsRemoveAndKeepCachedFile';
   static const downloadsRemoveFromDownloads = 'downloadsRemoveFromDownloads';
   static const downloadsResumeAllDownloads = 'downloadsResumeAllDownloads';
   static const downloadsSearchDownloads = 'downloadsSearchDownloads';
-  static const groupAdministrationAddCustomReaction = 'groupAdministrationAddCustomReaction';
-  static const groupAdministrationAllowAllReactions = 'groupAdministrationAllowAllReactions';
-  static const groupAdministrationAllowedEmoji = 'groupAdministrationAllowedEmoji';
+  static const groupAdministrationAddCustomReaction =
+      'groupAdministrationAddCustomReaction';
+  static const groupAdministrationAllowAllReactions =
+      'groupAdministrationAllowAllReactions';
+  static const groupAdministrationAllowedEmoji =
+      'groupAdministrationAllowedEmoji';
   static const groupAdministrationApproveAll = 'groupAdministrationApproveAll';
-  static const groupAdministrationBoostStatus = 'groupAdministrationBoostStatus';
+  static const groupAdministrationBoostStatus =
+      'groupAdministrationBoostStatus';
   static const groupAdministrationBoosts = 'groupAdministrationBoosts';
-  static const groupAdministrationBoostsAndGiveaways = 'groupAdministrationBoostsAndGiveaways';
-  static const groupAdministrationCopyBoostLink = 'groupAdministrationCopyBoostLink';
-  static const groupAdministrationCustomEmojiIcon = 'groupAdministrationCustomEmojiIcon';
-  static const groupAdministrationCustomReactions = 'groupAdministrationCustomReactions';
+  static const groupAdministrationBoostsAndGiveaways =
+      'groupAdministrationBoostsAndGiveaways';
+  static const groupAdministrationCopyBoostLink =
+      'groupAdministrationCopyBoostLink';
+  static const groupAdministrationCustomEmojiIcon =
+      'groupAdministrationCustomEmojiIcon';
+  static const groupAdministrationCustomReactions =
+      'groupAdministrationCustomReactions';
   static const groupAdministrationDeclineAll = 'groupAdministrationDeclineAll';
-  static const groupAdministrationDetailedGraphDataIsLoadedFromTelegramAnd = 'groupAdministrationDetailedGraphDataIsLoadedFromTelegramAnd';
+  static const groupAdministrationDetailedGraphDataIsLoadedFromTelegramAnd =
+      'groupAdministrationDetailedGraphDataIsLoadedFromTelegramAnd';
   static const groupAdministrationExpiration = 'groupAdministrationExpiration';
-  static const groupAdministrationForumTopics = 'groupAdministrationForumTopics';
-  static const groupAdministrationGiveawayEntryPoints = 'groupAdministrationGiveawayEntryPoints';
+  static const groupAdministrationForumTopics =
+      'groupAdministrationForumTopics';
+  static const groupAdministrationGiveawayEntryPoints =
+      'groupAdministrationGiveawayEntryPoints';
   static const groupAdministrationIconColor = 'groupAdministrationIconColor';
-  static const groupAdministrationInviteLinkAnalytics = 'groupAdministrationInviteLinkAnalytics';
-  static const groupAdministrationInviteLinks = 'groupAdministrationInviteLinks';
-  static const groupAdministrationJoinRequests = 'groupAdministrationJoinRequests';
+  static const groupAdministrationInviteLinkAnalytics =
+      'groupAdministrationInviteLinkAnalytics';
+  static const groupAdministrationInviteLinks =
+      'groupAdministrationInviteLinks';
+  static const groupAdministrationJoinRequests =
+      'groupAdministrationJoinRequests';
   static const groupAdministrationLevel = 'groupAdministrationLevel';
-  static const groupAdministrationLinkSettings = 'groupAdministrationLinkSettings';
-  static const groupAdministrationLinkedGroup = 'groupAdministrationLinkedGroup';
-  static const groupAdministrationMemberLimit0IsUnlimited = 'groupAdministrationMemberLimit0IsUnlimited';
+  static const groupAdministrationLinkSettings =
+      'groupAdministrationLinkSettings';
+  static const groupAdministrationLinkedGroup =
+      'groupAdministrationLinkedGroup';
+  static const groupAdministrationMemberLimit0IsUnlimited =
+      'groupAdministrationMemberLimit0IsUnlimited';
   static const groupAdministrationName = 'groupAdministrationName';
-  static const groupAdministrationNeverExpires = 'groupAdministrationNeverExpires';
+  static const groupAdministrationNeverExpires =
+      'groupAdministrationNeverExpires';
   static const groupAdministrationNextLevel = 'groupAdministrationNextLevel';
   static const groupAdministrationOverview = 'groupAdministrationOverview';
-  static const groupAdministrationPerMessageLimit = 'groupAdministrationPerMessageLimit';
-  static const groupAdministrationPinnedTopicsDragToReorder = 'groupAdministrationPinnedTopicsDragToReorder';
-  static const groupAdministrationPremiumGiveaways = 'groupAdministrationPremiumGiveaways';
-  static const groupAdministrationPrepaidGiveaways = 'groupAdministrationPrepaidGiveaways';
-  static const groupAdministrationPurchasesAreCompletedByThePlatformPaymentFlow = 'groupAdministrationPurchasesAreCompletedByThePlatformPaymentFlow';
-  static const groupAdministrationRequestAdministratorApproval = 'groupAdministrationRequestAdministratorApproval';
+  static const groupAdministrationPerMessageLimit =
+      'groupAdministrationPerMessageLimit';
+  static const groupAdministrationPinnedTopicsDragToReorder =
+      'groupAdministrationPinnedTopicsDragToReorder';
+  static const groupAdministrationPremiumGiveaways =
+      'groupAdministrationPremiumGiveaways';
+  static const groupAdministrationPrepaidGiveaways =
+      'groupAdministrationPrepaidGiveaways';
+  static const groupAdministrationPurchasesAreCompletedByThePlatformPaymentFlow =
+      'groupAdministrationPurchasesAreCompletedByThePlatformPaymentFlow';
+  static const groupAdministrationRequestAdministratorApproval =
+      'groupAdministrationRequestAdministratorApproval';
   static const groupAdministrationRevoke = 'groupAdministrationRevoke';
-  static const groupAdministrationRevokeThisInviteLink = 'groupAdministrationRevokeThisInviteLink';
+  static const groupAdministrationRevokeThisInviteLink =
+      'groupAdministrationRevokeThisInviteLink';
   static const groupAdministrationRevoked = 'groupAdministrationRevoked';
-  static const groupAdministrationStarGiveaways = 'groupAdministrationStarGiveaways';
+  static const groupAdministrationStarGiveaways =
+      'groupAdministrationStarGiveaways';
   static const groupAdministrationStatistics = 'groupAdministrationStatistics';
-  static const groupAdministrationStatisticsAreUnavailableForThisChat = 'groupAdministrationStatisticsAreUnavailableForThisChat';
+  static const groupAdministrationStatisticsAreUnavailableForThisChat =
+      'groupAdministrationStatisticsAreUnavailableForThisChat';
   static const groupAdministrationTopicIcon = 'groupAdministrationTopicIcon';
   static const linkHandlerAuthorizationCode = 'linkHandlerAuthorizationCode';
   static const linkHandlerBuyTelegramStars = 'linkHandlerBuyTelegramStars';
-  static const linkHandlerChooseAPremiumRecipient = 'linkHandlerChooseAPremiumRecipient';
-  static const linkHandlerConfirmPhoneOwnership = 'linkHandlerConfirmPhoneOwnership';
+  static const linkHandlerChooseAPremiumRecipient =
+      'linkHandlerChooseAPremiumRecipient';
+  static const linkHandlerConfirmPhoneOwnership =
+      'linkHandlerConfirmPhoneOwnership';
   static const linkHandlerConfirmPremiumGift = 'linkHandlerConfirmPremiumGift';
-  static const linkHandlerConfirmStarsPurchase = 'linkHandlerConfirmStarsPurchase';
+  static const linkHandlerConfirmStarsPurchase =
+      'linkHandlerConfirmStarsPurchase';
   static const linkHandlerCreateManagedBot = 'linkHandlerCreateManagedBot';
   static const linkHandlerGiftAuction = 'linkHandlerGiftAuction';
-  static const linkHandlerGiftTelegramPremium = 'linkHandlerGiftTelegramPremium';
+  static const linkHandlerGiftTelegramPremium =
+      'linkHandlerGiftTelegramPremium';
   static const linkHandlerJoinCall = 'linkHandlerJoinCall';
   static const linkHandlerOpenChat = 'linkHandlerOpenChat';
   static const linkHandlerPremiumGift = 'linkHandlerPremiumGift';
-  static const linkHandlerPremiumGiftUnavailable = 'linkHandlerPremiumGiftUnavailable';
-  static const linkHandlerRestoreAppStorePurchases = 'linkHandlerRestoreAppStorePurchases';
+  static const linkHandlerPremiumGiftUnavailable =
+      'linkHandlerPremiumGiftUnavailable';
+  static const linkHandlerRestoreAppStorePurchases =
+      'linkHandlerRestoreAppStorePurchases';
   static const linkHandlerRestoreUnavailable = 'linkHandlerRestoreUnavailable';
-  static const linkHandlerStarsPurchaseUnavailable = 'linkHandlerStarsPurchaseUnavailable';
-  static const linkHandlerTelegramPassportRequest = 'linkHandlerTelegramPassportRequest';
+  static const linkHandlerStarsPurchaseUnavailable =
+      'linkHandlerStarsPurchaseUnavailable';
+  static const linkHandlerTelegramPassportRequest =
+      'linkHandlerTelegramPassportRequest';
   static const linkHandlerTelegramPremium = 'linkHandlerTelegramPremium';
-  static const linkHandlerTelegramPremiumGift = 'linkHandlerTelegramPremiumGift';
+  static const linkHandlerTelegramPremiumGift =
+      'linkHandlerTelegramPremiumGift';
   static const loginConfirmYourEmailAddress = 'loginConfirmYourEmailAddress';
   static const loginEmailAddress = 'loginEmailAddress';
   static const loginEmailVerificationCode = 'loginEmailVerificationCode';
   static const loginEnterTheEmailCode = 'loginEnterTheEmailCode';
   static const loginResendEmailCode = 'loginResendEmailCode';
   static const loginRestoreAppStorePurchase = 'loginRestoreAppStorePurchase';
-  static const loginTelegramPremiumIsRequired = 'loginTelegramPremiumIsRequired';
-  static const loginTelegramRequiresAnEmailAddressToFinishSigning = 'loginTelegramRequiresAnEmailAddressToFinishSigning';
+  static const loginTelegramPremiumIsRequired =
+      'loginTelegramPremiumIsRequired';
+  static const loginTelegramRequiresAnEmailAddressToFinishSigning =
+      'loginTelegramRequiresAnEmailAddressToFinishSigning';
   static const mediaFavorites = 'mediaFavorites';
   static const mediaMetadataBitrate = 'mediaMetadataBitrate';
   static const mediaMetadataCodec = 'mediaMetadataCodec';
@@ -3715,10 +4325,13 @@ abstract final class AppStringKeys {
   static const mediaMetadataTitle = 'mediaMetadataTitle';
   static const mediaMetadataType = 'mediaMetadataType';
   static const mediaMetadataViewInfo = 'mediaMetadataViewInfo';
-  static const mediaSendPreviewStartTimestampSeconds = 'mediaSendPreviewStartTimestampSeconds';
+  static const mediaSendPreviewStartTimestampSeconds =
+      'mediaSendPreviewStartTimestampSeconds';
   static const mediaSendPreviewTrimVideo = 'mediaSendPreviewTrimVideo';
-  static const mediaSendPreviewVideoPresentation = 'mediaSendPreviewVideoPresentation';
-  static const mediaSendPreviewVideoTrimRange = 'mediaSendPreviewVideoTrimRange';
+  static const mediaSendPreviewVideoPresentation =
+      'mediaSendPreviewVideoPresentation';
+  static const mediaSendPreviewVideoTrimRange =
+      'mediaSendPreviewVideoTrimRange';
   static const mediaTileSend = 'mediaTileSend';
   static const mediaTileSendWithoutSound = 'mediaTileSendWithoutSound';
   static const mediaTileSchedule = 'mediaTileSchedule';
@@ -3731,114 +4344,186 @@ abstract final class AppStringKeys {
   static const mediaTileDeleteFromRecent = 'mediaTileDeleteFromRecent';
   static const messageBubbleAISummary = 'messageBubbleAISummary';
   static const messageBubbleSummarize = 'messageBubbleSummarize';
-  static const messageBubbleSummarizingPrivatelyWithTelegram = 'messageBubbleSummarizingPrivatelyWithTelegram';
-  static const messageSendOptionsCaptionAboveMedia = 'messageSendOptionsCaptionAboveMedia';
+  static const messageBubbleSummarizingPrivatelyWithTelegram =
+      'messageBubbleSummarizingPrivatelyWithTelegram';
+  static const messageSendOptionsCaptionAboveMedia =
+      'messageSendOptionsCaptionAboveMedia';
   static const messageSendOptionsChooseDate = 'messageSendOptionsChooseDate';
   static const messageSendOptionsDaily = 'messageSendOptionsDaily';
-  static const messageSendOptionsDeliveryTime = 'messageSendOptionsDeliveryTime';
-  static const messageSendOptionsHideWithSpoiler = 'messageSendOptionsHideWithSpoiler';
+  static const messageSendOptionsDeliveryTime =
+      'messageSendOptionsDeliveryTime';
+  static const messageSendOptionsHideWithSpoiler =
+      'messageSendOptionsHideWithSpoiler';
   static const mediaSpoilerReveal = 'mediaSpoilerReveal';
   static const messageSendOptionsInOneHour = 'messageSendOptionsInOneHour';
   static const messageSendOptionsMedia = 'messageSendOptionsMedia';
-  static const messageSendOptionsMessageEffect = 'messageSendOptionsMessageEffect';
+  static const messageSendOptionsMessageEffect =
+      'messageSendOptionsMessageEffect';
   static const messageSendOptionsMonthly = 'messageSendOptionsMonthly';
   static const messageSendOptionsNow = 'messageSendOptionsNow';
   static const messageSendOptionsOff = 'messageSendOptionsOff';
   static const messageSendOptionsOnce = 'messageSendOptionsOnce';
   static const messageSendOptionsRepeat = 'messageSendOptionsRepeat';
-  static const messageSendOptionsScheduledMessages = 'messageSendOptionsScheduledMessages';
+  static const messageSendOptionsScheduledMessages =
+      'messageSendOptionsScheduledMessages';
   static const messageSendOptionsSchedule = 'messageSendOptionsSchedule';
   static const messageSendOptionsSeconds = 'messageSendOptionsSeconds';
-  static const messageSendOptionsSelectDateAndTime = 'messageSendOptionsSelectDateAndTime';
-  static const messageSendOptionsSelfDestruct = 'messageSendOptionsSelfDestruct';
-  static const messageSendOptionsSendSilently = 'messageSendOptionsSendSilently';
+  static const messageSendOptionsSelectDateAndTime =
+      'messageSendOptionsSelectDateAndTime';
+  static const messageSendOptionsSelfDestruct =
+      'messageSendOptionsSelfDestruct';
+  static const messageSendOptionsSendSilently =
+      'messageSendOptionsSendSilently';
   static const messageSendOptionsTime = 'messageSendOptionsTime';
   static const messageSendOptionsTitle = 'messageSendOptionsTitle';
   static const messageSendOptionsTomorrow = 'messageSendOptionsTomorrow';
   static const messageSendOptionsViewOnce = 'messageSendOptionsViewOnce';
   static const messageSendOptionsWeekly = 'messageSendOptionsWeekly';
   static const messageSendOptionsWhenOnline = 'messageSendOptionsWhenOnline';
-  static const messageSpecialContentViewResults = 'messageSpecialContentViewResults';
+  static const messageSpecialContentViewResults =
+      'messageSpecialContentViewResults';
   static const momentsShortVideos = 'momentsShortVideos';
   static const networkUsageByMediaType = 'networkUsageByMediaType';
   static const networkUsageCallDuration = 'networkUsageCallDuration';
   static const networkUsageNetworkUsage = 'networkUsageNetworkUsage';
-  static const networkUsageNoNetworkUsageRecorded = 'networkUsageNoNetworkUsageRecorded';
+  static const networkUsageNoNetworkUsageRecorded =
+      'networkUsageNoNetworkUsageRecorded';
   static const networkUsageReceived = 'networkUsageReceived';
   static const networkUsageReset = 'networkUsageReset';
-  static const networkUsageResetNetworkStatistics = 'networkUsageResetNetworkStatistics';
-  static const pollComposerClosePollAutomatically = 'pollComposerClosePollAutomatically';
+  static const networkUsageResetNetworkStatistics =
+      'networkUsageResetNetworkStatistics';
+  static const pollComposerClosePollAutomatically =
+      'pollComposerClosePollAutomatically';
   static const pollResultsFilterVoters = 'pollResultsFilterVoters';
   static const pollResultsPollResults = 'pollResultsPollResults';
-  static const profileContactManagementAddContact = 'profileContactManagementAddContact';
-  static const profileContactManagementBirthdateSuggestionSent = 'profileContactManagementBirthdateSuggestionSent';
-  static const profileContactManagementContactAddedValue1 = 'profileContactManagementContactAddedValue1';
-  static const profileContactManagementContactDetails = 'profileContactManagementContactDetails';
-  static const profileContactManagementContactDetailsSubtitle = 'profileContactManagementContactDetailsSubtitle';
-  static const profileContactManagementContactListSection = 'profileContactManagementContactListSection';
-  static const profileContactManagementContactNote = 'profileContactManagementContactNote';
-  static const profileContactManagementContactRemovedValue1 = 'profileContactManagementContactRemovedValue1';
-  static const profileContactManagementContactSection = 'profileContactManagementContactSection';
-  static const profileContactManagementContactUpdated = 'profileContactManagementContactUpdated';
+  static const profileContactManagementAddContact =
+      'profileContactManagementAddContact';
+  static const profileContactManagementBirthdateSuggestionSent =
+      'profileContactManagementBirthdateSuggestionSent';
+  static const profileContactManagementContactAddedValue1 =
+      'profileContactManagementContactAddedValue1';
+  static const profileContactManagementContactDetails =
+      'profileContactManagementContactDetails';
+  static const profileContactManagementContactDetailsSubtitle =
+      'profileContactManagementContactDetailsSubtitle';
+  static const profileContactManagementContactListSection =
+      'profileContactManagementContactListSection';
+  static const profileContactManagementContactNote =
+      'profileContactManagementContactNote';
+  static const profileContactManagementContactRemovedValue1 =
+      'profileContactManagementContactRemovedValue1';
+  static const profileContactManagementContactSection =
+      'profileContactManagementContactSection';
+  static const profileContactManagementContactUpdated =
+      'profileContactManagementContactUpdated';
   static const profileContactManagementDay = 'profileContactManagementDay';
-  static const profileContactManagementDeleteFromContacts = 'profileContactManagementDeleteFromContacts';
-  static const profileContactManagementEditContact = 'profileContactManagementEditContact';
+  static const profileContactManagementDeleteFromContacts =
+      'profileContactManagementDeleteFromContacts';
+  static const profileContactManagementEditContact =
+      'profileContactManagementEditContact';
   static const profileContactManagementMonth = 'profileContactManagementMonth';
-  static const profileContactManagementNoteRemoved = 'profileContactManagementNoteRemoved';
-  static const profileContactManagementNoteSaved = 'profileContactManagementNoteSaved';
-  static const profileContactManagementNoteVisibleOnly = 'profileContactManagementNoteVisibleOnly';
-  static const profileContactManagementOnlyYouCanSeeIt = 'profileContactManagementOnlyYouCanSeeIt';
-  static const profileContactManagementPersonalPhotoDescription = 'profileContactManagementPersonalPhotoDescription';
-  static const profileContactManagementPersonalPhotoRemoved = 'profileContactManagementPersonalPhotoRemoved';
-  static const profileContactManagementPersonalPhotoUpdated = 'profileContactManagementPersonalPhotoUpdated';
-  static const profileContactManagementPhoneShared = 'profileContactManagementPhoneShared';
-  static const profileContactManagementPhotoCurrent = 'profileContactManagementPhotoCurrent';
-  static const profileContactManagementPhotoPersonal = 'profileContactManagementPhotoPersonal';
-  static const profileContactManagementPhotoPublic = 'profileContactManagementPhotoPublic';
-  static const profileContactManagementPhotoSuggestionSent = 'profileContactManagementPhotoSuggestionSent';
-  static const profileContactManagementPrivacyExceptionSubtitleValue1 = 'profileContactManagementPrivacyExceptionSubtitleValue1';
-  static const profileContactManagementPrivateNote = 'profileContactManagementPrivateNote';
-  static const profileContactManagementProfileSuggestionsSection = 'profileContactManagementProfileSuggestionsSection';
-  static const profileContactManagementRemoveContact = 'profileContactManagementRemoveContact';
-  static const profileContactManagementRemoveContactMessage = 'profileContactManagementRemoveContactMessage';
-  static const profileContactManagementRemoveContactRow = 'profileContactManagementRemoveContactRow';
-  static const profileContactManagementRemovePersonalPhoto = 'profileContactManagementRemovePersonalPhoto';
-  static const profileContactManagementReturnOriginalPhotoValue1 = 'profileContactManagementReturnOriginalPhotoValue1';
-  static const profileContactManagementSetPersonalPhotoValue1 = 'profileContactManagementSetPersonalPhotoValue1';
-  static const profileContactManagementSharePhone = 'profileContactManagementSharePhone';
-  static const profileContactManagementSharePhoneMessage = 'profileContactManagementSharePhoneMessage';
-  static const profileContactManagementSharePhonePrivacyExceptionValue1 = 'profileContactManagementSharePhonePrivacyExceptionValue1';
-  static const profileContactManagementShareYourPhoneNumber = 'profileContactManagementShareYourPhoneNumber';
-  static const profileContactManagementSuggestBirthdate = 'profileContactManagementSuggestBirthdate';
-  static const profileContactManagementSuggestBirthdateDescriptionValue1 = 'profileContactManagementSuggestBirthdateDescriptionValue1';
-  static const profileContactManagementSuggestProfilePhotoDescriptionValue1 = 'profileContactManagementSuggestProfilePhotoDescriptionValue1';
-  static const profileContactManagementSuggestProfilePhotoValue1 = 'profileContactManagementSuggestProfilePhotoValue1';
+  static const profileContactManagementNoteRemoved =
+      'profileContactManagementNoteRemoved';
+  static const profileContactManagementNoteSaved =
+      'profileContactManagementNoteSaved';
+  static const profileContactManagementNoteVisibleOnly =
+      'profileContactManagementNoteVisibleOnly';
+  static const profileContactManagementOnlyYouCanSeeIt =
+      'profileContactManagementOnlyYouCanSeeIt';
+  static const profileContactManagementPersonalPhotoDescription =
+      'profileContactManagementPersonalPhotoDescription';
+  static const profileContactManagementPersonalPhotoRemoved =
+      'profileContactManagementPersonalPhotoRemoved';
+  static const profileContactManagementPersonalPhotoUpdated =
+      'profileContactManagementPersonalPhotoUpdated';
+  static const profileContactManagementPhoneShared =
+      'profileContactManagementPhoneShared';
+  static const profileContactManagementPhotoCurrent =
+      'profileContactManagementPhotoCurrent';
+  static const profileContactManagementPhotoPersonal =
+      'profileContactManagementPhotoPersonal';
+  static const profileContactManagementPhotoPublic =
+      'profileContactManagementPhotoPublic';
+  static const profileContactManagementPhotoSuggestionSent =
+      'profileContactManagementPhotoSuggestionSent';
+  static const profileContactManagementPrivacyExceptionSubtitleValue1 =
+      'profileContactManagementPrivacyExceptionSubtitleValue1';
+  static const profileContactManagementPrivateNote =
+      'profileContactManagementPrivateNote';
+  static const profileContactManagementProfileSuggestionsSection =
+      'profileContactManagementProfileSuggestionsSection';
+  static const profileContactManagementRemoveContact =
+      'profileContactManagementRemoveContact';
+  static const profileContactManagementRemoveContactMessage =
+      'profileContactManagementRemoveContactMessage';
+  static const profileContactManagementRemoveContactRow =
+      'profileContactManagementRemoveContactRow';
+  static const profileContactManagementRemovePersonalPhoto =
+      'profileContactManagementRemovePersonalPhoto';
+  static const profileContactManagementReturnOriginalPhotoValue1 =
+      'profileContactManagementReturnOriginalPhotoValue1';
+  static const profileContactManagementSetPersonalPhotoValue1 =
+      'profileContactManagementSetPersonalPhotoValue1';
+  static const profileContactManagementSharePhone =
+      'profileContactManagementSharePhone';
+  static const profileContactManagementSharePhoneMessage =
+      'profileContactManagementSharePhoneMessage';
+  static const profileContactManagementSharePhonePrivacyExceptionValue1 =
+      'profileContactManagementSharePhonePrivacyExceptionValue1';
+  static const profileContactManagementShareYourPhoneNumber =
+      'profileContactManagementShareYourPhoneNumber';
+  static const profileContactManagementSuggestBirthdate =
+      'profileContactManagementSuggestBirthdate';
+  static const profileContactManagementSuggestBirthdateDescriptionValue1 =
+      'profileContactManagementSuggestBirthdateDescriptionValue1';
+  static const profileContactManagementSuggestProfilePhotoDescriptionValue1 =
+      'profileContactManagementSuggestProfilePhotoDescriptionValue1';
+  static const profileContactManagementSuggestProfilePhotoValue1 =
+      'profileContactManagementSuggestProfilePhotoValue1';
   static const profileContactManagementTitle = 'profileContactManagementTitle';
   static const profileContactManagementYear = 'profileContactManagementYear';
-  static const profilePhotoManagementNoProfilePhotosYet = 'profilePhotoManagementNoProfilePhotosYet';
-  static const profilePhotoManagementPhotoHistory = 'profilePhotoManagementPhotoHistory';
-  static const profilePhotoManagementProfilePhotos = 'profilePhotoManagementProfilePhotos';
-  static const profilePhotoManagementRefreshProfilePhotos = 'profilePhotoManagementRefreshProfilePhotos';
+  static const profilePhotoManagementNoProfilePhotosYet =
+      'profilePhotoManagementNoProfilePhotosYet';
+  static const profilePhotoManagementPhotoHistory =
+      'profilePhotoManagementPhotoHistory';
+  static const profilePhotoManagementProfilePhotos =
+      'profilePhotoManagementProfilePhotos';
+  static const profilePhotoManagementRefreshProfilePhotos =
+      'profilePhotoManagementRefreshProfilePhotos';
   static const publicDiscoveryDiscover = 'publicDiscoveryDiscover';
   static const publicDiscoveryLoadMore = 'publicDiscoveryLoadMore';
-  static const publicDiscoveryPaidPublicSearch = 'publicDiscoveryPaidPublicSearch';
-  static const savedMessagesRefreshSavedMessages = 'savedMessagesRefreshSavedMessages';
-  static const savedMessagesSearchSavedMessages = 'savedMessagesSearchSavedMessages';
+  static const publicDiscoveryPaidPublicSearch =
+      'publicDiscoveryPaidPublicSearch';
+  static const savedMessagesRefreshSavedMessages =
+      'savedMessagesRefreshSavedMessages';
+  static const savedMessagesSearchSavedMessages =
+      'savedMessagesSearchSavedMessages';
   static const savedMessagesTagLabel = 'savedMessagesTagLabel';
   static const savedMessagesTapToRetry = 'savedMessagesTapToRetry';
-  static const scheduledMessagesDeleteScheduledMessage = 'scheduledMessagesDeleteScheduledMessage';
-  static const scheduledMessagesEditScheduledMessage = 'scheduledMessagesEditScheduledMessage';
-  static const scheduledMessagesLongPressTheSendButtonToScheduleA = 'scheduledMessagesLongPressTheSendButtonToScheduleA';
-  static const scheduledMessagesNoScheduledMessages = 'scheduledMessagesNoScheduledMessages';
-  static const scheduledMessagesRefreshScheduledMessages = 'scheduledMessagesRefreshScheduledMessages';
+  static const scheduledMessagesDeleteScheduledMessage =
+      'scheduledMessagesDeleteScheduledMessage';
+  static const scheduledMessagesEditScheduledMessage =
+      'scheduledMessagesEditScheduledMessage';
+  static const scheduledMessagesLongPressTheSendButtonToScheduleA =
+      'scheduledMessagesLongPressTheSendButtonToScheduleA';
+  static const scheduledMessagesNoScheduledMessages =
+      'scheduledMessagesNoScheduledMessages';
+  static const scheduledMessagesRefreshScheduledMessages =
+      'scheduledMessagesRefreshScheduledMessages';
   static const shortVideoAdjustDuration = 'shortVideoAdjustDuration';
-  static const shortVideoChooseAShortVideoChat = 'shortVideoChooseAShortVideoChat';
-  static const shortVideoMaximumShortVideoDuration = 'shortVideoMaximumShortVideoDuration';
-  static const shortVideoMaximumAcceptedDuration = 'shortVideoMaximumAcceptedDuration';
+  static const shortVideoChooseAShortVideoChat =
+      'shortVideoChooseAShortVideoChat';
+  static const shortVideoMaximumShortVideoDuration =
+      'shortVideoMaximumShortVideoDuration';
+  static const shortVideoMaximumAcceptedDuration =
+      'shortVideoMaximumAcceptedDuration';
   static const shortVideoMinutesSeconds = 'shortVideoMinutesSeconds';
-  static const shortVideoNoChatsMatchingDuration = 'shortVideoNoChatsMatchingDuration';
-  static const shortVideoNoShortVideosMatchTheDuration = 'shortVideoNoShortVideosMatchTheDuration';
-  static const storageUsageClearCacheForThisChat = 'storageUsageClearCacheForThisChat';
+  static const shortVideoNoChatsMatchingDuration =
+      'shortVideoNoChatsMatchingDuration';
+  static const shortVideoNoShortVideosMatchTheDuration =
+      'shortVideoNoShortVideosMatchTheDuration';
+  static const storageUsageClearCacheForThisChat =
+      'storageUsageClearCacheForThisChat';
   static const storageUsageClearCachedMedia = 'storageUsageClearCachedMedia';
   static const storageUsageKeepMedia = 'storageUsageKeepMedia';
   static const storageUsageKeepMedia1Month = 'storageUsageKeepMedia1Month';
@@ -3853,14 +4538,19 @@ abstract final class AppStringKeys {
   static const storageUsageNoCachedChatMedia = 'storageUsageNoCachedChatMedia';
   static const storageUsageStorageByChat = 'storageUsageStorageByChat';
   static const storageUsageStorageUsage = 'storageUsageStorageUsage';
-  static const storageDashboardManagedStorage = 'storageDashboardManagedStorage';
-  static const storageDashboardManagedDescription = 'storageDashboardManagedDescription';
+  static const storageDashboardManagedStorage =
+      'storageDashboardManagedStorage';
+  static const storageDashboardManagedDescription =
+      'storageDashboardManagedDescription';
   static const storageDashboardChatsFiles = 'storageDashboardChatsFiles';
-  static const storageDashboardChatsFilesDescription = 'storageDashboardChatsFilesDescription';
+  static const storageDashboardChatsFilesDescription =
+      'storageDashboardChatsFilesDescription';
   static const storageDashboardCache = 'storageDashboardCache';
-  static const storageDashboardCacheDescription = 'storageDashboardCacheDescription';
+  static const storageDashboardCacheDescription =
+      'storageDashboardCacheDescription';
   static const storageDashboardOtherData = 'storageDashboardOtherData';
-  static const storageDashboardOtherDescription = 'storageDashboardOtherDescription';
+  static const storageDashboardOtherDescription =
+      'storageDashboardOtherDescription';
   static const storageDashboardDatabase = 'storageDashboardDatabase';
   static const storageDashboardLanguagePacks = 'storageDashboardLanguagePacks';
   static const storageDashboardLogs = 'storageDashboardLogs';
@@ -3872,7 +4562,8 @@ abstract final class AppStringKeys {
   static const storageManagerSortName = 'storageManagerSortName';
   static const storageManagerClearSelected = 'storageManagerClearSelected';
   static const storageManagerSelectedCount = 'storageManagerSelectedCount';
-  static const storageManagerClearSelectedConfirm = 'storageManagerClearSelectedConfirm';
+  static const storageManagerClearSelectedConfirm =
+      'storageManagerClearSelectedConfirm';
   static const storageManagerNothingSelected = 'storageManagerNothingSelected';
   static const storageClearSafeDescription = 'storageClearSafeDescription';
   static const storageLoadFailed = 'storageLoadFailed';
@@ -3883,61 +4574,87 @@ abstract final class AppStringKeys {
   static const storageTypeDocuments = 'storageTypeDocuments';
   static const storageTypeStickers = 'storageTypeStickers';
   static const storageTypeOther = 'storageTypeOther';
-  static const storyAreaEditorArrangeStoryAreas = 'storyAreaEditorArrangeStoryAreas';
-  static const storyAreaEditorDragToMovePinchToResizeTwistTo = 'storyAreaEditorDragToMovePinchToResizeTwistTo';
-  static const storyAuthoringChooseAGroupOrChannel = 'storyAuthoringChooseAGroupOrChannel';
+  static const storyAreaEditorArrangeStoryAreas =
+      'storyAreaEditorArrangeStoryAreas';
+  static const storyAreaEditorDragToMovePinchToResizeTwistTo =
+      'storyAreaEditorDragToMovePinchToResizeTwistTo';
+  static const storyAuthoringChooseAGroupOrChannel =
+      'storyAuthoringChooseAGroupOrChannel';
   static const storyAuthoringChooseViewer = 'storyAuthoringChooseViewer';
   static const storyAuthoringCoverFrame = 'storyAuthoringCoverFrame';
-  static const storyAuthoringNoRecentMessages = 'storyAuthoringNoRecentMessages';
+  static const storyAuthoringNoRecentMessages =
+      'storyAuthoringNoRecentMessages';
   static const storyAuthoringStoryLink = 'storyAuthoringStoryLink';
   static const storyCameraAutomaticFlash = 'storyCameraAutomaticFlash';
   static const storyCameraOpenGallery = 'storyCameraOpenGallery';
-  static const storyManagementAllowViewerMessages = 'storyManagementAllowViewerMessages';
-  static const storyManagementDeleteThisStory = 'storyManagementDeleteThisStory';
-  static const storyManagementDeleteThisStoryAlbum = 'storyManagementDeleteThisStoryAlbum';
-  static const storyManagementLiveStoriesUseRTMPInThisBuildStart = 'storyManagementLiveStoriesUseRTMPInThisBuildStart';
+  static const storyManagementAllowViewerMessages =
+      'storyManagementAllowViewerMessages';
+  static const storyManagementDeleteThisStory =
+      'storyManagementDeleteThisStory';
+  static const storyManagementDeleteThisStoryAlbum =
+      'storyManagementDeleteThisStoryAlbum';
+  static const storyManagementLiveStoriesUseRTMPInThisBuildStart =
+      'storyManagementLiveStoriesUseRTMPInThisBuildStart';
   static const storyManagementLiveStory = 'storyManagementLiveStory';
-  static const storyManagementNoManageableStories = 'storyManagementNoManageableStories';
-  static const storyManagementProtectFromScreenshots = 'storyManagementProtectFromScreenshots';
-  static const storyManagementReplaceStreamKey = 'storyManagementReplaceStreamKey';
+  static const storyManagementNoManageableStories =
+      'storyManagementNoManageableStories';
+  static const storyManagementProtectFromScreenshots =
+      'storyManagementProtectFromScreenshots';
+  static const storyManagementReplaceStreamKey =
+      'storyManagementReplaceStreamKey';
   static const storyManagementSaveOrder = 'storyManagementSaveOrder';
-  static const storyManagementStarsPerMessage = 'storyManagementStarsPerMessage';
-  static const storyManagementStarsPerViewerMessage = 'storyManagementStarsPerViewerMessage';
+  static const storyManagementStarsPerMessage =
+      'storyManagementStarsPerMessage';
+  static const storyManagementStarsPerViewerMessage =
+      'storyManagementStarsPerViewerMessage';
   static const storyManagementStreamKey = 'storyManagementStreamKey';
   static const storyUiComponentsWorking = 'storyUiComponentsWorking';
   static const storyViewerMute = 'storyViewerMute';
-  static const storyViewerNoViewerIdentitiesAreAvailable = 'storyViewerNoViewerIdentitiesAreAvailable';
+  static const storyViewerNoViewerIdentitiesAreAvailable =
+      'storyViewerNoViewerIdentitiesAreAvailable';
   static const storyViewerReport = 'storyViewerReport';
   static const storyViewerShare = 'storyViewerShare';
   static const storyViewerStealth = 'storyViewerStealth';
   static const storyViewerViewed = 'storyViewerViewed';
   static const storyViewerViewers = 'storyViewerViewers';
-  static const storyViewerViewersAndInteractions = 'storyViewerViewersAndInteractions';
-  static const telegramAiEditorAIWritingStyles = 'telegramAiEditorAIWritingStyles';
+  static const storyViewerViewersAndInteractions =
+      'storyViewerViewersAndInteractions';
+  static const telegramAiEditorAIWritingStyles =
+      'telegramAiEditorAIWritingStyles';
   static const telegramAiEditorAddEmoji = 'telegramAiEditorAddEmoji';
-  static const telegramAiEditorCannotBeUndone = 'telegramAiEditorCannotBeUndone';
-  static const telegramAiEditorChooseLanguage = 'telegramAiEditorChooseLanguage';
+  static const telegramAiEditorCannotBeUndone =
+      'telegramAiEditorCannotBeUndone';
+  static const telegramAiEditorChooseLanguage =
+      'telegramAiEditorChooseLanguage';
   static const telegramAiEditorCreateStyle = 'telegramAiEditorCreateStyle';
   static const telegramAiEditorCustomStyle = 'telegramAiEditorCustomStyle';
   static const telegramAiEditorDeleteStyle = 'telegramAiEditorDeleteStyle';
   static const telegramAiEditorEditStyle = 'telegramAiEditorEditStyle';
   static const telegramAiEditorFix = 'telegramAiEditorFix';
-  static const telegramAiEditorGeneratePrivatelyWithTelegram = 'telegramAiEditorGeneratePrivatelyWithTelegram';
-  static const telegramAiEditorManageCustomStyles = 'telegramAiEditorManageCustomStyles';
+  static const telegramAiEditorGeneratePrivatelyWithTelegram =
+      'telegramAiEditorGeneratePrivatelyWithTelegram';
+  static const telegramAiEditorManageCustomStyles =
+      'telegramAiEditorManageCustomStyles';
   static const telegramAiEditorKeepStyle = 'telegramAiEditorKeepStyle';
-  static const telegramAiEditorNoAIWritingStylesAreCurrentlyAvailable = 'telegramAiEditorNoAIWritingStylesAreCurrentlyAvailable';
-  static const telegramAiEditorPasteAStyleNameFromALink = 'telegramAiEditorPasteAStyleNameFromALink';
-  static const telegramAiEditorProofreadAndFixMistakes = 'telegramAiEditorProofreadAndFixMistakes';
+  static const telegramAiEditorNoAIWritingStylesAreCurrentlyAvailable =
+      'telegramAiEditorNoAIWritingStylesAreCurrentlyAvailable';
+  static const telegramAiEditorPasteAStyleNameFromALink =
+      'telegramAiEditorPasteAStyleNameFromALink';
+  static const telegramAiEditorProofreadAndFixMistakes =
+      'telegramAiEditorProofreadAndFixMistakes';
   static const telegramAiEditorOriginal = 'telegramAiEditorOriginal';
   static const telegramAiEditorResult = 'telegramAiEditorResult';
   static const telegramAiEditorRewrite = 'telegramAiEditorRewrite';
   static const telegramAiEditorRewriteTitle = 'telegramAiEditorRewriteTitle';
   static const telegramAiEditorSelectStyle = 'telegramAiEditorSelectStyle';
-  static const telegramAiEditorShowMeAsCreator = 'telegramAiEditorShowMeAsCreator';
+  static const telegramAiEditorShowMeAsCreator =
+      'telegramAiEditorShowMeAsCreator';
   static const telegramAiEditorStylePrompt = 'telegramAiEditorStylePrompt';
   static const telegramAiEditorStyle = 'telegramAiEditorStyle';
-  static const telegramAiEditorTelegramAIEditor = 'telegramAiEditorTelegramAIEditor';
-  static const telegramAiEditorTelegramProcessesAIEditorRequestsThroughCocoon = 'telegramAiEditorTelegramProcessesAIEditorRequestsThroughCocoon';
+  static const telegramAiEditorTelegramAIEditor =
+      'telegramAiEditorTelegramAIEditor';
+  static const telegramAiEditorTelegramProcessesAIEditorRequestsThroughCocoon =
+      'telegramAiEditorTelegramProcessesAIEditorRequestsThroughCocoon';
   static const telegramAiEditorWritingStyle = 'telegramAiEditorWritingStyle';
   static const telegramAiEditorTelegramStyle = 'telegramAiEditorTelegramStyle';
   static const telegramAiEditorToLanguage = 'telegramAiEditorToLanguage';
@@ -3946,41 +4663,68 @@ abstract final class AppStringKeys {
   static const telegramAiDailyLimitReached = 'telegramAiDailyLimitReached';
   static const telegramAiIncreaseLimit = 'telegramAiIncreaseLimit';
   static const telegramAiIncreaseLimitValue = 'telegramAiIncreaseLimitValue';
-  static const telegramInvoiceCheckoutAddressLine2 = 'telegramInvoiceCheckoutAddressLine2';
-  static const telegramInvoiceCheckoutBillingCountryCode = 'telegramInvoiceCheckoutBillingCountryCode';
-  static const telegramInvoiceCheckoutBillingPostalCode = 'telegramInvoiceCheckoutBillingPostalCode';
-  static const telegramInvoiceCheckoutCardDetails = 'telegramInvoiceCheckoutCardDetails';
-  static const telegramInvoiceCheckoutCardNumber = 'telegramInvoiceCheckoutCardNumber';
-  static const telegramInvoiceCheckoutCardholderName = 'telegramInvoiceCheckoutCardholderName';
-  static const telegramInvoiceCheckoutCheckout = 'telegramInvoiceCheckoutCheckout';
+  static const telegramInvoiceCheckoutAddressLine2 =
+      'telegramInvoiceCheckoutAddressLine2';
+  static const telegramInvoiceCheckoutBillingCountryCode =
+      'telegramInvoiceCheckoutBillingCountryCode';
+  static const telegramInvoiceCheckoutBillingPostalCode =
+      'telegramInvoiceCheckoutBillingPostalCode';
+  static const telegramInvoiceCheckoutCardDetails =
+      'telegramInvoiceCheckoutCardDetails';
+  static const telegramInvoiceCheckoutCardNumber =
+      'telegramInvoiceCheckoutCardNumber';
+  static const telegramInvoiceCheckoutCardholderName =
+      'telegramInvoiceCheckoutCardholderName';
+  static const telegramInvoiceCheckoutCheckout =
+      'telegramInvoiceCheckoutCheckout';
   static const telegramInvoiceCheckoutCity = 'telegramInvoiceCheckoutCity';
-  static const telegramInvoiceCheckoutConfirmPayment = 'telegramInvoiceCheckoutConfirmPayment';
-  static const telegramInvoiceCheckoutCountryCode = 'telegramInvoiceCheckoutCountryCode';
-  static const telegramInvoiceCheckoutCreditOrDebitCard = 'telegramInvoiceCheckoutCreditOrDebitCard';
+  static const telegramInvoiceCheckoutConfirmPayment =
+      'telegramInvoiceCheckoutConfirmPayment';
+  static const telegramInvoiceCheckoutCountryCode =
+      'telegramInvoiceCheckoutCountryCode';
+  static const telegramInvoiceCheckoutCreditOrDebitCard =
+      'telegramInvoiceCheckoutCreditOrDebitCard';
   static const telegramInvoiceCheckoutEmail = 'telegramInvoiceCheckoutEmail';
-  static const telegramInvoiceCheckoutEnterYourTelegramPasswordToUseTheSaved = 'telegramInvoiceCheckoutEnterYourTelegramPasswordToUseTheSaved';
-  static const telegramInvoiceCheckoutIAcceptRecurringPaymentTerms = 'telegramInvoiceCheckoutIAcceptRecurringPaymentTerms';
-  static const telegramInvoiceCheckoutIAcceptThePaymentTerms = 'telegramInvoiceCheckoutIAcceptThePaymentTerms';
+  static const telegramInvoiceCheckoutEnterYourTelegramPasswordToUseTheSaved =
+      'telegramInvoiceCheckoutEnterYourTelegramPasswordToUseTheSaved';
+  static const telegramInvoiceCheckoutIAcceptRecurringPaymentTerms =
+      'telegramInvoiceCheckoutIAcceptRecurringPaymentTerms';
+  static const telegramInvoiceCheckoutIAcceptThePaymentTerms =
+      'telegramInvoiceCheckoutIAcceptThePaymentTerms';
   static const telegramInvoiceCheckoutPay = 'telegramInvoiceCheckoutPay';
-  static const telegramInvoiceCheckoutPaymentDetails = 'telegramInvoiceCheckoutPaymentDetails';
-  static const telegramInvoiceCheckoutPaymentDetailsAreSentDirectlyToTheSelected = 'telegramInvoiceCheckoutPaymentDetailsAreSentDirectlyToTheSelected';
-  static const telegramInvoiceCheckoutPaymentProvider = 'telegramInvoiceCheckoutPaymentProvider';
-  static const telegramInvoiceCheckoutPostalCode = 'telegramInvoiceCheckoutPostalCode';
-  static const telegramInvoiceCheckoutSaveOrderInformation = 'telegramInvoiceCheckoutSaveOrderInformation';
-  static const telegramInvoiceCheckoutSaveThisPaymentMethod = 'telegramInvoiceCheckoutSaveThisPaymentMethod';
-  static const telegramInvoiceCheckoutSecurityCode = 'telegramInvoiceCheckoutSecurityCode';
-  static const telegramInvoiceCheckoutStateOrRegion = 'telegramInvoiceCheckoutStateOrRegion';
-  static const telegramInvoiceCheckoutStreetAddress = 'telegramInvoiceCheckoutStreetAddress';
-  static const telegramInvoiceCheckoutVerifyPayment = 'telegramInvoiceCheckoutVerifyPayment';
-  static const telegramMiniAppChangesThatYouMadeMayNotBeSaved = 'telegramMiniAppChangesThatYouMadeMayNotBeSaved';
-  static const telegramMiniAppMiniAppSettings = 'telegramMiniAppMiniAppSettings';
+  static const telegramInvoiceCheckoutPaymentDetails =
+      'telegramInvoiceCheckoutPaymentDetails';
+  static const telegramInvoiceCheckoutPaymentDetailsAreSentDirectlyToTheSelected =
+      'telegramInvoiceCheckoutPaymentDetailsAreSentDirectlyToTheSelected';
+  static const telegramInvoiceCheckoutPaymentProvider =
+      'telegramInvoiceCheckoutPaymentProvider';
+  static const telegramInvoiceCheckoutPostalCode =
+      'telegramInvoiceCheckoutPostalCode';
+  static const telegramInvoiceCheckoutSaveOrderInformation =
+      'telegramInvoiceCheckoutSaveOrderInformation';
+  static const telegramInvoiceCheckoutSaveThisPaymentMethod =
+      'telegramInvoiceCheckoutSaveThisPaymentMethod';
+  static const telegramInvoiceCheckoutSecurityCode =
+      'telegramInvoiceCheckoutSecurityCode';
+  static const telegramInvoiceCheckoutStateOrRegion =
+      'telegramInvoiceCheckoutStateOrRegion';
+  static const telegramInvoiceCheckoutStreetAddress =
+      'telegramInvoiceCheckoutStreetAddress';
+  static const telegramInvoiceCheckoutVerifyPayment =
+      'telegramInvoiceCheckoutVerifyPayment';
+  static const telegramMiniAppChangesThatYouMadeMayNotBeSaved =
+      'telegramMiniAppChangesThatYouMadeMayNotBeSaved';
+  static const telegramMiniAppMiniAppSettings =
+      'telegramMiniAppMiniAppSettings';
   static const telegramStorePurchaseRetry = 'telegramStorePurchaseRetry';
-  static const telegramStorePurchaseTelegramDidNotReturnAnAppStoreProduct = 'telegramStorePurchaseTelegramDidNotReturnAnAppStoreProduct';
+  static const telegramStorePurchaseTelegramDidNotReturnAnAppStoreProduct =
+      'telegramStorePurchaseTelegramDidNotReturnAnAppStoreProduct';
   static const videoDebuggerBufferHealth = 'videoDebuggerBufferHealth';
   static const videoDebuggerCache = 'videoDebuggerCache';
   static const videoDebuggerChunkDescription = 'videoDebuggerChunkDescription';
   static const videoDebuggerConnectionSpeed = 'videoDebuggerConnectionSpeed';
-  static const videoDebuggerCurrentOptimalResolution = 'videoDebuggerCurrentOptimalResolution';
+  static const videoDebuggerCurrentOptimalResolution =
+      'videoDebuggerCurrentOptimalResolution';
   static const videoDebuggerIdle = 'videoDebuggerIdle';
   static const videoDebuggerLastEvent = 'videoDebuggerLastEvent';
   static const videoDebuggerLive = 'videoDebuggerLive';
@@ -3995,162 +4739,289 @@ abstract final class AppStringKeys {
   static const videoDebuggerViewportFrames = 'videoDebuggerViewportFrames';
   static const videoDebuggerVolumeNormalized = 'videoDebuggerVolumeNormalized';
   static const videoDebuggerWaitingForSize = 'videoDebuggerWaitingForSize';
-  static const videoDebuggerWaitingForStreamEvents = 'videoDebuggerWaitingForStreamEvents';
+  static const videoDebuggerWaitingForStreamEvents =
+      'videoDebuggerWaitingForStreamEvents';
   static const videoPlayerAutoplay = 'videoPlayerAutoplay';
   static const videoPlayerExitFullscreen = 'videoPlayerExitFullscreen';
   static const videoPlayerOnDemand = 'videoPlayerOnDemand';
   static const videoPlayerPlaying = 'videoPlayerPlaying';
-  static const videoPlayerSeekBackwardTenSeconds = 'videoPlayerSeekBackwardTenSeconds';
-  static const videoPlayerSeekForwardTenSeconds = 'videoPlayerSeekForwardTenSeconds';
+  static const videoPlayerSeekBackwardTenSeconds =
+      'videoPlayerSeekBackwardTenSeconds';
+  static const videoPlayerSeekForwardTenSeconds =
+      'videoPlayerSeekForwardTenSeconds';
   static const videoPlayerHoldPlaybackSpeed = 'videoPlayerHoldPlaybackSpeed';
   static const videoPlayerStreamInspector = 'videoPlayerStreamInspector';
   static const videoPlayerVideoNumber = 'videoPlayerVideoNumber';
   static const videoPlayerVideoZoom = 'videoPlayerVideoZoom';
   static const videoNotePreviewTrim = 'videoNotePreviewTrim';
   static const videoNotePreviewVideoMessage = 'videoNotePreviewVideoMessage';
-  static const videoNoteRecorderCancelRecording = 'videoNoteRecorderCancelRecording';
+  static const videoNoteRecorderCancelRecording =
+      'videoNoteRecorderCancelRecording';
   static const videoNoteRecorderCloseCamera = 'videoNoteRecorderCloseCamera';
   static const videoNoteRecorderSwitchCamera = 'videoNoteRecorderSwitchCamera';
   static const voiceNotePreviewVoiceMessage = 'voiceNotePreviewVoiceMessage';
-  static const accountSecurityANewCodeWasSent = 'accountSecurityANewCodeWasSent';
-  static const accountSecurityEnterANewPassword = 'accountSecurityEnterANewPassword';
-  static const accountSecurityPasswordRecovered = 'accountSecurityPasswordRecovered';
-  static const accountSecurityPhoneNumberChanged = 'accountSecurityPhoneNumberChanged';
-  static const accountSecurityRecoveryEmailVerified = 'accountSecurityRecoveryEmailVerified';
-  static const accountSecurityTheNewPasswordsDoNotMatch = 'accountSecurityTheNewPasswordsDoNotMatch';
-  static const businessSettingsBusinessHourIntervalsCannotOverlap = 'businessSettingsBusinessHourIntervalsCannotOverlap';
-  static const businessSettingsTelegramPremiumIsRequiredForBusinessTools = 'businessSettingsTelegramPremiumIsRequiredForBusinessTools';
-  static const businessSettingsThisBusinessFeatureIsUnavailableInThisBuild = 'businessSettingsThisBusinessFeatureIsUnavailableInThisBuild';
-  static const businessToolsBotNotFoundValue1 = 'businessToolsBotNotFoundValue1';
-  static const businessToolsChooseAPrivateChat = 'businessToolsChooseAPrivateChat';
-  static const businessToolsCouldNotAddMessageValue1 = 'businessToolsCouldNotAddMessageValue1';
-  static const businessToolsCouldNotConnectBotValue1 = 'businessToolsCouldNotConnectBotValue1';
-  static const businessToolsCouldNotDeleteMessageValue1 = 'businessToolsCouldNotDeleteMessageValue1';
-  static const businessToolsCouldNotDeleteQuickReplyValue1 = 'businessToolsCouldNotDeleteQuickReplyValue1';
-  static const businessToolsCouldNotDisconnectBotValue1 = 'businessToolsCouldNotDisconnectBotValue1';
-  static const businessToolsCouldNotEditMessageValue1 = 'businessToolsCouldNotEditMessageValue1';
-  static const businessToolsCouldNotLoadAutomationValue1 = 'businessToolsCouldNotLoadAutomationValue1';
-  static const businessToolsCouldNotLoadConnectedBotValue1 = 'businessToolsCouldNotLoadConnectedBotValue1';
-  static const businessToolsCouldNotLoadMessagesValue1 = 'businessToolsCouldNotLoadMessagesValue1';
-  static const businessToolsCouldNotLoadQuickRepliesValue1 = 'businessToolsCouldNotLoadQuickRepliesValue1';
-  static const businessToolsCouldNotRemoveBotValue1 = 'businessToolsCouldNotRemoveBotValue1';
-  static const businessToolsCouldNotReorderQuickRepliesValue1 = 'businessToolsCouldNotReorderQuickRepliesValue1';
-  static const businessToolsCouldNotSaveAwayMessageValue1 = 'businessToolsCouldNotSaveAwayMessageValue1';
-  static const businessToolsCouldNotSaveGreetingValue1 = 'businessToolsCouldNotSaveGreetingValue1';
-  static const businessToolsCouldNotSaveQuickReplyValue1 = 'businessToolsCouldNotSaveQuickReplyValue1';
-  static const businessToolsCouldNotSendQuickReplyValue1 = 'businessToolsCouldNotSendQuickReplyValue1';
-  static const businessToolsCouldNotUpdateBotValue1 = 'businessToolsCouldNotUpdateBotValue1';
-  static const businessToolsCreateAndSelectAQuickReplyFirst = 'businessToolsCreateAndSelectAQuickReplyFirst';
-  static const businessToolsEnterAShortcutNameAndMessage = 'businessToolsEnterAShortcutNameAndMessage';
-  static const businessToolsEnterAShortcutNameFirst = 'businessToolsEnterAShortcutNameFirst';
-  static const businessToolsTheEndTimeMustBeAfterTheStart = 'businessToolsTheEndTimeMustBeAfterTheStart';
-  static const businessToolsThisMediaReplyKeepsItsOriginalMediaType = 'businessToolsThisMediaReplyKeepsItsOriginalMediaType';
-  static const chatAdministratorEditCouldnTTransferOwnershipCheckThePassword = 'chatAdministratorEditCouldnTTransferOwnershipCheckThePassword';
-  static const chatFolderManagementCouldnTChangeFolderTagsValue1 = 'chatFolderManagementCouldnTChangeFolderTagsValue1';
-  static const chatFolderManagementCouldnTCreateFolderValue1 = 'chatFolderManagementCouldnTCreateFolderValue1';
-  static const chatFolderManagementCouldnTDeleteFolderValue1 = 'chatFolderManagementCouldnTDeleteFolderValue1';
-  static const chatFolderManagementCouldnTDeleteInviteLinkValue1 = 'chatFolderManagementCouldnTDeleteInviteLinkValue1';
-  static const chatFolderManagementCouldnTLoadChatFoldersValue1 = 'chatFolderManagementCouldnTLoadChatFoldersValue1';
-  static const chatFolderManagementCouldnTLoadShareableChatsValue1 = 'chatFolderManagementCouldnTLoadShareableChatsValue1';
-  static const chatFolderManagementCouldnTMarkAllReadValue1 = 'chatFolderManagementCouldnTMarkAllReadValue1';
-  static const chatFolderManagementCouldnTReorderFoldersValue1 = 'chatFolderManagementCouldnTReorderFoldersValue1';
-  static const chatFolderManagementCouldnTUpdateFolderValue1 = 'chatFolderManagementCouldnTUpdateFolderValue1';
-  static const chatFolderManagementEnableFolderTagsBeforeChoosingAFolderColor = 'chatFolderManagementEnableFolderTagsBeforeChoosingAFolderColor';
-  static const chatFolderManagementFolderNamesMustContain112Characters = 'chatFolderManagementFolderNamesMustContain112Characters';
-  static const chatFolderManagementInviteLinkNamesCanContainUpTo32 = 'chatFolderManagementInviteLinkNamesCanContainUpTo32';
-  static const chatFolderManagementSelectAtLeastOneGroupOrChannel = 'chatFolderManagementSelectAtLeastOneGroupOrChannel';
-  static const chatInputBarAutomationStatusUpdated = 'chatInputBarAutomationStatusUpdated';
+  static const accountSecurityANewCodeWasSent =
+      'accountSecurityANewCodeWasSent';
+  static const accountSecurityEnterANewPassword =
+      'accountSecurityEnterANewPassword';
+  static const accountSecurityPasswordRecovered =
+      'accountSecurityPasswordRecovered';
+  static const accountSecurityPhoneNumberChanged =
+      'accountSecurityPhoneNumberChanged';
+  static const accountSecurityRecoveryEmailVerified =
+      'accountSecurityRecoveryEmailVerified';
+  static const accountSecurityTheNewPasswordsDoNotMatch =
+      'accountSecurityTheNewPasswordsDoNotMatch';
+  static const businessSettingsBusinessHourIntervalsCannotOverlap =
+      'businessSettingsBusinessHourIntervalsCannotOverlap';
+  static const businessSettingsTelegramPremiumIsRequiredForBusinessTools =
+      'businessSettingsTelegramPremiumIsRequiredForBusinessTools';
+  static const businessSettingsThisBusinessFeatureIsUnavailableInThisBuild =
+      'businessSettingsThisBusinessFeatureIsUnavailableInThisBuild';
+  static const businessToolsBotNotFoundValue1 =
+      'businessToolsBotNotFoundValue1';
+  static const businessToolsChooseAPrivateChat =
+      'businessToolsChooseAPrivateChat';
+  static const businessToolsCouldNotAddMessageValue1 =
+      'businessToolsCouldNotAddMessageValue1';
+  static const businessToolsCouldNotConnectBotValue1 =
+      'businessToolsCouldNotConnectBotValue1';
+  static const businessToolsCouldNotDeleteMessageValue1 =
+      'businessToolsCouldNotDeleteMessageValue1';
+  static const businessToolsCouldNotDeleteQuickReplyValue1 =
+      'businessToolsCouldNotDeleteQuickReplyValue1';
+  static const businessToolsCouldNotDisconnectBotValue1 =
+      'businessToolsCouldNotDisconnectBotValue1';
+  static const businessToolsCouldNotEditMessageValue1 =
+      'businessToolsCouldNotEditMessageValue1';
+  static const businessToolsCouldNotLoadAutomationValue1 =
+      'businessToolsCouldNotLoadAutomationValue1';
+  static const businessToolsCouldNotLoadConnectedBotValue1 =
+      'businessToolsCouldNotLoadConnectedBotValue1';
+  static const businessToolsCouldNotLoadMessagesValue1 =
+      'businessToolsCouldNotLoadMessagesValue1';
+  static const businessToolsCouldNotLoadQuickRepliesValue1 =
+      'businessToolsCouldNotLoadQuickRepliesValue1';
+  static const businessToolsCouldNotRemoveBotValue1 =
+      'businessToolsCouldNotRemoveBotValue1';
+  static const businessToolsCouldNotReorderQuickRepliesValue1 =
+      'businessToolsCouldNotReorderQuickRepliesValue1';
+  static const businessToolsCouldNotSaveAwayMessageValue1 =
+      'businessToolsCouldNotSaveAwayMessageValue1';
+  static const businessToolsCouldNotSaveGreetingValue1 =
+      'businessToolsCouldNotSaveGreetingValue1';
+  static const businessToolsCouldNotSaveQuickReplyValue1 =
+      'businessToolsCouldNotSaveQuickReplyValue1';
+  static const businessToolsCouldNotSendQuickReplyValue1 =
+      'businessToolsCouldNotSendQuickReplyValue1';
+  static const businessToolsCouldNotUpdateBotValue1 =
+      'businessToolsCouldNotUpdateBotValue1';
+  static const businessToolsCreateAndSelectAQuickReplyFirst =
+      'businessToolsCreateAndSelectAQuickReplyFirst';
+  static const businessToolsEnterAShortcutNameAndMessage =
+      'businessToolsEnterAShortcutNameAndMessage';
+  static const businessToolsEnterAShortcutNameFirst =
+      'businessToolsEnterAShortcutNameFirst';
+  static const businessToolsTheEndTimeMustBeAfterTheStart =
+      'businessToolsTheEndTimeMustBeAfterTheStart';
+  static const businessToolsThisMediaReplyKeepsItsOriginalMediaType =
+      'businessToolsThisMediaReplyKeepsItsOriginalMediaType';
+  static const chatAdministratorEditCouldnTTransferOwnershipCheckThePassword =
+      'chatAdministratorEditCouldnTTransferOwnershipCheckThePassword';
+  static const chatFolderManagementCouldnTChangeFolderTagsValue1 =
+      'chatFolderManagementCouldnTChangeFolderTagsValue1';
+  static const chatFolderManagementCouldnTCreateFolderValue1 =
+      'chatFolderManagementCouldnTCreateFolderValue1';
+  static const chatFolderManagementCouldnTDeleteFolderValue1 =
+      'chatFolderManagementCouldnTDeleteFolderValue1';
+  static const chatFolderManagementCouldnTDeleteInviteLinkValue1 =
+      'chatFolderManagementCouldnTDeleteInviteLinkValue1';
+  static const chatFolderManagementCouldnTLoadChatFoldersValue1 =
+      'chatFolderManagementCouldnTLoadChatFoldersValue1';
+  static const chatFolderManagementCouldnTLoadShareableChatsValue1 =
+      'chatFolderManagementCouldnTLoadShareableChatsValue1';
+  static const chatFolderManagementCouldnTMarkAllReadValue1 =
+      'chatFolderManagementCouldnTMarkAllReadValue1';
+  static const chatFolderManagementCouldnTReorderFoldersValue1 =
+      'chatFolderManagementCouldnTReorderFoldersValue1';
+  static const chatFolderManagementCouldnTUpdateFolderValue1 =
+      'chatFolderManagementCouldnTUpdateFolderValue1';
+  static const chatFolderManagementEnableFolderTagsBeforeChoosingAFolderColor =
+      'chatFolderManagementEnableFolderTagsBeforeChoosingAFolderColor';
+  static const chatFolderManagementFolderNamesMustContain112Characters =
+      'chatFolderManagementFolderNamesMustContain112Characters';
+  static const chatFolderManagementInviteLinkNamesCanContainUpTo32 =
+      'chatFolderManagementInviteLinkNamesCanContainUpTo32';
+  static const chatFolderManagementSelectAtLeastOneGroupOrChannel =
+      'chatFolderManagementSelectAtLeastOneGroupOrChannel';
+  static const chatInputBarAutomationStatusUpdated =
+      'chatInputBarAutomationStatusUpdated';
   static const chatInputBarBotTopicCreated = 'chatInputBarBotTopicCreated';
-  static const chatInputBarEnterANonNegativeUpdateCount = 'chatInputBarEnterANonNegativeUpdateCount';
-  static const chatInputBarGuestQueryAnswered = 'chatInputBarGuestQueryAnswered';
+  static const chatInputBarEnterANonNegativeUpdateCount =
+      'chatInputBarEnterANonNegativeUpdateCount';
+  static const chatInputBarGuestQueryAnswered =
+      'chatInputBarGuestQueryAnswered';
   static const chatInputBarManagedBotCreated = 'chatInputBarManagedBotCreated';
-  static const groupAdministrationBoostLinkCopied = 'groupAdministrationBoostLinkCopied';
-  static const groupAdministrationCouldnTCreateTopicValue1 = 'groupAdministrationCouldnTCreateTopicValue1';
-  static const groupAdministrationCouldnTDeleteTopicValue1 = 'groupAdministrationCouldnTDeleteTopicValue1';
-  static const groupAdministrationCouldnTEditTopicValue1 = 'groupAdministrationCouldnTEditTopicValue1';
-  static const groupAdministrationCouldnTLinkDiscussionGroupValue1 = 'groupAdministrationCouldnTLinkDiscussionGroupValue1';
-  static const groupAdministrationCouldnTLoadBoostsValue1 = 'groupAdministrationCouldnTLoadBoostsValue1';
-  static const groupAdministrationCouldnTLoadDiscussionGroupsValue1 = 'groupAdministrationCouldnTLoadDiscussionGroupsValue1';
-  static const groupAdministrationCouldnTLoadForumTopicsValue1 = 'groupAdministrationCouldnTLoadForumTopicsValue1';
-  static const groupAdministrationCouldnTLoadInviteAnalyticsValue1 = 'groupAdministrationCouldnTLoadInviteAnalyticsValue1';
-  static const groupAdministrationCouldnTLoadInviteLinksValue1 = 'groupAdministrationCouldnTLoadInviteLinksValue1';
-  static const groupAdministrationCouldnTLoadJoinRequestsValue1 = 'groupAdministrationCouldnTLoadJoinRequestsValue1';
-  static const groupAdministrationCouldnTPinTopicValue1 = 'groupAdministrationCouldnTPinTopicValue1';
-  static const groupAdministrationCouldnTProcessJoinRequestValue1 = 'groupAdministrationCouldnTProcessJoinRequestValue1';
-  static const groupAdministrationCouldnTProcessJoinRequestsValue1 = 'groupAdministrationCouldnTProcessJoinRequestsValue1';
-  static const groupAdministrationCouldnTReorderPinnedTopicsValue1 = 'groupAdministrationCouldnTReorderPinnedTopicsValue1';
-  static const groupAdministrationCouldnTRevokeInviteLinkValue1 = 'groupAdministrationCouldnTRevokeInviteLinkValue1';
-  static const groupAdministrationCouldnTSaveInviteLinkValue1 = 'groupAdministrationCouldnTSaveInviteLinkValue1';
-  static const groupAdministrationCouldnTSaveReactionsValue1 = 'groupAdministrationCouldnTSaveReactionsValue1';
-  static const groupAdministrationInviteLinkCopied = 'groupAdministrationInviteLinkCopied';
-  static const groupAdministrationMemberLimitMustBeBetween0And99999 = 'groupAdministrationMemberLimitMustBeBetween0And99999';
-  static const groupAdministrationStatisticsArenTAvailableValue1 = 'groupAdministrationStatisticsArenTAvailableValue1';
-  static const linkHandlerPremiumGiftsCanBeSentOnlyToPeople = 'linkHandlerPremiumGiftsCanBeSentOnlyToPeople';
-  static const mediaSendPreviewUnableToOpenThisVideo = 'mediaSendPreviewUnableToOpenThisVideo';
-  static const profilePhotoManagementCouldNotDeletePhotoValue1 = 'profilePhotoManagementCouldNotDeletePhotoValue1';
-  static const profilePhotoManagementCouldNotLoadProfilePhotosValue1 = 'profilePhotoManagementCouldNotLoadProfilePhotosValue1';
-  static const profilePhotoManagementCouldNotUpdatePhotoValue1 = 'profilePhotoManagementCouldNotUpdatePhotoValue1';
-  static const savedMessagesCouldnTChangePinnedTopicValue1 = 'savedMessagesCouldnTChangePinnedTopicValue1';
-  static const savedMessagesCouldnTRenameTagValue1 = 'savedMessagesCouldnTRenameTagValue1';
-  static const storyAuthoringGiftsCouldNotBeLoadedValue1 = 'storyAuthoringGiftsCouldNotBeLoadedValue1';
-  static const storyAuthoringNoUpgradedGiftsAreAvailable = 'storyAuthoringNoUpgradedGiftsAreAvailable';
-  static const storyAuthoringThisMessageCannotBeSharedInAStory = 'storyAuthoringThisMessageCannotBeSharedInAStory';
-  static const storyAuthoringValue1ItemsCouldNotBeOpened = 'storyAuthoringValue1ItemsCouldNotBeOpened';
-  static const storyManagementAlbumUpdateFailedValue1 = 'storyManagementAlbumUpdateFailedValue1';
-  static const storyManagementLiveStoryCouldNotStartValue1 = 'storyManagementLiveStoryCouldNotStartValue1';
-  static const storyManagementRTMPURLAndStreamKeyCopied = 'storyManagementRTMPURLAndStreamKeyCopied';
-  static const storyManagementStoryUpdateFailedValue1 = 'storyManagementStoryUpdateFailedValue1';
-  static const storyViewerStealthModeActivated = 'storyViewerStealthModeActivated';
-  static const storyViewerStealthModeIsAlreadyActive = 'storyViewerStealthModeIsAlreadyActive';
-  static const storyViewerStealthModeRequiresTelegramPremium = 'storyViewerStealthModeRequiresTelegramPremium';
-  static const storyViewerUnableToUpdateStoryNotifications = 'storyViewerUnableToUpdateStoryNotifications';
-  static const telegramAiEditorTelegramAIEditorIsUnavailableForThisAccount = 'telegramAiEditorTelegramAIEditorIsUnavailableForThisAccount';
-  static const telegramMiniAppDownloadedToValue1 = 'telegramMiniAppDownloadedToValue1';
-  static const chatFolderManagementValue1ChatsTapToCopy = 'chatFolderManagementValue1ChatsTapToCopy';
+  static const groupAdministrationBoostLinkCopied =
+      'groupAdministrationBoostLinkCopied';
+  static const groupAdministrationCouldnTCreateTopicValue1 =
+      'groupAdministrationCouldnTCreateTopicValue1';
+  static const groupAdministrationCouldnTDeleteTopicValue1 =
+      'groupAdministrationCouldnTDeleteTopicValue1';
+  static const groupAdministrationCouldnTEditTopicValue1 =
+      'groupAdministrationCouldnTEditTopicValue1';
+  static const groupAdministrationCouldnTLinkDiscussionGroupValue1 =
+      'groupAdministrationCouldnTLinkDiscussionGroupValue1';
+  static const groupAdministrationCouldnTLoadBoostsValue1 =
+      'groupAdministrationCouldnTLoadBoostsValue1';
+  static const groupAdministrationCouldnTLoadDiscussionGroupsValue1 =
+      'groupAdministrationCouldnTLoadDiscussionGroupsValue1';
+  static const groupAdministrationCouldnTLoadForumTopicsValue1 =
+      'groupAdministrationCouldnTLoadForumTopicsValue1';
+  static const groupAdministrationCouldnTLoadInviteAnalyticsValue1 =
+      'groupAdministrationCouldnTLoadInviteAnalyticsValue1';
+  static const groupAdministrationCouldnTLoadInviteLinksValue1 =
+      'groupAdministrationCouldnTLoadInviteLinksValue1';
+  static const groupAdministrationCouldnTLoadJoinRequestsValue1 =
+      'groupAdministrationCouldnTLoadJoinRequestsValue1';
+  static const groupAdministrationCouldnTPinTopicValue1 =
+      'groupAdministrationCouldnTPinTopicValue1';
+  static const groupAdministrationCouldnTProcessJoinRequestValue1 =
+      'groupAdministrationCouldnTProcessJoinRequestValue1';
+  static const groupAdministrationCouldnTProcessJoinRequestsValue1 =
+      'groupAdministrationCouldnTProcessJoinRequestsValue1';
+  static const groupAdministrationCouldnTReorderPinnedTopicsValue1 =
+      'groupAdministrationCouldnTReorderPinnedTopicsValue1';
+  static const groupAdministrationCouldnTRevokeInviteLinkValue1 =
+      'groupAdministrationCouldnTRevokeInviteLinkValue1';
+  static const groupAdministrationCouldnTSaveInviteLinkValue1 =
+      'groupAdministrationCouldnTSaveInviteLinkValue1';
+  static const groupAdministrationCouldnTSaveReactionsValue1 =
+      'groupAdministrationCouldnTSaveReactionsValue1';
+  static const groupAdministrationInviteLinkCopied =
+      'groupAdministrationInviteLinkCopied';
+  static const groupAdministrationMemberLimitMustBeBetween0And99999 =
+      'groupAdministrationMemberLimitMustBeBetween0And99999';
+  static const groupAdministrationStatisticsArenTAvailableValue1 =
+      'groupAdministrationStatisticsArenTAvailableValue1';
+  static const linkHandlerPremiumGiftsCanBeSentOnlyToPeople =
+      'linkHandlerPremiumGiftsCanBeSentOnlyToPeople';
+  static const mediaSendPreviewUnableToOpenThisVideo =
+      'mediaSendPreviewUnableToOpenThisVideo';
+  static const profilePhotoManagementCouldNotDeletePhotoValue1 =
+      'profilePhotoManagementCouldNotDeletePhotoValue1';
+  static const profilePhotoManagementCouldNotLoadProfilePhotosValue1 =
+      'profilePhotoManagementCouldNotLoadProfilePhotosValue1';
+  static const profilePhotoManagementCouldNotUpdatePhotoValue1 =
+      'profilePhotoManagementCouldNotUpdatePhotoValue1';
+  static const savedMessagesCouldnTChangePinnedTopicValue1 =
+      'savedMessagesCouldnTChangePinnedTopicValue1';
+  static const savedMessagesCouldnTRenameTagValue1 =
+      'savedMessagesCouldnTRenameTagValue1';
+  static const storyAuthoringGiftsCouldNotBeLoadedValue1 =
+      'storyAuthoringGiftsCouldNotBeLoadedValue1';
+  static const storyAuthoringNoUpgradedGiftsAreAvailable =
+      'storyAuthoringNoUpgradedGiftsAreAvailable';
+  static const storyAuthoringThisMessageCannotBeSharedInAStory =
+      'storyAuthoringThisMessageCannotBeSharedInAStory';
+  static const storyAuthoringValue1ItemsCouldNotBeOpened =
+      'storyAuthoringValue1ItemsCouldNotBeOpened';
+  static const storyManagementAlbumUpdateFailedValue1 =
+      'storyManagementAlbumUpdateFailedValue1';
+  static const storyManagementLiveStoryCouldNotStartValue1 =
+      'storyManagementLiveStoryCouldNotStartValue1';
+  static const storyManagementRTMPURLAndStreamKeyCopied =
+      'storyManagementRTMPURLAndStreamKeyCopied';
+  static const storyManagementStoryUpdateFailedValue1 =
+      'storyManagementStoryUpdateFailedValue1';
+  static const storyViewerStealthModeActivated =
+      'storyViewerStealthModeActivated';
+  static const storyViewerStealthModeIsAlreadyActive =
+      'storyViewerStealthModeIsAlreadyActive';
+  static const storyViewerStealthModeRequiresTelegramPremium =
+      'storyViewerStealthModeRequiresTelegramPremium';
+  static const storyViewerUnableToUpdateStoryNotifications =
+      'storyViewerUnableToUpdateStoryNotifications';
+  static const telegramAiEditorTelegramAIEditorIsUnavailableForThisAccount =
+      'telegramAiEditorTelegramAIEditorIsUnavailableForThisAccount';
+  static const telegramMiniAppDownloadedToValue1 =
+      'telegramMiniAppDownloadedToValue1';
+  static const chatFolderManagementValue1ChatsTapToCopy =
+      'chatFolderManagementValue1ChatsTapToCopy';
   static const chatInfoValue1Stories = 'chatInfoValue1Stories';
-  static const groupAdministrationPeopleCanAddUpToValue1DifferentReactions = 'groupAdministrationPeopleCanAddUpToValue1DifferentReactions';
-  static const groupAdministrationValue1JoinedMembers = 'groupAdministrationValue1JoinedMembers';
-  static const groupAdministrationValue1Pending = 'groupAdministrationValue1Pending';
-  static const groupAdministrationValue1PurchaseOptions = 'groupAdministrationValue1PurchaseOptions';
+  static const groupAdministrationPeopleCanAddUpToValue1DifferentReactions =
+      'groupAdministrationPeopleCanAddUpToValue1DifferentReactions';
+  static const groupAdministrationValue1JoinedMembers =
+      'groupAdministrationValue1JoinedMembers';
+  static const groupAdministrationValue1Pending =
+      'groupAdministrationValue1Pending';
+  static const groupAdministrationValue1PurchaseOptions =
+      'groupAdministrationValue1PurchaseOptions';
   static const loginPurchaseSupportValue1 = 'loginPurchaseSupportValue1';
-  static const mediaSendPreviewValue1ToValue2 = 'mediaSendPreviewValue1ToValue2';
+  static const mediaSendPreviewValue1ToValue2 =
+      'mediaSendPreviewValue1ToValue2';
   static const networkUsageSinceValue1 = 'networkUsageSinceValue1';
-  static const publicDiscoverySearchForValue1Stars = 'publicDiscoverySearchForValue1Stars';
-  static const publicDiscoveryThisSearchCostsValue1TelegramStars = 'publicDiscoveryThisSearchCostsValue1TelegramStars';
-  static const storageUsageClearCacheForValue1 = 'storageUsageClearCacheForValue1';
+  static const publicDiscoverySearchForValue1Stars =
+      'publicDiscoverySearchForValue1Stars';
+  static const publicDiscoveryThisSearchCostsValue1TelegramStars =
+      'publicDiscoveryThisSearchCostsValue1TelegramStars';
+  static const storageUsageClearCacheForValue1 =
+      'storageUsageClearCacheForValue1';
   static const storageUsageValue1CachedFiles = 'storageUsageValue1CachedFiles';
-  static const storyAuthoringChooseARecentMessageFromValue1 = 'storyAuthoringChooseARecentMessageFromValue1';
-  static const storyViewerValue1ViewsValue2ReactionsValue3Forwards = 'storyViewerValue1ViewsValue2ReactionsValue3Forwards';
-  static const telegramInvoiceCheckoutTipValue1 = 'telegramInvoiceCheckoutTipValue1';
-  static const telegramMiniAppAllowValue1ToUseBiometrics = 'telegramMiniAppAllowValue1ToUseBiometrics';
-  static const telegramMiniAppValue1WantsPermissionToManageYourEmojiStatus = 'telegramMiniAppValue1WantsPermissionToManageYourEmojiStatus';
-  static const telegramMiniAppValue1WantsPermissionToSendYouMessages = 'telegramMiniAppValue1WantsPermissionToSendYouMessages';
-  static const telegramMiniAppValue1WantsToDownloadValue2 = 'telegramMiniAppValue1WantsToDownloadValue2';
-  static const telegramMiniAppValue1WantsYourPhoneNumber = 'telegramMiniAppValue1WantsYourPhoneNumber';
-  static const telegramStorePurchaseBelowTheRequestedValue1Stars = 'telegramStorePurchaseBelowTheRequestedValue1Stars';
-  static const chatFolderManagementAlsoLeaveChats = 'chatFolderManagementAlsoLeaveChats';
-  static const chatFolderManagementAlsoLeaveOneChat = 'chatFolderManagementAlsoLeaveOneChat';
-  static const groupAdministrationDeleteTopicAndMessages = 'groupAdministrationDeleteTopicAndMessages';
-  static const groupAdministrationJoinedAndPending = 'groupAdministrationJoinedAndPending';
-  static const groupAdministrationJoinedCount = 'groupAdministrationJoinedCount';
-  static const groupAdministrationNoActiveInviteLinks = 'groupAdministrationNoActiveInviteLinks';
-  static const groupAdministrationNoMembersJoinedThroughLink = 'groupAdministrationNoMembersJoinedThroughLink';
-  static const groupAdministrationNoOtherTopics = 'groupAdministrationNoOtherTopics';
-  static const groupAdministrationNoPendingJoinRequests = 'groupAdministrationNoPendingJoinRequests';
+  static const storyAuthoringChooseARecentMessageFromValue1 =
+      'storyAuthoringChooseARecentMessageFromValue1';
+  static const storyViewerValue1ViewsValue2ReactionsValue3Forwards =
+      'storyViewerValue1ViewsValue2ReactionsValue3Forwards';
+  static const telegramInvoiceCheckoutTipValue1 =
+      'telegramInvoiceCheckoutTipValue1';
+  static const telegramMiniAppAllowValue1ToUseBiometrics =
+      'telegramMiniAppAllowValue1ToUseBiometrics';
+  static const telegramMiniAppValue1WantsPermissionToManageYourEmojiStatus =
+      'telegramMiniAppValue1WantsPermissionToManageYourEmojiStatus';
+  static const telegramMiniAppValue1WantsPermissionToSendYouMessages =
+      'telegramMiniAppValue1WantsPermissionToSendYouMessages';
+  static const telegramMiniAppValue1WantsToDownloadValue2 =
+      'telegramMiniAppValue1WantsToDownloadValue2';
+  static const telegramMiniAppValue1WantsYourPhoneNumber =
+      'telegramMiniAppValue1WantsYourPhoneNumber';
+  static const telegramStorePurchaseBelowTheRequestedValue1Stars =
+      'telegramStorePurchaseBelowTheRequestedValue1Stars';
+  static const chatFolderManagementAlsoLeaveChats =
+      'chatFolderManagementAlsoLeaveChats';
+  static const chatFolderManagementAlsoLeaveOneChat =
+      'chatFolderManagementAlsoLeaveOneChat';
+  static const groupAdministrationDeleteTopicAndMessages =
+      'groupAdministrationDeleteTopicAndMessages';
+  static const groupAdministrationJoinedAndPending =
+      'groupAdministrationJoinedAndPending';
+  static const groupAdministrationJoinedCount =
+      'groupAdministrationJoinedCount';
+  static const groupAdministrationNoActiveInviteLinks =
+      'groupAdministrationNoActiveInviteLinks';
+  static const groupAdministrationNoMembersJoinedThroughLink =
+      'groupAdministrationNoMembersJoinedThroughLink';
+  static const groupAdministrationNoOtherTopics =
+      'groupAdministrationNoOtherTopics';
+  static const groupAdministrationNoPendingJoinRequests =
+      'groupAdministrationNoPendingJoinRequests';
   static const linkHandlerAlsoAccessPhone = 'linkHandlerAlsoAccessPhone';
   static const linkHandlerAlsoSendMessages = 'linkHandlerAlsoSendMessages';
-  static const linkHandlerAlsoSendMessagesAndAccessPhone = 'linkHandlerAlsoSendMessagesAndAccessPhone';
+  static const linkHandlerAlsoSendMessagesAndAccessPhone =
+      'linkHandlerAlsoSendMessagesAndAccessPhone';
   static const linkHandlerAuthorizeDomain = 'linkHandlerAuthorizeDomain';
   static const linkHandlerTelegramLogin = 'linkHandlerTelegramLogin';
   static const linkHandlerTelegramStarsCount = 'linkHandlerTelegramStarsCount';
-  static const pollComposerModeAndOptionLimit = 'pollComposerModeAndOptionLimit';
+  static const pollComposerModeAndOptionLimit =
+      'pollComposerModeAndOptionLimit';
   static const pollComposerMultipleAnswers = 'pollComposerMultipleAnswers';
   static const pollComposerQuiz = 'pollComposerQuiz';
   static const pollComposerSingleChoice = 'pollComposerSingleChoice';
-  static const pollResultsVotesWithDetailedStatistics = 'pollResultsVotesWithDetailedStatistics';
+  static const pollResultsVotesWithDetailedStatistics =
+      'pollResultsVotesWithDetailedStatistics';
   static const savedMessagesOpenOriginalIn = 'savedMessagesOpenOriginalIn';
   static const savedMessagesSourceChat = 'savedMessagesSourceChat';
-  static const telegramMiniAppThirdPartyAttachmentPrompt = 'telegramMiniAppThirdPartyAttachmentPrompt';
+  static const telegramMiniAppThirdPartyAttachmentPrompt =
+      'telegramMiniAppThirdPartyAttachmentPrompt';
   static const telegramMiniAppThisMiniApp = 'telegramMiniAppThisMiniApp';
   static const presenceConnecting = 'presenceConnecting';
   static const presenceDisconnected = 'presenceDisconnected';
@@ -4168,61 +5039,111 @@ abstract final class AppStringKeys {
   static const aboutDownloadUpdate = 'aboutDownloadUpdate';
   static const settingsChooseSection = 'settingsChooseSection';
   static const chatFolderManagementFolders = 'chatFolderManagementFolders';
-  static const chatFolderManagementFolderTags = 'chatFolderManagementFolderTags';
-  static const chatFolderManagementShowFolderTagsInChatList = 'chatFolderManagementShowFolderTagsInChatList';
-  static const chatFolderManagementRecommended = 'chatFolderManagementRecommended';
-  static const chatFolderManagementChatValue1 = 'chatFolderManagementChatValue1';
-  static const chatFolderManagementAddIncludedChat = 'chatFolderManagementAddIncludedChat';
-  static const chatFolderManagementAddExcludedChat = 'chatFolderManagementAddExcludedChat';
+  static const chatFolderManagementFolderTags =
+      'chatFolderManagementFolderTags';
+  static const chatFolderManagementShowFolderTagsInChatList =
+      'chatFolderManagementShowFolderTagsInChatList';
+  static const chatFolderManagementRecommended =
+      'chatFolderManagementRecommended';
+  static const chatFolderManagementChatValue1 =
+      'chatFolderManagementChatValue1';
+  static const chatFolderManagementAddIncludedChat =
+      'chatFolderManagementAddIncludedChat';
+  static const chatFolderManagementAddExcludedChat =
+      'chatFolderManagementAddExcludedChat';
   static const chatFolderManagementNewFolder = 'chatFolderManagementNewFolder';
-  static const chatFolderManagementEditFolder = 'chatFolderManagementEditFolder';
-  static const chatFolderManagementSectionName = 'chatFolderManagementSectionName';
-  static const chatFolderManagementSectionIcon = 'chatFolderManagementSectionIcon';
-  static const chatFolderManagementSectionTagColor = 'chatFolderManagementSectionTagColor';
-  static const chatFolderManagementSectionInclude = 'chatFolderManagementSectionInclude';
-  static const chatFolderManagementSectionExclude = 'chatFolderManagementSectionExclude';
-  static const chatFolderManagementSectionSharing = 'chatFolderManagementSectionSharing';
-  static const chatFolderManagementIncludeContacts = 'chatFolderManagementIncludeContacts';
-  static const chatFolderManagementIncludeNonContacts = 'chatFolderManagementIncludeNonContacts';
-  static const chatFolderManagementIncludeGroups = 'chatFolderManagementIncludeGroups';
-  static const chatFolderManagementIncludeChannels = 'chatFolderManagementIncludeChannels';
-  static const chatFolderManagementIncludeBots = 'chatFolderManagementIncludeBots';
-  static const chatFolderManagementExcludeMutedChats = 'chatFolderManagementExcludeMutedChats';
-  static const chatFolderManagementExcludeReadChats = 'chatFolderManagementExcludeReadChats';
-  static const chatFolderManagementExcludeArchivedChats = 'chatFolderManagementExcludeArchivedChats';
+  static const chatFolderManagementEditFolder =
+      'chatFolderManagementEditFolder';
+  static const chatFolderManagementSectionName =
+      'chatFolderManagementSectionName';
+  static const chatFolderManagementSectionIcon =
+      'chatFolderManagementSectionIcon';
+  static const chatFolderManagementSectionTagColor =
+      'chatFolderManagementSectionTagColor';
+  static const chatFolderManagementSectionInclude =
+      'chatFolderManagementSectionInclude';
+  static const chatFolderManagementSectionExclude =
+      'chatFolderManagementSectionExclude';
+  static const chatFolderManagementSectionSharing =
+      'chatFolderManagementSectionSharing';
+  static const chatFolderManagementIncludeContacts =
+      'chatFolderManagementIncludeContacts';
+  static const chatFolderManagementIncludeNonContacts =
+      'chatFolderManagementIncludeNonContacts';
+  static const chatFolderManagementIncludeGroups =
+      'chatFolderManagementIncludeGroups';
+  static const chatFolderManagementIncludeChannels =
+      'chatFolderManagementIncludeChannels';
+  static const chatFolderManagementIncludeBots =
+      'chatFolderManagementIncludeBots';
+  static const chatFolderManagementExcludeMutedChats =
+      'chatFolderManagementExcludeMutedChats';
+  static const chatFolderManagementExcludeReadChats =
+      'chatFolderManagementExcludeReadChats';
+  static const chatFolderManagementExcludeArchivedChats =
+      'chatFolderManagementExcludeArchivedChats';
   static const chatFolderManagementAddChat = 'chatFolderManagementAddChat';
-  static const chatFolderManagementMarkAllRead = 'chatFolderManagementMarkAllRead';
-  static const chatFolderManagementReorderFolders = 'chatFolderManagementReorderFolders';
-  static const chatFolderManagementReorderHint = 'chatFolderManagementReorderHint';
-  static const chatFolderManagementInviteLinksRow = 'chatFolderManagementInviteLinksRow';
-  static const chatFolderManagementNewInviteLink = 'chatFolderManagementNewInviteLink';
-  static const chatFolderManagementEditInviteLink = 'chatFolderManagementEditInviteLink';
-  static const chatFolderManagementSectionIncludedGroupsAndChannels = 'chatFolderManagementSectionIncludedGroupsAndChannels';
-  static const accountSecurityTwoStepPasswordRemoved = 'accountSecurityTwoStepPasswordRemoved';
-  static const accountSecurityTwoStepPasswordSaved = 'accountSecurityTwoStepPasswordSaved';
-  static const accountSecurityRemoveTwoStepPasswordMessage = 'accountSecurityRemoveTwoStepPasswordMessage';
-  static const accountSecurityNewPasswordField = 'accountSecurityNewPasswordField';
+  static const chatFolderManagementMarkAllRead =
+      'chatFolderManagementMarkAllRead';
+  static const chatFolderManagementReorderFolders =
+      'chatFolderManagementReorderFolders';
+  static const chatFolderManagementReorderHint =
+      'chatFolderManagementReorderHint';
+  static const chatFolderManagementInviteLinksRow =
+      'chatFolderManagementInviteLinksRow';
+  static const chatFolderManagementNewInviteLink =
+      'chatFolderManagementNewInviteLink';
+  static const chatFolderManagementEditInviteLink =
+      'chatFolderManagementEditInviteLink';
+  static const chatFolderManagementSectionIncludedGroupsAndChannels =
+      'chatFolderManagementSectionIncludedGroupsAndChannels';
+  static const accountSecurityTwoStepPasswordRemoved =
+      'accountSecurityTwoStepPasswordRemoved';
+  static const accountSecurityTwoStepPasswordSaved =
+      'accountSecurityTwoStepPasswordSaved';
+  static const accountSecurityRemoveTwoStepPasswordMessage =
+      'accountSecurityRemoveTwoStepPasswordMessage';
+  static const accountSecurityNewPasswordField =
+      'accountSecurityNewPasswordField';
   static const accountSecurityCreatePassword = 'accountSecurityCreatePassword';
   static const accountSecurityChangePassword = 'accountSecurityChangePassword';
-  static const accountSecurityChangeRecoveryEmail = 'accountSecurityChangeRecoveryEmail';
-  static const accountSecurityAddRecoveryEmail = 'accountSecurityAddRecoveryEmail';
-  static const accountSecurityEnterCodeSentToRecoveryEmail = 'accountSecurityEnterCodeSentToRecoveryEmail';
-  static const accountSecurityEnterCodeSentToValue1 = 'accountSecurityEnterCodeSentToValue1';
-  static const accountSecurityRecoveryCodeSentToValue1 = 'accountSecurityRecoveryCodeSentToValue1';
-  static const accountSecurityTelegramWillSendCodeToRecoveryEmail = 'accountSecurityTelegramWillSendCodeToRecoveryEmail';
-  static const accountSecurityAccountAndContactsWillMove = 'accountSecurityAccountAndContactsWillMove';
-  static const accountSecurityConfirmNewNumber = 'accountSecurityConfirmNewNumber';
+  static const accountSecurityChangeRecoveryEmail =
+      'accountSecurityChangeRecoveryEmail';
+  static const accountSecurityAddRecoveryEmail =
+      'accountSecurityAddRecoveryEmail';
+  static const accountSecurityEnterCodeSentToRecoveryEmail =
+      'accountSecurityEnterCodeSentToRecoveryEmail';
+  static const accountSecurityEnterCodeSentToValue1 =
+      'accountSecurityEnterCodeSentToValue1';
+  static const accountSecurityRecoveryCodeSentToValue1 =
+      'accountSecurityRecoveryCodeSentToValue1';
+  static const accountSecurityTelegramWillSendCodeToRecoveryEmail =
+      'accountSecurityTelegramWillSendCodeToRecoveryEmail';
+  static const accountSecurityAccountAndContactsWillMove =
+      'accountSecurityAccountAndContactsWillMove';
+  static const accountSecurityConfirmNewNumber =
+      'accountSecurityConfirmNewNumber';
   static const accountSecuritySendCode = 'accountSecuritySendCode';
-  static const accountSecurityInactivityOneMonth = 'accountSecurityInactivityOneMonth';
-  static const accountSecurityInactivityThreeMonths = 'accountSecurityInactivityThreeMonths';
-  static const accountSecurityInactivitySixMonths = 'accountSecurityInactivitySixMonths';
-  static const accountSecurityInactivityOneYear = 'accountSecurityInactivityOneYear';
-  static const accountSecurityInactivityEighteenMonths = 'accountSecurityInactivityEighteenMonths';
-  static const accountSecurityInactivityTwoYears = 'accountSecurityInactivityTwoYears';
-  static const accountSecurityInactivityDaysValue1 = 'accountSecurityInactivityDaysValue1';
-  static const accountSecurityAccountInactivityDescription = 'accountSecurityAccountInactivityDescription';
-  static const accountSecurityDeleteAccountConfirmMessage = 'accountSecurityDeleteAccountConfirmMessage';
-  static const accountSecurityDeleteAccountDescription = 'accountSecurityDeleteAccountDescription';
+  static const accountSecurityInactivityOneMonth =
+      'accountSecurityInactivityOneMonth';
+  static const accountSecurityInactivityThreeMonths =
+      'accountSecurityInactivityThreeMonths';
+  static const accountSecurityInactivitySixMonths =
+      'accountSecurityInactivitySixMonths';
+  static const accountSecurityInactivityOneYear =
+      'accountSecurityInactivityOneYear';
+  static const accountSecurityInactivityEighteenMonths =
+      'accountSecurityInactivityEighteenMonths';
+  static const accountSecurityInactivityTwoYears =
+      'accountSecurityInactivityTwoYears';
+  static const accountSecurityInactivityDaysValue1 =
+      'accountSecurityInactivityDaysValue1';
+  static const accountSecurityAccountInactivityDescription =
+      'accountSecurityAccountInactivityDescription';
+  static const accountSecurityDeleteAccountConfirmMessage =
+      'accountSecurityDeleteAccountConfirmMessage';
+  static const accountSecurityDeleteAccountDescription =
+      'accountSecurityDeleteAccountDescription';
   static const networkUsageResetMessage = 'networkUsageResetMessage';
   static const networkUsageSent = 'networkUsageSent';
   static const networkUsageCalls = 'networkUsageCalls';
@@ -4233,8 +5154,10 @@ abstract final class AppStringKeys {
   static const networkUsageNetworkOther = 'networkUsageNetworkOther';
   static const networkUsageFileTypePhotos = 'networkUsageFileTypePhotos';
   static const networkUsageFileTypeVideos = 'networkUsageFileTypeVideos';
-  static const networkUsageFileTypeVoiceMessages = 'networkUsageFileTypeVoiceMessages';
-  static const networkUsageFileTypeVideoMessages = 'networkUsageFileTypeVideoMessages';
+  static const networkUsageFileTypeVoiceMessages =
+      'networkUsageFileTypeVoiceMessages';
+  static const networkUsageFileTypeVideoMessages =
+      'networkUsageFileTypeVideoMessages';
   static const networkUsageFileTypeMusic = 'networkUsageFileTypeMusic';
   static const networkUsageFileTypeFiles = 'networkUsageFileTypeFiles';
   static const networkUsageFileTypeGifs = 'networkUsageFileTypeGifs';
@@ -4243,161 +5166,265 @@ abstract final class AppStringKeys {
   static const autoDownloadSettingsSizeNever = 'autoDownloadSettingsSizeNever';
   static const autoDownloadSettingsPhotos = 'autoDownloadSettingsPhotos';
   static const autoDownloadSettingsVideos = 'autoDownloadSettingsVideos';
-  static const autoDownloadSettingsFilesAndMusic = 'autoDownloadSettingsFilesAndMusic';
-  static const autoDownloadSettingsPreloadLargeVideos = 'autoDownloadSettingsPreloadLargeVideos';
-  static const autoDownloadSettingsPreloadNextAudio = 'autoDownloadSettingsPreloadNextAudio';
-  static const autoDownloadSettingsPreloadStories = 'autoDownloadSettingsPreloadStories';
-  static const autoDownloadSettingsUseLessDataForCalls = 'autoDownloadSettingsUseLessDataForCalls';
-  static const autoDownloadSettingsNetworkMobile = 'autoDownloadSettingsNetworkMobile';
-  static const autoDownloadSettingsNetworkWiFi = 'autoDownloadSettingsNetworkWiFi';
-  static const autoDownloadSettingsNetworkRoaming = 'autoDownloadSettingsNetworkRoaming';
-  static const autoDownloadSettingsWhenConnectedToWiFi = 'autoDownloadSettingsWhenConnectedToWiFi';
-  static const autoDownloadSettingsWhileRoaming = 'autoDownloadSettingsWhileRoaming';
-  static const autoDownloadSettingsWhenUsingMobileData = 'autoDownloadSettingsWhenUsingMobileData';
-  static const notificationChannelMessagesName = 'notificationChannelMessagesName';
-  static const notificationChannelMessagesDescription = 'notificationChannelMessagesDescription';
+  static const autoDownloadSettingsFilesAndMusic =
+      'autoDownloadSettingsFilesAndMusic';
+  static const autoDownloadSettingsPreloadLargeVideos =
+      'autoDownloadSettingsPreloadLargeVideos';
+  static const autoDownloadSettingsPreloadNextAudio =
+      'autoDownloadSettingsPreloadNextAudio';
+  static const autoDownloadSettingsPreloadStories =
+      'autoDownloadSettingsPreloadStories';
+  static const autoDownloadSettingsUseLessDataForCalls =
+      'autoDownloadSettingsUseLessDataForCalls';
+  static const autoDownloadSettingsNetworkMobile =
+      'autoDownloadSettingsNetworkMobile';
+  static const autoDownloadSettingsNetworkWiFi =
+      'autoDownloadSettingsNetworkWiFi';
+  static const autoDownloadSettingsNetworkRoaming =
+      'autoDownloadSettingsNetworkRoaming';
+  static const autoDownloadSettingsWhenConnectedToWiFi =
+      'autoDownloadSettingsWhenConnectedToWiFi';
+  static const autoDownloadSettingsWhileRoaming =
+      'autoDownloadSettingsWhileRoaming';
+  static const autoDownloadSettingsWhenUsingMobileData =
+      'autoDownloadSettingsWhenUsingMobileData';
+  static const notificationChannelMessagesName =
+      'notificationChannelMessagesName';
+  static const notificationChannelMessagesDescription =
+      'notificationChannelMessagesDescription';
   static const notificationSelfSenderName = 'notificationSelfSenderName';
-  static const appearancePreviewAlbumSenderName = 'appearancePreviewAlbumSenderName';
-  static const appearancePreviewAlbumSenderTitle = 'appearancePreviewAlbumSenderTitle';
+  static const appearancePreviewAlbumSenderName =
+      'appearancePreviewAlbumSenderName';
+  static const appearancePreviewAlbumSenderTitle =
+      'appearancePreviewAlbumSenderTitle';
   static const appearancePreviewAlbumCaption = 'appearancePreviewAlbumCaption';
   static const appearancePreviewGroupTitle = 'appearancePreviewGroupTitle';
-  static const messageBubblePreviewRepositoryLong = 'messageBubblePreviewRepositoryLong';
-  static const messageBubblePreviewCenterStretch = 'messageBubblePreviewCenterStretch';
-  static const groupManagementAdministrationSection = 'groupManagementAdministrationSection';
+  static const messageBubblePreviewRepositoryLong =
+      'messageBubblePreviewRepositoryLong';
+  static const messageBubblePreviewCenterStretch =
+      'messageBubblePreviewCenterStretch';
+  static const groupManagementAdministrationSection =
+      'groupManagementAdministrationSection';
   static const groupManagementInviteLinks = 'groupManagementInviteLinks';
   static const groupManagementJoinRequests = 'groupManagementJoinRequests';
-  static const groupManagementAdvancedControls = 'groupManagementAdvancedControls';
+  static const groupManagementAdvancedControls =
+      'groupManagementAdvancedControls';
   static const groupManagementForumTopics = 'groupManagementForumTopics';
   static const groupManagementStatistics = 'groupManagementStatistics';
-  static const groupManagementBoostsAndGiveaways = 'groupManagementBoostsAndGiveaways';
-  static const pollComposerDescriptionOptional = 'pollComposerDescriptionOptional';
+  static const groupManagementBoostsAndGiveaways =
+      'groupManagementBoostsAndGiveaways';
+  static const pollComposerDescriptionOptional =
+      'pollComposerDescriptionOptional';
   static const pollComposerAddPollMedia = 'pollComposerAddPollMedia';
   static const pollComposerPollMediaAttached = 'pollComposerPollMediaAttached';
   static const pollComposerQuizMode = 'pollComposerQuizMode';
-  static const pollComposerMultipleAnswersToggle = 'pollComposerMultipleAnswersToggle';
+  static const pollComposerMultipleAnswersToggle =
+      'pollComposerMultipleAnswersToggle';
   static const pollComposerAnonymousVoting = 'pollComposerAnonymousVoting';
   static const pollComposerAllowRevoting = 'pollComposerAllowRevoting';
-  static const pollComposerAllowAddingOptions = 'pollComposerAllowAddingOptions';
+  static const pollComposerAllowAddingOptions =
+      'pollComposerAllowAddingOptions';
   static const pollComposerShuffleOptions = 'pollComposerShuffleOptions';
-  static const pollComposerHideResultsUntilClosed = 'pollComposerHideResultsUntilClosed';
-  static const pollComposerExplanationAfterIncorrectAnswer = 'pollComposerExplanationAfterIncorrectAnswer';
+  static const pollComposerHideResultsUntilClosed =
+      'pollComposerHideResultsUntilClosed';
+  static const pollComposerExplanationAfterIncorrectAnswer =
+      'pollComposerExplanationAfterIncorrectAnswer';
   static const pollComposerTimerNone = 'pollComposerTimerNone';
   static const pollComposerTimerFiveMinutes = 'pollComposerTimerFiveMinutes';
   static const pollComposerTimerOneHour = 'pollComposerTimerOneHour';
   static const pollComposerTimerOneDay = 'pollComposerTimerOneDay';
   static const pollComposerTimerOneWeek = 'pollComposerTimerOneWeek';
-  static const checklistComposerAllowOthersToAddTasksDetail = 'checklistComposerAllowOthersToAddTasksDetail';
-  static const checklistComposerAllowOthersToMarkTasksDetail = 'checklistComposerAllowOthersToMarkTasksDetail';
+  static const checklistComposerAllowOthersToAddTasksDetail =
+      'checklistComposerAllowOthersToAddTasksDetail';
+  static const checklistComposerAllowOthersToMarkTasksDetail =
+      'checklistComposerAllowOthersToMarkTasksDetail';
   static const chatInfoStories = 'chatInfoStories';
-  static const groupAppearanceAutomaticTranslation = 'groupAppearanceAutomaticTranslation';
+  static const groupAppearanceAutomaticTranslation =
+      'groupAppearanceAutomaticTranslation';
   static const chatAddPollOptionHint = 'chatAddPollOptionHint';
   static const chatBusinessBotPaused = 'chatBusinessBotPaused';
   static const chatBusinessBotCanReply = 'chatBusinessBotCanReply';
   static const chatBusinessBotReadOnly = 'chatBusinessBotReadOnly';
   static const chatConnectedBusinessBot = 'chatConnectedBusinessBot';
-  static const chatInputBarCreateBotTopicDetail = 'chatInputBarCreateBotTopicDetail';
-  static const chatInputBarCreateManagedBotDetailValue1 = 'chatInputBarCreateManagedBotDetailValue1';
-  static const chatInputBarAutomationStatusDetail = 'chatInputBarAutomationStatusDetail';
+  static const chatInputBarCreateBotTopicDetail =
+      'chatInputBarCreateBotTopicDetail';
+  static const chatInputBarCreateManagedBotDetailValue1 =
+      'chatInputBarCreateManagedBotDetailValue1';
+  static const chatInputBarAutomationStatusDetail =
+      'chatInputBarAutomationStatusDetail';
   static const chatInputBarCreateAction = 'chatInputBarCreateAction';
   static const chatInputBarNextAction = 'chatInputBarNextAction';
   static const chatInputBarSendAction = 'chatInputBarSendAction';
   static const chatInputBarReportAction = 'chatInputBarReportAction';
   static const chatInputBarActionFailed = 'chatInputBarActionFailed';
   static const chatInputBarGuestQueryValue1 = 'chatInputBarGuestQueryValue1';
-  static const chatInputBarGuestQueriesWaiting = 'chatInputBarGuestQueriesWaiting';
-  static const telegramInvoiceCheckoutInvoiceLinkEmpty = 'telegramInvoiceCheckoutInvoiceLinkEmpty';
-  static const telegramInvoiceCheckoutLinkNotInvoice = 'telegramInvoiceCheckoutLinkNotInvoice';
-  static const telegramInvoiceCheckoutOrderInformation = 'telegramInvoiceCheckoutOrderInformation';
-  static const telegramInvoiceCheckoutShippingSection = 'telegramInvoiceCheckoutShippingSection';
-  static const telegramInvoiceCheckoutTipSection = 'telegramInvoiceCheckoutTipSection';
-  static const telegramInvoiceCheckoutPaymentMethodSection = 'telegramInvoiceCheckoutPaymentMethodSection';
-  static const telegramInvoiceCheckoutSetPasswordBeforeSaving = 'telegramInvoiceCheckoutSetPasswordBeforeSaving';
-  static const telegramInvoiceCheckoutProcessing = 'telegramInvoiceCheckoutProcessing';
-  static const telegramInvoiceCheckoutPayValue1 = 'telegramInvoiceCheckoutPayValue1';
-  static const telegramInvoiceCheckoutSavedByTelegram = 'telegramInvoiceCheckoutSavedByTelegram';
-  static const telegramInvoiceCheckoutTokenizedByStripe = 'telegramInvoiceCheckoutTokenizedByStripe';
-  static const telegramInvoiceCheckoutProviderSdkMissing = 'telegramInvoiceCheckoutProviderSdkMissing';
-  static const telegramInvoiceCheckoutReadTerms = 'telegramInvoiceCheckoutReadTerms';
-  static const telegramInvoiceCheckoutAcceptTerms = 'telegramInvoiceCheckoutAcceptTerms';
-  static const telegramInvoiceCheckoutAcceptRecurringTerms = 'telegramInvoiceCheckoutAcceptRecurringTerms';
-  static const telegramInvoiceCheckoutNoShippingOption = 'telegramInvoiceCheckoutNoShippingOption';
-  static const telegramInvoiceCheckoutPayValue1Question = 'telegramInvoiceCheckoutPayValue1Question';
-  static const telegramInvoiceCheckoutUnsafeVerificationUrl = 'telegramInvoiceCheckoutUnsafeVerificationUrl';
-  static const telegramInvoiceCheckoutPaymentNotCompleted = 'telegramInvoiceCheckoutPaymentNotCompleted';
-  static const telegramInvoiceCheckoutNoSupportedPaymentMethod = 'telegramInvoiceCheckoutNoSupportedPaymentMethod';
-  static const telegramInvoiceCheckoutTokenizing = 'telegramInvoiceCheckoutTokenizing';
-  static const telegramInvoiceCheckoutContinueAction = 'telegramInvoiceCheckoutContinueAction';
+  static const chatInputBarGuestQueriesWaiting =
+      'chatInputBarGuestQueriesWaiting';
+  static const telegramInvoiceCheckoutInvoiceLinkEmpty =
+      'telegramInvoiceCheckoutInvoiceLinkEmpty';
+  static const telegramInvoiceCheckoutLinkNotInvoice =
+      'telegramInvoiceCheckoutLinkNotInvoice';
+  static const telegramInvoiceCheckoutOrderInformation =
+      'telegramInvoiceCheckoutOrderInformation';
+  static const telegramInvoiceCheckoutShippingSection =
+      'telegramInvoiceCheckoutShippingSection';
+  static const telegramInvoiceCheckoutTipSection =
+      'telegramInvoiceCheckoutTipSection';
+  static const telegramInvoiceCheckoutPaymentMethodSection =
+      'telegramInvoiceCheckoutPaymentMethodSection';
+  static const telegramInvoiceCheckoutSetPasswordBeforeSaving =
+      'telegramInvoiceCheckoutSetPasswordBeforeSaving';
+  static const telegramInvoiceCheckoutProcessing =
+      'telegramInvoiceCheckoutProcessing';
+  static const telegramInvoiceCheckoutPayValue1 =
+      'telegramInvoiceCheckoutPayValue1';
+  static const telegramInvoiceCheckoutSavedByTelegram =
+      'telegramInvoiceCheckoutSavedByTelegram';
+  static const telegramInvoiceCheckoutTokenizedByStripe =
+      'telegramInvoiceCheckoutTokenizedByStripe';
+  static const telegramInvoiceCheckoutProviderSdkMissing =
+      'telegramInvoiceCheckoutProviderSdkMissing';
+  static const telegramInvoiceCheckoutReadTerms =
+      'telegramInvoiceCheckoutReadTerms';
+  static const telegramInvoiceCheckoutAcceptTerms =
+      'telegramInvoiceCheckoutAcceptTerms';
+  static const telegramInvoiceCheckoutAcceptRecurringTerms =
+      'telegramInvoiceCheckoutAcceptRecurringTerms';
+  static const telegramInvoiceCheckoutNoShippingOption =
+      'telegramInvoiceCheckoutNoShippingOption';
+  static const telegramInvoiceCheckoutPayValue1Question =
+      'telegramInvoiceCheckoutPayValue1Question';
+  static const telegramInvoiceCheckoutUnsafeVerificationUrl =
+      'telegramInvoiceCheckoutUnsafeVerificationUrl';
+  static const telegramInvoiceCheckoutPaymentNotCompleted =
+      'telegramInvoiceCheckoutPaymentNotCompleted';
+  static const telegramInvoiceCheckoutNoSupportedPaymentMethod =
+      'telegramInvoiceCheckoutNoSupportedPaymentMethod';
+  static const telegramInvoiceCheckoutTokenizing =
+      'telegramInvoiceCheckoutTokenizing';
+  static const telegramInvoiceCheckoutContinueAction =
+      'telegramInvoiceCheckoutContinueAction';
   static const scheduledMessagesMessageHint = 'scheduledMessagesMessageHint';
   static const scheduledMessagesSaveAction = 'scheduledMessagesSaveAction';
-  static const scheduledMessagesDeleteMessage = 'scheduledMessagesDeleteMessage';
+  static const scheduledMessagesDeleteMessage =
+      'scheduledMessagesDeleteMessage';
   static const scheduledMessagesTitle = 'scheduledMessagesTitle';
-  static const scheduledMessagesTitleForChatValue1 = 'scheduledMessagesTitleForChatValue1';
+  static const scheduledMessagesTitleForChatValue1 =
+      'scheduledMessagesTitleForChatValue1';
   static const scheduledMessagesEditAction = 'scheduledMessagesEditAction';
-  static const scheduledMessagesRescheduleAction = 'scheduledMessagesRescheduleAction';
-  static const scheduledMessagesSendNowAction = 'scheduledMessagesSendNowAction';
+  static const scheduledMessagesRescheduleAction =
+      'scheduledMessagesRescheduleAction';
+  static const scheduledMessagesSendNowAction =
+      'scheduledMessagesSendNowAction';
   static const scheduledMessagesDeleteAction = 'scheduledMessagesDeleteAction';
-  static const scheduledMessagesSendWhenOnline = 'scheduledMessagesSendWhenOnline';
+  static const scheduledMessagesSendWhenOnline =
+      'scheduledMessagesSendWhenOnline';
   static const scheduledMessagesScheduled = 'scheduledMessagesScheduled';
   static const scheduledMessagesContentPhoto = 'scheduledMessagesContentPhoto';
   static const scheduledMessagesContentVideo = 'scheduledMessagesContentVideo';
-  static const scheduledMessagesContentVoiceNote = 'scheduledMessagesContentVoiceNote';
-  static const scheduledMessagesContentVideoNote = 'scheduledMessagesContentVideoNote';
-  static const scheduledMessagesContentDocument = 'scheduledMessagesContentDocument';
-  static const scheduledMessagesContentDefault = 'scheduledMessagesContentDefault';
-  static const chatAdministratorEditTransferAction = 'chatAdministratorEditTransferAction';
-  static const chatAdministratorEditTransferPasswordPromptValue1 = 'chatAdministratorEditTransferPasswordPromptValue1';
-  static const chatAdministratorEditSetUpTwoStepFirst = 'chatAdministratorEditSetUpTwoStepFirst';
-  static const chatAdministratorEditTransferBlocked = 'chatAdministratorEditTransferBlocked';
+  static const scheduledMessagesContentVoiceNote =
+      'scheduledMessagesContentVoiceNote';
+  static const scheduledMessagesContentVideoNote =
+      'scheduledMessagesContentVideoNote';
+  static const scheduledMessagesContentDocument =
+      'scheduledMessagesContentDocument';
+  static const scheduledMessagesContentDefault =
+      'scheduledMessagesContentDefault';
+  static const chatAdministratorEditTransferAction =
+      'chatAdministratorEditTransferAction';
+  static const chatAdministratorEditTransferPasswordPromptValue1 =
+      'chatAdministratorEditTransferPasswordPromptValue1';
+  static const chatAdministratorEditSetUpTwoStepFirst =
+      'chatAdministratorEditSetUpTwoStepFirst';
+  static const chatAdministratorEditTransferBlocked =
+      'chatAdministratorEditTransferBlocked';
   static const groupAdministrationChatValue1 = 'groupAdministrationChatValue1';
   static const groupAdministrationUserValue1 = 'groupAdministrationUserValue1';
-  static const groupAdministrationNewInviteLink = 'groupAdministrationNewInviteLink';
-  static const groupAdministrationEditInviteLink = 'groupAdministrationEditInviteLink';
-  static const groupAdministrationExpirationNever = 'groupAdministrationExpirationNever';
-  static const groupAdministrationViaSharedFolder = 'groupAdministrationViaSharedFolder';
+  static const groupAdministrationNewInviteLink =
+      'groupAdministrationNewInviteLink';
+  static const groupAdministrationEditInviteLink =
+      'groupAdministrationEditInviteLink';
+  static const groupAdministrationExpirationNever =
+      'groupAdministrationExpirationNever';
+  static const groupAdministrationViaSharedFolder =
+      'groupAdministrationViaSharedFolder';
   static const groupAdministrationNewTopic = 'groupAdministrationNewTopic';
   static const groupAdministrationEditTopic = 'groupAdministrationEditTopic';
-  static const groupAdministrationStatMembers = 'groupAdministrationStatMembers';
-  static const groupAdministrationStatAverageMessageViews = 'groupAdministrationStatAverageMessageViews';
-  static const groupAdministrationStatAverageShares = 'groupAdministrationStatAverageShares';
-  static const groupAdministrationStatAverageReactions = 'groupAdministrationStatAverageReactions';
-  static const groupAdministrationStatNotificationsEnabled = 'groupAdministrationStatNotificationsEnabled';
-  static const groupAdministrationStatMessages = 'groupAdministrationStatMessages';
-  static const groupAdministrationStatViewers = 'groupAdministrationStatViewers';
-  static const groupAdministrationStatSenders = 'groupAdministrationStatSenders';
+  static const groupAdministrationStatMembers =
+      'groupAdministrationStatMembers';
+  static const groupAdministrationStatAverageMessageViews =
+      'groupAdministrationStatAverageMessageViews';
+  static const groupAdministrationStatAverageShares =
+      'groupAdministrationStatAverageShares';
+  static const groupAdministrationStatAverageReactions =
+      'groupAdministrationStatAverageReactions';
+  static const groupAdministrationStatNotificationsEnabled =
+      'groupAdministrationStatNotificationsEnabled';
+  static const groupAdministrationStatMessages =
+      'groupAdministrationStatMessages';
+  static const groupAdministrationStatViewers =
+      'groupAdministrationStatViewers';
+  static const groupAdministrationStatSenders =
+      'groupAdministrationStatSenders';
   static const videoTrimFailed = 'videoTrimFailed';
-  static const telegramInvoiceCheckoutPaymentCouldNotBeCompleted = 'telegramInvoiceCheckoutPaymentCouldNotBeCompleted';
-  static const telegramInvoiceCheckoutPlatformPaymentFailed = 'telegramInvoiceCheckoutPlatformPaymentFailed';
-  static const scheduledMessagesRepeatsDailyValue1 = 'scheduledMessagesRepeatsDailyValue1';
-  static const scheduledMessagesRepeatsWeeklyValue1 = 'scheduledMessagesRepeatsWeeklyValue1';
-  static const scheduledMessagesRepeatsMonthlyValue1 = 'scheduledMessagesRepeatsMonthlyValue1';
-  static const scheduledMessagesContentAnimation = 'scheduledMessagesContentAnimation';
-  static const chatAdministratorEditPasswordTooFresh = 'chatAdministratorEditPasswordTooFresh';
-  static const chatAdministratorEditSessionTooFresh = 'chatAdministratorEditSessionTooFresh';
-  static const chatAdministratorEditTryAgainInValue1Seconds = 'chatAdministratorEditTryAgainInValue1Seconds';
-  static const linkHandlerAddBotAsAdministratorValue1Value2 = 'linkHandlerAddBotAsAdministratorValue1Value2';
+  static const telegramInvoiceCheckoutPaymentCouldNotBeCompleted =
+      'telegramInvoiceCheckoutPaymentCouldNotBeCompleted';
+  static const telegramInvoiceCheckoutPlatformPaymentFailed =
+      'telegramInvoiceCheckoutPlatformPaymentFailed';
+  static const scheduledMessagesRepeatsDailyValue1 =
+      'scheduledMessagesRepeatsDailyValue1';
+  static const scheduledMessagesRepeatsWeeklyValue1 =
+      'scheduledMessagesRepeatsWeeklyValue1';
+  static const scheduledMessagesRepeatsMonthlyValue1 =
+      'scheduledMessagesRepeatsMonthlyValue1';
+  static const scheduledMessagesContentAnimation =
+      'scheduledMessagesContentAnimation';
+  static const chatAdministratorEditPasswordTooFresh =
+      'chatAdministratorEditPasswordTooFresh';
+  static const chatAdministratorEditSessionTooFresh =
+      'chatAdministratorEditSessionTooFresh';
+  static const chatAdministratorEditTryAgainInValue1Seconds =
+      'chatAdministratorEditTryAgainInValue1Seconds';
+  static const linkHandlerAddBotAsAdministratorValue1Value2 =
+      'linkHandlerAddBotAsAdministratorValue1Value2';
   static const linkHandlerBoostChat = 'linkHandlerBoostChat';
   static const linkHandlerPublicBoostLink = 'linkHandlerPublicBoostLink';
   static const linkHandlerPrivateBoostLink = 'linkHandlerPrivateBoostLink';
   static const linkHandlerDetailChat = 'linkHandlerDetailChat';
   static const linkHandlerEnterMatchingCode = 'linkHandlerEnterMatchingCode';
   static const linkHandlerPassportSubtitle = 'linkHandlerPassportSubtitle';
-  static const linkHandlerDetailRequestedGroups = 'linkHandlerDetailRequestedGroups';
-  static const linkHandlerDetailPrivacyPolicy = 'linkHandlerDetailPrivacyPolicy';
-  static const linkHandlerPremiumGiftPickerSubtitleValue1 = 'linkHandlerPremiumGiftPickerSubtitleValue1';
-  static const linkHandlerOperationPremiumGiftPurchase = 'linkHandlerOperationPremiumGiftPurchase';
-  static const linkHandlerOperationRestorePurchases = 'linkHandlerOperationRestorePurchases';
-  static const linkHandlerOperationStarsPurchase = 'linkHandlerOperationStarsPurchase';
-  static const linkHandlerConfirmPremiumGiftMessageValue1Value2 = 'linkHandlerConfirmPremiumGiftMessageValue1Value2';
+  static const linkHandlerDetailRequestedGroups =
+      'linkHandlerDetailRequestedGroups';
+  static const linkHandlerDetailPrivacyPolicy =
+      'linkHandlerDetailPrivacyPolicy';
+  static const linkHandlerPremiumGiftPickerSubtitleValue1 =
+      'linkHandlerPremiumGiftPickerSubtitleValue1';
+  static const linkHandlerOperationPremiumGiftPurchase =
+      'linkHandlerOperationPremiumGiftPurchase';
+  static const linkHandlerOperationRestorePurchases =
+      'linkHandlerOperationRestorePurchases';
+  static const linkHandlerOperationStarsPurchase =
+      'linkHandlerOperationStarsPurchase';
+  static const linkHandlerConfirmPremiumGiftMessageValue1Value2 =
+      'linkHandlerConfirmPremiumGiftMessageValue1Value2';
   static const linkHandlerRestoreMessage = 'linkHandlerRestoreMessage';
-  static const linkHandlerStarsPickerSubtitleWithPurposeValue1Value2 = 'linkHandlerStarsPickerSubtitleWithPurposeValue1Value2';
-  static const linkHandlerStarsPickerSubtitleValue1 = 'linkHandlerStarsPickerSubtitleValue1';
-  static const linkHandlerStarsPickerSubtitleAny = 'linkHandlerStarsPickerSubtitleAny';
-  static const linkHandlerConfirmStarsMessageValue1 = 'linkHandlerConfirmStarsMessageValue1';
-  static const linkHandlerStoreDependencySubtitleValue1 = 'linkHandlerStoreDependencySubtitleValue1';
+  static const linkHandlerStarsPickerSubtitleWithPurposeValue1Value2 =
+      'linkHandlerStarsPickerSubtitleWithPurposeValue1Value2';
+  static const linkHandlerStarsPickerSubtitleValue1 =
+      'linkHandlerStarsPickerSubtitleValue1';
+  static const linkHandlerStarsPickerSubtitleAny =
+      'linkHandlerStarsPickerSubtitleAny';
+  static const linkHandlerConfirmStarsMessageValue1 =
+      'linkHandlerConfirmStarsMessageValue1';
+  static const linkHandlerStoreDependencySubtitleValue1 =
+      'linkHandlerStoreDependencySubtitleValue1';
   static const linkHandlerDetailChargeState = 'linkHandlerDetailChargeState';
-  static const linkHandlerNoStoreChargeStarted = 'linkHandlerNoStoreChargeStarted';
-  static const linkHandlerDetailAuthorization = 'linkHandlerDetailAuthorization';
-  static const linkHandlerDetailTelegramResponse = 'linkHandlerDetailTelegramResponse';
+  static const linkHandlerNoStoreChargeStarted =
+      'linkHandlerNoStoreChargeStarted';
+  static const linkHandlerDetailAuthorization =
+      'linkHandlerDetailAuthorization';
+  static const linkHandlerDetailTelegramResponse =
+      'linkHandlerDetailTelegramResponse';
   static const linkHandlerCallSubtitle = 'linkHandlerCallSubtitle';
   static const linkHandlerDetailParticipants = 'linkHandlerDetailParticipants';
   static const linkHandlerDetailCollection = 'linkHandlerDetailCollection';
@@ -4406,19 +5433,24 @@ abstract final class AppStringKeys {
   static const linkHandlerDetailModel = 'linkHandlerDetailModel';
   static const linkHandlerDetailSymbol = 'linkHandlerDetailSymbol';
   static const linkHandlerDetailBackdrop = 'linkHandlerDetailBackdrop';
-  static const linkHandlerDetailEstimatedValue = 'linkHandlerDetailEstimatedValue';
+  static const linkHandlerDetailEstimatedValue =
+      'linkHandlerDetailEstimatedValue';
   static const linkHandlerDetailGift = 'linkHandlerDetailGift';
   static const linkHandlerDetailStatus = 'linkHandlerDetailStatus';
   static const linkHandlerDetailMinimumBid = 'linkHandlerDetailMinimumBid';
-  static const linkHandlerPremiumFeaturesSubtitle = 'linkHandlerPremiumFeaturesSubtitle';
+  static const linkHandlerPremiumFeaturesSubtitle =
+      'linkHandlerPremiumFeaturesSubtitle';
   static const linkHandlerDetailFeatures = 'linkHandlerDetailFeatures';
   static const linkHandlerDetailHigherLimits = 'linkHandlerDetailHigherLimits';
-  static const linkHandlerDetailPurchaseOption = 'linkHandlerDetailPurchaseOption';
+  static const linkHandlerDetailPurchaseOption =
+      'linkHandlerDetailPurchaseOption';
   static const linkHandlerWritingStyle = 'linkHandlerWritingStyle';
-  static const linkHandlerCreateManagedBotMessageValue1Value2Value3 = 'linkHandlerCreateManagedBotMessageValue1Value2Value3';
+  static const linkHandlerCreateManagedBotMessageValue1Value2Value3 =
+      'linkHandlerCreateManagedBotMessageValue1Value2Value3';
   static const aiReplyTargetUnavailable = 'aiReplyTargetUnavailable';
   static const aiReplyProtectedMessage = 'aiReplyProtectedMessage';
-  static const aiReplyTargetHasNoSharableText = 'aiReplyTargetHasNoSharableText';
+  static const aiReplyTargetHasNoSharableText =
+      'aiReplyTargetHasNoSharableText';
   static const aiReplyBlockedMessage = 'aiReplyBlockedMessage';
   static const aiReplyNotSendReady = 'aiReplyNotSendReady';
   static const aiReplyTimedOutValue1Value2 = 'aiReplyTimedOutValue1Value2';
@@ -4438,17 +5470,24 @@ abstract final class AppStringKeys {
   static const storyManagementEditCaption = 'storyManagementEditCaption';
   static const storyManagementReplaceMedia = 'storyManagementReplaceMedia';
   static const storyManagementChangePrivacy = 'storyManagementChangePrivacy';
-  static const storyManagementRemoveFromProfile = 'storyManagementRemoveFromProfile';
+  static const storyManagementRemoveFromProfile =
+      'storyManagementRemoveFromProfile';
   static const storyManagementKeepOnProfile = 'storyManagementKeepOnProfile';
-  static const storyManagementUnpinFromProfile = 'storyManagementUnpinFromProfile';
+  static const storyManagementUnpinFromProfile =
+      'storyManagementUnpinFromProfile';
   static const storyManagementPinToProfile = 'storyManagementPinToProfile';
-  static const storyManagementViewInteractions = 'storyManagementViewInteractions';
+  static const storyManagementViewInteractions =
+      'storyManagementViewInteractions';
   static const storyManagementDeleteStory = 'storyManagementDeleteStory';
   static const storyManagementCaptionHint = 'storyManagementCaptionHint';
-  static const storyManagementReplaceNeedsShortVideo = 'storyManagementReplaceNeedsShortVideo';
-  static const storyManagementPrivacyEveryone = 'storyManagementPrivacyEveryone';
-  static const storyManagementPrivacyMyContacts = 'storyManagementPrivacyMyContacts';
-  static const storyManagementPrivacyCloseFriends = 'storyManagementPrivacyCloseFriends';
+  static const storyManagementReplaceNeedsShortVideo =
+      'storyManagementReplaceNeedsShortVideo';
+  static const storyManagementPrivacyEveryone =
+      'storyManagementPrivacyEveryone';
+  static const storyManagementPrivacyMyContacts =
+      'storyManagementPrivacyMyContacts';
+  static const storyManagementPrivacyCloseFriends =
+      'storyManagementPrivacyCloseFriends';
   static const storyManagementStoryValue1 = 'storyManagementStoryValue1';
   static const storyManagementAlbumNameHint = 'storyManagementAlbumNameHint';
   static const storyManagementAddStories = 'storyManagementAddStories';
@@ -4463,49 +5502,69 @@ abstract final class AppStringKeys {
   static const storyManagementEndLiveStory = 'storyManagementEndLiveStory';
   static const storyAuthoringMyStory = 'storyAuthoringMyStory';
   static const storyAuthoringChatValue1 = 'storyAuthoringChatValue1';
-  static const storyAuthoringSecondsFromStart = 'storyAuthoringSecondsFromStart';
+  static const storyAuthoringSecondsFromStart =
+      'storyAuthoringSecondsFromStart';
   static const storyAuthoringContentPhoto = 'storyAuthoringContentPhoto';
   static const storyAuthoringContentVideo = 'storyAuthoringContentVideo';
   static const storyAuthoringContentDocument = 'storyAuthoringContentDocument';
   static const storyAuthoringContentPoll = 'storyAuthoringContentPoll';
   static const storyAuthoringContentMessage = 'storyAuthoringContentMessage';
   static const storyAuthoringPreparingMedia = 'storyAuthoringPreparingMedia';
-  static const storyAuthoringPreparingValue1OfValue2 = 'storyAuthoringPreparingValue1OfValue2';
-  static const storyAuthoringEncodingValue1OfValue2 = 'storyAuthoringEncodingValue1OfValue2';
-  static const storyAuthoringPublishingValue1OfValue2 = 'storyAuthoringPublishingValue1OfValue2';
-  static const storyAuthoringPublishFailedValue1 = 'storyAuthoringPublishFailedValue1';
+  static const storyAuthoringPreparingValue1OfValue2 =
+      'storyAuthoringPreparingValue1OfValue2';
+  static const storyAuthoringEncodingValue1OfValue2 =
+      'storyAuthoringEncodingValue1OfValue2';
+  static const storyAuthoringPublishingValue1OfValue2 =
+      'storyAuthoringPublishingValue1OfValue2';
+  static const storyAuthoringPublishFailedValue1 =
+      'storyAuthoringPublishFailedValue1';
   static const storyAuthoringPremiumRequired = 'storyAuthoringPremiumRequired';
   static const storyAuthoringBoostsNeeded = 'storyAuthoringBoostsNeeded';
-  static const storyAuthoringActiveLimitReached = 'storyAuthoringActiveLimitReached';
-  static const storyAuthoringWeeklyLimitReached = 'storyAuthoringWeeklyLimitReached';
-  static const storyAuthoringMonthlyLimitReached = 'storyAuthoringMonthlyLimitReached';
-  static const storyAuthoringLiveAlreadyActive = 'storyAuthoringLiveAlreadyActive';
-  static const storyAuthoringPostingUnavailable = 'storyAuthoringPostingUnavailable';
-  static const publicDiscoveryPostSearchLimitReached = 'publicDiscoveryPostSearchLimitReached';
-  static const publicDiscoverySearchChannelsAndBots = 'publicDiscoverySearchChannelsAndBots';
-  static const publicDiscoverySearchPublicPostsOrHashtag = 'publicDiscoverySearchPublicPostsOrHashtag';
+  static const storyAuthoringActiveLimitReached =
+      'storyAuthoringActiveLimitReached';
+  static const storyAuthoringWeeklyLimitReached =
+      'storyAuthoringWeeklyLimitReached';
+  static const storyAuthoringMonthlyLimitReached =
+      'storyAuthoringMonthlyLimitReached';
+  static const storyAuthoringLiveAlreadyActive =
+      'storyAuthoringLiveAlreadyActive';
+  static const storyAuthoringPostingUnavailable =
+      'storyAuthoringPostingUnavailable';
+  static const publicDiscoveryPostSearchLimitReached =
+      'publicDiscoveryPostSearchLimitReached';
+  static const publicDiscoverySearchChannelsAndBots =
+      'publicDiscoverySearchChannelsAndBots';
+  static const publicDiscoverySearchPublicPostsOrHashtag =
+      'publicDiscoverySearchPublicPostsOrHashtag';
   static const publicDiscoverySearchAllChats = 'publicDiscoverySearchAllChats';
   static const publicDiscoverySearchFailed = 'publicDiscoverySearchFailed';
-  static const publicDiscoveryNoChannelsFound = 'publicDiscoveryNoChannelsFound';
-  static const publicDiscoveryNoRecommendations = 'publicDiscoveryNoRecommendations';
+  static const publicDiscoveryNoChannelsFound =
+      'publicDiscoveryNoChannelsFound';
+  static const publicDiscoveryNoRecommendations =
+      'publicDiscoveryNoRecommendations';
   static const publicDiscoveryPublicChannels = 'publicDiscoveryPublicChannels';
-  static const publicDiscoveryRecommendedChannels = 'publicDiscoveryRecommendedChannels';
+  static const publicDiscoveryRecommendedChannels =
+      'publicDiscoveryRecommendedChannels';
   static const publicDiscoveryBotsSection = 'publicDiscoveryBotsSection';
   static const publicDiscoveryPostSearchHint = 'publicDiscoveryPostSearchHint';
-  static const publicDiscoveryNoPublicPostsFound = 'publicDiscoveryNoPublicPostsFound';
-  static const publicDiscoveryNoMatchingMedia = 'publicDiscoveryNoMatchingMedia';
+  static const publicDiscoveryNoPublicPostsFound =
+      'publicDiscoveryNoPublicPostsFound';
+  static const publicDiscoveryNoMatchingMedia =
+      'publicDiscoveryNoMatchingMedia';
   static const publicDiscoveryTabChannels = 'publicDiscoveryTabChannels';
   static const publicDiscoveryTabPosts = 'publicDiscoveryTabPosts';
   static const publicDiscoveryTabMedia = 'publicDiscoveryTabMedia';
   static const publicDiscoveryFilterAll = 'publicDiscoveryFilterAll';
   static const publicDiscoveryFilterPhoto = 'publicDiscoveryFilterPhoto';
   static const publicDiscoveryFilterVideo = 'publicDiscoveryFilterVideo';
-  static const publicDiscoveryFilterAnimation = 'publicDiscoveryFilterAnimation';
+  static const publicDiscoveryFilterAnimation =
+      'publicDiscoveryFilterAnimation';
   static const publicDiscoveryFilterDocument = 'publicDiscoveryFilterDocument';
   static const publicDiscoveryFilterAudio = 'publicDiscoveryFilterAudio';
   static const publicDiscoveryFilterLink = 'publicDiscoveryFilterLink';
   static const publicDiscoveryFilterVoice = 'publicDiscoveryFilterVoice';
-  static const publicDiscoveryFilterVideoNote = 'publicDiscoveryFilterVideoNote';
+  static const publicDiscoveryFilterVideoNote =
+      'publicDiscoveryFilterVideoNote';
   static const publicDiscoveryFilterPoll = 'publicDiscoveryFilterPoll';
   static const storyManagementRename = 'storyManagementRename';
   static const storyManagementMoveUp = 'storyManagementMoveUp';
@@ -4514,20 +5573,25 @@ abstract final class AppStringKeys {
   static const telegramMiniAppDialogLabel = 'telegramMiniAppDialogLabel';
   static const pollResultsUnableToLoadVoters = 'pollResultsUnableToLoadVoters';
   static const storyAuthoringAreaLink = 'storyAuthoringAreaLink';
-  static const storyAuthoringAreaSuggestedReaction = 'storyAuthoringAreaSuggestedReaction';
+  static const storyAuthoringAreaSuggestedReaction =
+      'storyAuthoringAreaSuggestedReaction';
   static const storyAuthoringAreaMessage = 'storyAuthoringAreaMessage';
   static const storyAuthoringAreaLocation = 'storyAuthoringAreaLocation';
   static const storyAuthoringAreaWeather = 'storyAuthoringAreaWeather';
-  static const storyAuthoringAreaUpgradedGift = 'storyAuthoringAreaUpgradedGift';
+  static const storyAuthoringAreaUpgradedGift =
+      'storyAuthoringAreaUpgradedGift';
   static const profilePhotoBadgeCurrent = 'profilePhotoBadgeCurrent';
   static const profilePhotoBadgePublic = 'profilePhotoBadgePublic';
   static const channelDeleteTopic = 'channelDeleteTopic';
   static const channelMarkAllReadFailed = 'channelMarkAllReadFailed';
   static const chatInfoKeepRecording = 'chatInfoKeepRecording';
-  static const chatInfoStopRecordingConfirmMessage = 'chatInfoStopRecordingConfirmMessage';
-  static const chatInfoStopRecordingConfirmTitle = 'chatInfoStopRecordingConfirmTitle';
+  static const chatInfoStopRecordingConfirmMessage =
+      'chatInfoStopRecordingConfirmMessage';
+  static const chatInfoStopRecordingConfirmTitle =
+      'chatInfoStopRecordingConfirmTitle';
   static const ghostModeShowSidebarEntry = 'ghostModeShowSidebarEntry';
-  static const ghostModeShowSidebarEntryDescription = 'ghostModeShowSidebarEntryDescription';
+  static const ghostModeShowSidebarEntryDescription =
+      'ghostModeShowSidebarEntryDescription';
   static const historyBadgeStyleBoth = 'historyBadgeStyleBoth';
   static const historyBadgeStyleIcon = 'historyBadgeStyleIcon';
   static const historyBadgeStyleText = 'historyBadgeStyleText';
@@ -4586,9 +5650,11 @@ abstract final class AppStringKeys {
   static const filteredChatsTitle = 'filteredChatsTitle';
   static const profilePhotoUpdated = 'profilePhotoUpdated';
   static const profilePhotoSetProfile = 'profilePhotoSetProfile';
-  static const profilePhotoSetProfileDescription = 'profilePhotoSetProfileDescription';
+  static const profilePhotoSetProfileDescription =
+      'profilePhotoSetProfileDescription';
   static const profilePhotoSetPublic = 'profilePhotoSetPublic';
-  static const profilePhotoSetPublicDescription = 'profilePhotoSetPublicDescription';
+  static const profilePhotoSetPublicDescription =
+      'profilePhotoSetPublicDescription';
   static const profilePhotoUseCurrent = 'profilePhotoUseCurrent';
   static const profilePhotoUsePublic = 'profilePhotoUsePublic';
   static const profilePhotoDeleteFromHistory = 'profilePhotoDeleteFromHistory';
@@ -4639,11 +5705,13 @@ abstract final class AppStringKeys {
   static const publicDiscoveryPublicChannel = 'publicDiscoveryPublicChannel';
   static const invoiceTelegramInvoice = 'invoiceTelegramInvoice';
   static const invoiceSavedPaymentMethod = 'invoiceSavedPaymentMethod';
-  static const invoiceAdditionalPaymentMethod = 'invoiceAdditionalPaymentMethod';
+  static const invoiceAdditionalPaymentMethod =
+      'invoiceAdditionalPaymentMethod';
   static const invoiceInvalidCardDetails = 'invoiceInvalidCardDetails';
   static const bubbleRepoInvalidSwatches = 'bubbleRepoInvalidSwatches';
   static const bubbleRepoInvalidImage = 'bubbleRepoInvalidImage';
-  static const memberListOwnershipUnavailable = 'memberListOwnershipUnavailable';
+  static const memberListOwnershipUnavailable =
+      'memberListOwnershipUnavailable';
   static const videoNotePreparing = 'videoNotePreparing';
 }
 
